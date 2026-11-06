@@ -358,7 +358,6 @@ IPC_Get_Msg(bool* AbortPtr,int FD)
 void
 IPC_Get_Commands(bool* AbortPtr,char* Prompt)
 {
-   static int inotifyFd=-1;
    bool WasPrompted, Abort, Done, EndFlag;
    fd_set _readfds, *readfds = &_readfds;
    int nfds;
@@ -416,12 +415,6 @@ IPC_Get_Commands(bool* AbortPtr,char* Prompt)
 
       if (IsServer) {
 	 FD_SET(ListenFD, readfds);
-         if (VerifyLevel==1){
-           if (inotifyFd==-1){
-             inotifyFd=Create_Inotify_Fd();
-           }
-           FD_SET(inotifyFd, readfds);
-         }
 	 FOREACH_CLIENT(Client) {
 	    if (!Is_LocalClient(Client)) {
                if (Client_LogLevel(Client) >= 7) {
@@ -486,20 +479,6 @@ IPC_Get_Commands(bool* AbortPtr,char* Prompt)
 		  IPC_Do_Abort(); }/*if*/; }/*if*/; }/*if*/; }/*if*/;
 
       if (IsServer) {
-         if (inotifyFd != -1 && FD_ISSET(inotifyFd, readfds)){
-           /* fprintf(stderr, "inotifyFd readable\n"); */
-           char const* fileName=0;
-           while(fileName=Inotify_Get_Next_Change()){
-             fprintf(stderr, "inotify says %s changed\n", fileName);
-             /* some tools use "xxx;339" as a temporary file, odin has
-                no support for filenames containing ';' - it probably never will
-                ... just ignore such files, being temporary there's no point
-                tracking them */
-             if (strchr(fileName, ';')==0){
-               Local_Test((char*)fileName);
-             }
-           }
-         }
 	 if (FD_ISSET(ListenFD, readfds)) {
 	    AddrLen = sizeof(Addr);
 	    FD = accept(ListenFD, &Addr, &AddrLen);

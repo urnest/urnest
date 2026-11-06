@@ -28,7 +28,7 @@ inc%check
    dg-yacc.c; if-drvpth.c; if-ft.c; if-lvl.c
    ../gmc/err-no-ipc.c; ../gmc/gmc.c;
    tc-map-prm-info.cxx
-   assert.cxx; ../gmc/inotify-stub.c
+   assert.cxx;
    %nod.c
 
 %nod.c==../gmc/xxx-nod.c+cmd=sed -e 's=xxx/inc=dg/inc=g':stdout

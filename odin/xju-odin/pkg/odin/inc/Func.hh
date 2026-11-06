@@ -683,11 +683,6 @@ extern void Validate_IsPntr(tp_FilHdr);
 extern void Update_RefFile(tp_FilHdr, tp_Status, tp_Date);
 extern void Set_DrvDirConfirm(tp_FilHdr, tp_Status);
 extern void Set_ListStatus(tp_FilHdr, tp_Status);
-/* if-inotify.c */
-int Create_Inotify_Fd();
-void Inotify_Watch_Dir(tp_FileName FileName);
-void Inotify_Watch_File(tp_FileName FileName);
-char const* Inotify_Get_Next_Change();
 
 /* if-util.c */
 extern void Local_Redo(tp_Str);
