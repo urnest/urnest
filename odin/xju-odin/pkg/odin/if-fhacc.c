@@ -652,6 +652,7 @@ Update_SrcFilHdr(tp_FilHdr FilHdr,bool InitOnly)
                strncpy(OdinfileName,FileName,sizeof(OdinfileName));
                FORBIDDEN(OdinfileName[sizeof(OdinfileName)-1]!=0);
                OdinfileFilHdr=HostFN_FilHdr(OdinfileName);
+               OdinfileFilHdr = Do_Key(OdinfileFilHdr, "Odinfile");
                Update_SrcFilHdr(OdinfileFilHdr,InitOnly);
                Ret_FilHdr(OdinfileFilHdr);
                break;}/*case*/;

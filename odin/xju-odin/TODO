@@ -68,12 +68,124 @@ if-candrv.c
 255           return Get_KeyDrv(FilHdr, FKind=FK_SrcReg, Key); }/*if*/; Key "x"
 255           return Get_KeyDrv(FilHdr, FKind=FK_SrcReg, Key); }/*if*/; Key "a-link"
             - non-existing symlink?
-            
+               ln /tmp/non-existent /tmp/x
+               odin /tmp/non-existent
+224	      return Get_KeyDrv(FilHdr, FK_SrcReg, Key); }/*if*/;
+168	   return Get_Drv(FilHdr, FKind=FK_SrcReg, Key_FilTyp(Key), RootFilPrm, Key);
+142	   FilHdr = Extend_FilHdr(BaseFilHdr, FKind, FilTyp, FilPrm, Ident);
+
             - existing
 255           return Get_KeyDrv(FilHdr, FK_SrcReg, Key); }/*if*/;
             - non-existing
                 -> Extend_FilHdr
-                
+
+      Extend_FilHdr -> Extend_Existing_FilHdr
+
+  * always bump on notify change? unless "copied out" in which case ignore?
+      path for copied out?
+      Local_Test ->
+        OdinExpr_FilHdr
+        Deref_SymLink   -> Deref_Existing_Symlink
+        Set_Status(SymLinkFH, STAT_Unknown);
+          if (FilHdr->HdrInf.Status != STAT_Unknown) {
+        	 FilHdr->HdrInf.Status = STAT_Unknown;
+        	 SetModified(FilHdr);
+        	 Set_ElmNameStatus(FilHdr, STAT_Unknown); }/*if*/;
+
+        Update_SrcFilHdr(FilHdr, false); }/*if*/;
+            ... very complicated, uses Deref_Symlink, ExtendFilHdr
+            looks at parent, 
+        -> Update_Existing_SrcFilHdr
+            - skip parent
+            - parent won't ever be a simlink? prob need test
+                 /tmp/a/f
+                 /tmp/b -> /tmp/a
+                 odin /tmp/b/f   ... does that register inotify on /tmp/b/f or /tmp/a/f?
+
+      - test cases (update first, make adjustment and do !:test after each, trace Update_SrcFilHdr):
+        symlinks
+           - create symlink to nowhere
+           - remove symlink to nowhere
+           - change symlink to nowhere to symlink to somewhere
+           - change symlink to somewhere to symlink to nowhere
+        file:
+           - create
+641		    Changed = true; }/*if*/;
+643		    case SK_NoFile: case SK_Reg: case SK_Exec: case SK_Special: {
+644		       FKind = (IsBound(FilHdr) ? FK_BoundSrc : FK_SrcReg);
+710	   if (Changed || HdrInf->FKind != FKind) {
+(gdb) n
+711	      Set_ModDate(FilHdr);
+723	   if (OldModDate != 0
+(gdb) n
+724	       && (HdrInf->ModDate != OldModDate
+(gdb) n
+727		 if (InitOnly) {
+(gdb) n
+730		    Broadcast(FilHdr, STAT_Unknown);};}/*select*/; }/*if*/;
+(gdb) n
+732	   Ret_FilHdr(DirFilHdr);
+(gdb) n
+733	   Set_Status(FilHdr, Status);
+             
+           - change
+             same sequence
+           - delete
+             same sequence
+           - replace with symlink
+             similar but:
+659		       Push_ContextFilHdr(Copy_FilHdr(DirFilHdr));
+(gdb) 
+660		       FileName_SymLinkFileName(SymLinkFileName, FileName);
+(gdb) 
+661		       SymLinkFH = HostFN_FilHdr(SymLinkFileName);
+             ... and that recurses into Update_SrcFilHdr
+                 might be ok:
+                   - won't explore much further
+                   - target status is independent
+                   - just force changed to true like for files
+             ... then eventually gets to:
+685		 Changed = true; }/*if*/;
+690	      if (SymLocHdr != SymLinkFH->LocHdr) {
+(gdb) n
+691		 Set_LocElm(FilHdr, Make_LocElm(SymLinkFH, RootFilPrm, FilHdr));
+(gdb) n
+692		 Changed = true; }/*if*/;
+             ... then does 711 etc
+             
+           - replace with directory
+642		 switch (SKind) {
+(gdb) 
+650		       FKind = FK_SrcDir;
+(gdb) 
+651		       Status = STAT_OK;
+(gdb) 
+652	               strncpy(OdinfileName,FileName,sizeof(OdinfileName));
+(gdb) 
+653	               FORBIDDEN(OdinfileName[sizeof(OdinfileName)-1]!=0);
+(gdb) 
+654	               OdinfileFilHdr=HostFN_FilHdr(OdinfileName);
+(gdb) 
+655	               Update_SrcFilHdr(OdinfileFilHdr,InitOnly);
+                 ... hmm that's calling ourselves, and it set Circular... bug?
+                        Status = 7, ... what is 7? STAT_Circular
+                        
+        directory:
+           - create
+             ... as for "replace with directory"
+             
+           - remove
+             ... as for remove file
+           - add entry e.g. file
+             ... as for create dir
+           - remove entry e.g. file
+           
+        derived file:
+           - derived changes
+             ... by touching -> like file change but with FKind FK_BoundSrc 5
+             ... via derive
+           - derived does not change
+           
   - custom parse path to handle e.g. embedded ';' instead of ignoring such files
      
 - get dg.exe to escape "s in help strings then remove \\s from 
