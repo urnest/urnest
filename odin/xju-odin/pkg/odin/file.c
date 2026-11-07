@@ -3,7 +3,9 @@
 #include <odin/inc/NodTyp_.h>
 #include <odin/inc/Func.hh>
 
-void Get_FileInfo(tp_SKind* SKindPtr,int* SysModTimePtr,tp_FileName FileName)
+const struct timespec mod_time_zero = {0, 0};
+
+void Get_FileInfo(tp_SKind* SKindPtr,struct timespec* SysModTimePtr,tp_FileName FileName)
 {
    struct stat buf;
    int status;
@@ -13,9 +15,9 @@ void Get_FileInfo(tp_SKind* SKindPtr,int* SysModTimePtr,tp_FileName FileName)
    status = lstat(FileName, &buf);
    if (status != 0) {
       *SKindPtr = SK_NoFile;
-      *SysModTimePtr = 0;
+      *SysModTimePtr = mod_time_zero;
       return; }/*if*/;
-   *SysModTimePtr = buf.st_mtime;
+   *SysModTimePtr = buf.st_mtim;
    /*select*/{
       if ((buf.st_mode & S_IFLNK) == S_IFLNK) {
 	 *SKindPtr = SK_SymLink;
@@ -31,3 +33,6 @@ void Get_FileInfo(tp_SKind* SKindPtr,int* SysModTimePtr,tp_FileName FileName)
    }/*Get_FileInfo*/
 
 
+extern bool Same_ModTime(const struct timespec *const a, const struct timespec *const b) {
+  return (a->tv_sec == b->tv_sec && a->tv_nsec == b->tv_nsec);
+}

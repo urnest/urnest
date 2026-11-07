@@ -64,7 +64,7 @@ Update_File(
    tps_FileName DataFileName;
    tp_FilDsc WorkFD, DataFD;
    tp_SKind k;
-   int modTime;
+   struct timespec modTime;
 
    FORBIDDEN(Status < STAT_Busy);
    NewStatus = Status;

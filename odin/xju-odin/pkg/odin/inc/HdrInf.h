@@ -5,6 +5,7 @@
 /* TransStatus is the minimum status of all element files */
 /* TransModDate is the maximum mod. date of all element files */
 #include <odin/inc/Type.hh>
+#include <time.h>
 
 typedef struct _tps_HdrInf {
    tp_LocHdr LocHdr;
@@ -29,7 +30,7 @@ typedef struct _tps_HdrInf {
    tp_Status ElmStatus;
    int ErrStatusWord;
 
-   int SysModTime;
+   struct timespec SysModTime;
    tp_Date ModDate;
    tp_Date ElmNameModDate;
    tp_Date ElmModDate;

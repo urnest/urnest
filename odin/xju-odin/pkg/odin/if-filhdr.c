@@ -26,6 +26,7 @@ geoff@boulder.colorado.edu
 #include <dg/inc/FKind_.h>
 #include <odin/inc/LogLevel_.h>
 #include <odin/inc/Status_.h>
+#include <odin/file.h>
 #include <stdlib.h>
 
 
@@ -270,7 +271,7 @@ Init_HdrInf(tp_HdrInf HdrInf)
    HdrInf->ElmNameStatus = STAT_Unknown;
    HdrInf->ElmStatus = STAT_Unknown;
    HdrInf->ErrStatusWord = 0;
-   HdrInf->SysModTime = 0;
+   HdrInf->SysModTime = mod_time_zero;
    HdrInf->ModDate = 0;
    HdrInf->ElmNameModDate = 0;
    HdrInf->ElmModDate = 0;

@@ -465,7 +465,7 @@ Update_SrcParentDirFilHdr(tp_FilHdr FilHdr,bool InitOnly)
    tp_HdrInf HdrInf;
    tp_Status Status;
    tps_FileName FileName, SymLinkFileName;
-   int SysModTime;
+   struct timespec SysModTime;
    tp_FilHdr DirFilHdr, SymLinkFH;
    tp_FilElm FilElm;
    tp_LocHdr SymLocHdr;
@@ -501,7 +501,7 @@ Update_SrcParentDirFilHdr(tp_FilHdr FilHdr,bool InitOnly)
       }else{
 	 FilHdr_DataFileName(FileName, FilHdr);
 	 Get_FileInfo(&SKind, &SysModTime, FileName);
-	 if (HdrInf->SysModTime != SysModTime || HdrInf->ModDate == 0) {
+	 if (!Same_ModTime(&HdrInf->SysModTime, &SysModTime) || HdrInf->ModDate == 0) {
 	    Changed = true; }/*if*/;
 	 switch (SKind) {
 	    case SK_NoFile: case SK_Reg: case SK_Exec: case SK_Special: {
@@ -601,7 +601,7 @@ Update_SrcFilHdr(tp_FilHdr FilHdr,bool InitOnly)
    tp_HdrInf HdrInf;
    tp_Status Status;
    tps_FileName FileName, SymLinkFileName;
-   int SysModTime;
+   struct timespec SysModTime;
    tp_FilHdr DirFilHdr, SymLinkFH;
    tp_FilElm FilElm;
    tp_LocHdr SymLocHdr;
@@ -637,7 +637,7 @@ Update_SrcFilHdr(tp_FilHdr FilHdr,bool InitOnly)
       }else{
 	 FilHdr_DataFileName(FileName, FilHdr);
 	 Get_FileInfo(&SKind, &SysModTime, FileName);
-	 if (HdrInf->SysModTime != SysModTime || HdrInf->ModDate == 0) {
+	 if (!Same_ModTime(&HdrInf->SysModTime, &SysModTime) || HdrInf->ModDate == 0) {
 	    Changed = true; }/*if*/;
 	 switch (SKind) {
 	    case SK_NoFile: case SK_Reg: case SK_Exec: case SK_Special: {

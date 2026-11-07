@@ -85,7 +85,7 @@ ClearDir(tp_FileName DirName)
    tps_FileName FileName;
    size_t sz;
    tp_SKind k;
-   int modTime;
+   struct timespec modTime;
 
    FORBIDDEN(DirName == NIL);
    FilDsc = OpenDir(DirName);
