@@ -6,7 +6,7 @@ FILES = main.o \
    if-filelm.o if-filhdr.o if-filinp.o \
    if-filprm.o if-filpval.o if-filtyp.o if-ft.o if-get.o \
    if-help.o if-hook.o if-info.o if-ipc.o \
-   if-lex.o ../dg/if-lvl.o if-main.o if-oclex.o \
+   if-lex.o if-lvl.o if-main.o if-oclex.o \
    if-pfilhdr.o if-prmtyp.o if-rbs.o \
    if-system.o if-systools.o \
    if-update.o if-util.o if-var.o if-yylex.o \
