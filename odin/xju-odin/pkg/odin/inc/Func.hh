@@ -687,7 +687,14 @@ extern void Set_ListStatus(tp_FilHdr, tp_Status);
 int Create_Inotify_Fd();
 void Inotify_Watch_Dir(tp_FileName FileName);
 void Inotify_Watch_File(tp_FileName FileName);
-char const* Inotify_Get_Next_Change();
+
+// Inotify_Get_Next_Change returns one of:
+extern char const* const INOTIFY_EVENT_QUEUE_OVERFLOW;
+extern char const* const INOTIFY_UNWATCHED_FILE;
+extern char const* const INOTIFY_NONE; // no more changes yet
+// ... or a null-terminated file name that has previously been registered
+// via Inotify_Watch_File
+char const* const Inotify_Get_Next_Change();
 
 /* if-util.c */
 extern void Local_Redo(tp_Str);

@@ -68,7 +68,7 @@ void Inotify_Watch_Dir(tp_FileName FileName){
   if (std::find(watching->begin(), watching->end(), d)==watching->end()){
     int w=inotify_add_watch(inotifyFd, d.c_str(),(
                               IN_ATTRIB|IN_CLOSE_WRITE|IN_CREATE|IN_MOVED_TO|
-                              IN_DELETE|IN_MOVED_FROM|IN_ONLYDIR));
+                              IN_DELETE|IN_MOVED_FROM|IN_ONLYDIR|IN_DELETE_SELF));
     if (w==-1){
       fprintf(stderr, "failed to watch %s",d.c_str());
       perror(" because ");
@@ -99,7 +99,10 @@ void Inotify_Watch_File(tp_FileName FileName){
     fprintf(stderr, "%s not absolute?\n", FileName);
   }
 }
-char const* Inotify_Get_Next_Change() {
+char const* const INOTIFY_EVENT_QUEUE_OVERFLOW = "/dev/null/odin/inotify/overflow";
+char const* const  INOTIFY_UNWATCHED_FILE = "/dev/null/odin/inotify/unwatched_file";
+char const* const INOTIFY_NONE = "/dev/null/odin/inotify/none";
+char const* const Inotify_Get_Next_Change() {
   static std::string result;
   static uint8_t* const buffer = (uint8_t*)malloc(32000);
   static uint8_t* end=buffer;
@@ -116,7 +119,7 @@ char const* Inotify_Get_Next_Change() {
     struct timeval t = { 0, 0 };
     const int nfds = select(inotifyFd+1, readfds, 0, 0, &t);
     if (!FD_ISSET(inotifyFd, readfds)){
-      return 0;
+      return INOTIFY_NONE;
     }
     thisRead=read(inotifyFd,buffer,32000);
     p=buffer;
@@ -125,23 +128,34 @@ char const* Inotify_Get_Next_Change() {
   if((end-p)>=sizeof(inotify_event)){
     auto event((inotify_event const*)p);
     p+=sizeof(inotify_event)+event->len;
-    auto const i(watches->find(event->wd));
-    if (i==watches->end()){
-      fprintf(stderr,"unknown watch descriptor %d for changed file %s\n", event->wd, event->name);
+    if (event->mask & IN_Q_OVERFLOW) {
+      fprintf(stderr,"Inotify_Get_Next_Change: event queue overflow\n");
+      return INOTIFY_EVENT_QUEUE_OVERFLOW;
     }
-    else{
-      if(event->len){ // len is zero if watched directory changes
-        result=(*i).second+"/"+event->name;
+    else {
+      auto const i(watches->find(event->wd));
+      if (i==watches->end()){
+        fprintf(stderr,"Inotify_Get_Next_Change: unknown watch descriptor %d for changed file %s\n", event->wd, event->name);
+        return INOTIFY_UNWATCHED_FILE;
       }
       else{
-        result=(*i).second;
+        if(event->len){ // len is zero if watched directory changes
+          result=(*i).second+"/"+event->name;
+        }
+        else{
+          result=(*i).second;
+        }
+        if (event->mask & IN_IGNORED) {
+          // watched directory ifself deleted or filesystem unmounted so watch no longer valid
+          watches->erase(i);
+        }
+        /* fprintf(stderr, "Inotify_Get_Next_Change reporting %s\n", result.c_str()); */
+        return result.c_str();
       }
-      /* fprintf(stderr, "Inotify_Get_Next_Change reporting %s\n", result.c_str()); */
-      return result.c_str();
     }
   }
   thisRead=0;
   end=buffer;
   p=buffer;
-  return 0;
+  return INOTIFY_NONE;
 }

@@ -489,14 +489,24 @@ IPC_Get_Commands(bool* AbortPtr,char* Prompt)
          if (inotifyFd != -1 && FD_ISSET(inotifyFd, readfds)){
            /* fprintf(stderr, "inotifyFd readable\n"); */
            char const* fileName=0;
-           while(fileName=Inotify_Get_Next_Change()){
-             fprintf(stderr, "inotify says %s changed\n", fileName);
-             /* some tools use "xxx;339" as a temporary file, odin has
-                no support for filenames containing ';' - it probably never will
-                ... just ignore such files, being temporary there's no point
-                tracking them */
-             if (strchr(fileName, ';')==0){
-               Local_Test((char*)fileName);
+           while((fileName=Inotify_Get_Next_Change()) != INOTIFY_NONE){
+             if (fileName == INOTIFY_EVENT_QUEUE_OVERFLOW)
+             {
+               fprintf(stderr, "inotify says event queue overflowed\n");
+               Local_Test_All();
+             }
+             else if (fileName == INOTIFY_UNWATCHED_FILE) {
+               // noop
+             }
+             else {
+               fprintf(stderr, "inotify says %s changed\n", fileName);
+               /* some tools use "xxx;339" as a temporary file, odin has
+                  no support for filenames containing ';' - it probably never will
+                  ... just ignore such files, being temporary there's no point
+                  tracking them */
+               if (strchr(fileName, ';')==0){
+                 Local_Test((char*)fileName);
+               }
              }
            }
          }
