@@ -40,3 +40,9 @@ fi
 %keep-double-slash.sh == ! <<
 #!/bin/sh
 cat "$1" | sed -e 's=DOUBLE_SLASH=//=g'
+
+
+Pos.h == ../../dg/inc/Pos.h
+PType_.h == ../../dg/inc/PType_.h
+DrvPth.h == ../../dg/inc/DrvPth.h
+FKind_.h == ../../dg/inc/FKind_.h
