@@ -2,6 +2,7 @@
 
 %all.ls==<<
 %gmc.a
+inotify-stub.c+inc_sp=(..):o
 err-no-ipc.c+inc_sp=(..):o
 
 %gmc.c.sm==<<

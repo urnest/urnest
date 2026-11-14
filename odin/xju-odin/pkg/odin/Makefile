@@ -13,7 +13,7 @@ FILES = main.o \
    editline/editline.o editline/complete.o editline/sysunix.o \
    boot/client-yacc.o boot/default-dg.o boot/fsys-yacc.o boot/stub-in.o boot/stub-out.o \
    LookupPlainAbsPath.o \
-   ../gmc/gmc.o \
+   if-inotify.o ../gmc/gmc.o \
    if-nod.o file.o
 
 all: nested odin.exe

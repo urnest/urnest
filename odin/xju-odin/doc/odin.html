@@ -17,7 +17,7 @@
 
 <h2 class="titleHead"> THE ODIN SYSTEM<br />
 REFERENCE MANUAL </h2>
- <div class="author" ><span 
+<div class="author" ><span 
 class="cmr-12">Geoffrey M. Clemm</span></div><br />
 <div class="date" > <span 
 class="cmr-12">*** Odin Version 1.17 ***</span><br />
@@ -41,171 +41,171 @@ class="cmr-12">cache of previously computed derived files. </span></div>
    <div class="tableofcontents">
    <span class="chapterToc" >1 <a 
 href="#x1-20001" id="QQ2-1-2">Introduction</a></span>
-<br />   <span class="sectionToc" >1.1 <a 
+<br />   &#x00A0;<span class="sectionToc" >1.1 <a 
 href="#x1-30001.1" id="QQ2-1-3">Derived Object Managers</a></span>
-<br />   <span class="sectionToc" >1.2 <a 
+<br />   &#x00A0;<span class="sectionToc" >1.2 <a 
 href="#x1-40001.2" id="QQ2-1-4">Odin Objects</a></span>
-<br />   <span class="subsectionToc" >1.2.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.2.1 <a 
 href="#x1-50001.2.1" id="QQ2-1-5">Source and Derived Objects</a></span>
-<br />   <span class="subsectionToc" >1.2.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.2.2 <a 
 href="#x1-60001.2.2" id="QQ2-1-6">The Derived Object Cache</a></span>
-<br />   <span class="sectionToc" >1.3 <a 
+<br />   &#x00A0;<span class="sectionToc" >1.3 <a 
 href="#x1-70001.3" id="QQ2-1-7">Why Not Just Use Make?</a></span>
-<br />   <span class="subsectionToc" >1.3.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.1 <a 
 href="#x1-80001.3.1" id="QQ2-1-8">Dependency Information</a></span>
-<br />   <span class="subsectionToc" >1.3.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.2 <a 
 href="#x1-90001.3.2" id="QQ2-1-9">Specifying Build Variants</a></span>
-<br />   <span class="subsectionToc" >1.3.3 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.3 <a 
 href="#x1-100001.3.3" id="QQ2-1-10">Storing Derived File Variants</a></span>
-<br />   <span class="subsectionToc" >1.3.4 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.4 <a 
 href="#x1-110001.3.4" id="QQ2-1-11">Parallel Builds</a></span>
-<br />   <span class="subsectionToc" >1.3.5 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.5 <a 
 href="#x1-120001.3.5" id="QQ2-1-12">Help</a></span>
-<br />   <span class="subsectionToc" >1.3.6 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.6 <a 
 href="#x1-130001.3.6" id="QQ2-1-13">Errors</a></span>
-<br />   <span class="subsectionToc" >1.3.7 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.7 <a 
 href="#x1-140001.3.7" id="QQ2-1-14">Operations on Lists</a></span>
-<br />   <span class="subsectionToc" >1.3.8 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.8 <a 
 href="#x1-150001.3.8" id="QQ2-1-15">Editing while Building</a></span>
-<br />   <span class="subsectionToc" >1.3.9 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.9 <a 
 href="#x1-160001.3.9" id="QQ2-1-16">Recursive Implicit Rules</a></span>
-<br />   <span class="subsectionToc" >1.3.10 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.10 <a 
 href="#x1-170001.3.10" id="QQ2-1-17">Circular Dependencies</a></span>
-<br />   <span class="subsectionToc" >1.3.11 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.11 <a 
 href="#x1-180001.3.11" id="QQ2-1-18">Efficient Dependency Computation</a></span>
-<br />   <span class="subsectionToc" >1.3.12 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.12 <a 
 href="#x1-190001.3.12" id="QQ2-1-19">Tool Dependencies</a></span>
-<br />   <span class="subsectionToc" >1.3.13 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >1.3.13 <a 
 href="#x1-200001.3.13" id="QQ2-1-20">Availability</a></span>
 <br />   <span class="chapterToc" >2 <a 
 href="#x1-210002" id="QQ2-1-21">The Odinfile</a></span>
-<br />   <span class="sectionToc" >2.1 <a 
+<br />   &#x00A0;<span class="sectionToc" >2.1 <a 
 href="#x1-220002.1" id="QQ2-1-22">Targets</a></span>
-<br />   <span class="sectionToc" >2.2 <a 
+<br />   &#x00A0;<span class="sectionToc" >2.2 <a 
 href="#x1-230002.2" id="QQ2-1-23">Odin-Expressions</a></span>
-<br />   <span class="subsectionToc" >2.2.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >2.2.1 <a 
 href="#x1-240002.2.1" id="QQ2-1-24">Lexical Conventions</a></span>
-<br />   <span class="subsectionToc" >2.2.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >2.2.2 <a 
 href="#x1-250002.2.2" id="QQ2-1-25">Selection Expressions</a></span>
-<br />   <span class="subsectionToc" >2.2.3 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >2.2.3 <a 
 href="#x1-260002.2.3" id="QQ2-1-26">Derivation Expressions</a></span>
-<br />   <span class="subsectionToc" >2.2.4 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >2.2.4 <a 
 href="#x1-270002.2.4" id="QQ2-1-27">Parameterization Expressions</a></span>
-<br />   <span class="subsectionToc" >2.2.5 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >2.2.5 <a 
 href="#x1-280002.2.5" id="QQ2-1-28">String Expressions</a></span>
-<br />   <span class="sectionToc" >2.3 <a 
+<br />   &#x00A0;<span class="sectionToc" >2.3 <a 
 href="#x1-290002.3" id="QQ2-1-29">Virtual Targets</a></span>
-<br />   <span class="sectionToc" >2.4 <a 
+<br />   &#x00A0;<span class="sectionToc" >2.4 <a 
 href="#x1-300002.4" id="QQ2-1-30">Text Targets</a></span>
-<br />   <span class="subsectionToc" >2.4.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >2.4.1 <a 
 href="#x1-310002.4.1" id="QQ2-1-31">Executable Text Targets</a></span>
-<br />   <span class="sectionToc" >2.5 <a 
+<br />   &#x00A0;<span class="sectionToc" >2.5 <a 
 href="#x1-320002.5" id="QQ2-1-32">Command Targets</a></span>
-<br />   <span class="sectionToc" >2.6 <a 
+<br />   &#x00A0;<span class="sectionToc" >2.6 <a 
 href="#x1-330002.6" id="QQ2-1-33">Nested Target Definitions</a></span>
 <br />   <span class="chapterToc" >3 <a 
 href="#x1-340003" id="QQ2-1-34">Getting Started</a></span>
-<br />   <span class="sectionToc" >3.1 <a 
+<br />   &#x00A0;<span class="sectionToc" >3.1 <a 
 href="#x1-350003.1" id="QQ2-1-35">Systems with Several Files</a></span>
-<br />   <span class="sectionToc" >3.2 <a 
+<br />   &#x00A0;<span class="sectionToc" >3.2 <a 
 href="#x1-360003.2" id="QQ2-1-36">Files in Other Directories</a></span>
-<br />   <span class="sectionToc" >3.3 <a 
+<br />   &#x00A0;<span class="sectionToc" >3.3 <a 
 href="#x1-370003.3" id="QQ2-1-37">Recursive Odin Calls</a></span>
-<br />   <span class="sectionToc" >3.4 <a 
+<br />   &#x00A0;<span class="sectionToc" >3.4 <a 
 href="#x1-380003.4" id="QQ2-1-38">Debugging Your Program</a></span>
 <br />   <span class="chapterToc" >4 <a 
 href="#x1-390004" id="QQ2-1-39">Odin-Commands</a></span>
-<br />   <span class="sectionToc" >4.1 <a 
+<br />   &#x00A0;<span class="sectionToc" >4.1 <a 
 href="#x1-400004.1" id="QQ2-1-40">Query Odin-Commands</a></span>
-<br />   <span class="subsectionToc" >4.1.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.1.1 <a 
 href="#x1-410004.1.1" id="QQ2-1-41">Status of Odin Objects</a></span>
-<br />   <span class="subsectionToc" >4.1.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.1.2 <a 
 href="#x1-420004.1.2" id="QQ2-1-42">Error and Warning Messages</a></span>
-<br />   <span class="sectionToc" >4.2 <a 
+<br />   &#x00A0;<span class="sectionToc" >4.2 <a 
 href="#x1-430004.2" id="QQ2-1-43">Copy Odin-Commands</a></span>
                                                                                          
                                                                                          
-<br />   <span class="subsectionToc" >4.2.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.2.1 <a 
 href="#x1-440004.2.1" id="QQ2-1-44">Copying to Standard Output</a></span>
-<br />   <span class="subsectionToc" >4.2.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.2.2 <a 
 href="#x1-450004.2.2" id="QQ2-1-45">Editing with the Copy Odin-Command</a></span>
-<br />   <span class="sectionToc" >4.3 <a 
+<br />   &#x00A0;<span class="sectionToc" >4.3 <a 
 href="#x1-460004.3" id="QQ2-1-46">Execute Odin-Commands</a></span>
-<br />   <span class="sectionToc" >4.4 <a 
+<br />   &#x00A0;<span class="sectionToc" >4.4 <a 
 href="#x1-470004.4" id="QQ2-1-47">Variable Assignment Odin-Commands</a></span>
-<br />   <span class="subsectionToc" >4.4.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.1 <a 
 href="#x1-480004.4.1" id="QQ2-1-48">Dir</a></span>
-<br />   <span class="subsectionToc" >4.4.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.2 <a 
 href="#x1-490004.4.2" id="QQ2-1-49">BuildHosts, MaxBuilds</a></span>
-<br />   <span class="subsectionToc" >4.4.3 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.3 <a 
 href="#x1-500004.4.3" id="QQ2-1-50">KeepGoing</a></span>
-<br />   <span class="subsectionToc" >4.4.4 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.4 <a 
 href="#x1-510004.4.4" id="QQ2-1-51">History</a></span>
-<br />   <span class="subsectionToc" >4.4.5 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.5 <a 
 href="#x1-520004.4.5" id="QQ2-1-52">ErrLevel, WarnLevel, LogLevel</a></span>
-<br />   <span class="subsectionToc" >4.4.6 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.6 <a 
 href="#x1-530004.4.6" id="QQ2-1-53">HelpLevel</a></span>
-<br />   <span class="subsectionToc" >4.4.7 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.7 <a 
 href="#x1-540004.4.7" id="QQ2-1-54">VerifyLevel</a></span>
-<br />   <span class="subsectionToc" >4.4.8 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.8 <a 
 href="#x1-550004.4.8" id="QQ2-1-55">Size</a></span>
-<br />   <span class="subsectionToc" >4.4.9 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.4.9 <a 
 href="#x1-560004.4.9" id="QQ2-1-56">Environment Variables</a></span>
-<br />   <span class="sectionToc" >4.5 <a 
+<br />   &#x00A0;<span class="sectionToc" >4.5 <a 
 href="#x1-570004.5" id="QQ2-1-57">Help</a></span>
-<br />   <span class="subsectionToc" >4.5.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.5.1 <a 
 href="#x1-580004.5.1" id="QQ2-1-58">Source Type Help</a></span>
-<br />   <span class="subsectionToc" >4.5.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.5.2 <a 
 href="#x1-590004.5.2" id="QQ2-1-59">Derivation Help</a></span>
-<br />   <span class="subsectionToc" >4.5.3 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.5.3 <a 
 href="#x1-600004.5.3" id="QQ2-1-60">Parameterization Help</a></span>
-<br />   <span class="subsectionToc" >4.5.4 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >4.5.4 <a 
 href="#x1-610004.5.4" id="QQ2-1-61">Variable Help</a></span>
 <br />   <span class="appendixToc" >A <a 
 href="#x1-62000A" id="QQ2-1-62">Dependency Database Utilities</a></span>
-<br />   <span class="sectionToc" >A.1 <a 
+<br />   &#x00A0;<span class="sectionToc" >A.1 <a 
 href="#x1-63000A.1" id="QQ2-1-63">Testing Host Files for Changes</a></span>
-<br />   <span class="sectionToc" >A.2 <a 
+<br />   &#x00A0;<span class="sectionToc" >A.2 <a 
 href="#x1-64000A.2" id="QQ2-1-64">Redoing a Particular Derivation Step</a></span>
-<br />   <span class="sectionToc" >A.3 <a 
+<br />   &#x00A0;<span class="sectionToc" >A.3 <a 
 href="#x1-65000A.3" id="QQ2-1-65">Browsing the Dependency Database</a></span>
 <br />   <span class="appendixToc" >B <a 
 href="#x1-66000B" id="QQ2-1-66">Tool Package Libraries</a></span>
-<br />   <span class="sectionToc" >B.1 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.1 <a 
 href="#x1-67000B.1" id="QQ2-1-67">Tool Packages</a></span>
-<br />   <span class="subsectionToc" >B.1.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.1.1 <a 
 href="#x1-68000B.1.1" id="QQ2-1-68">Tool Package Selection</a></span>
-<br />   <span class="subsectionToc" >B.1.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.1.2 <a 
 href="#x1-69000B.1.2" id="QQ2-1-69">Versioned Tool Packages</a></span>
-<br />   <span class="sectionToc" >B.2 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.2 <a 
 href="#x1-70000B.2" id="QQ2-1-70">Derivation Graphs</a></span>
-<br />   <span class="sectionToc" >B.3 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.3 <a 
 href="#x1-71000B.3" id="QQ2-1-71">Source Declarations</a></span>
-<br />   <span class="sectionToc" >B.4 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.4 <a 
 href="#x1-72000B.4" id="QQ2-1-72">Object Type Declarations</a></span>
-<br />   <span class="subsectionToc" >B.4.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.4.1 <a 
 href="#x1-73000B.4.1" id="QQ2-1-73">Built-In Supertypes</a></span>
-<br />   <span class="subsectionToc" >B.4.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.4.2 <a 
 href="#x1-74000B.4.2" id="QQ2-1-74">Built-In Derived Object Types</a></span>
-<br />   <span class="sectionToc" >B.5 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.5 <a 
 href="#x1-75000B.5" id="QQ2-1-75">Parameter Type Declarations</a></span>
-<br />   <span class="sectionToc" >B.6 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.6 <a 
 href="#x1-76000B.6" id="QQ2-1-76">Environment Variable Declarations</a></span>
-<br />   <span class="sectionToc" >B.7 <a 
+<br />   &#x00A0;<span class="sectionToc" >B.7 <a 
 href="#x1-77000B.7" id="QQ2-1-77">Tool Declarations</a></span>
-<br />   <span class="subsectionToc" >B.7.1 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.1 <a 
 href="#x1-78000B.7.1" id="QQ2-1-78">Input-Expressions</a></span>
-<br />   <span class="subsectionToc" >B.7.2 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.2 <a 
 href="#x1-79000B.7.2" id="QQ2-1-79">Ignoring the Status of a Tool Input</a></span>
-<br />   <span class="subsectionToc" >B.7.3 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.3 <a 
 href="#x1-80000B.7.3" id="QQ2-1-80">Ignoring Changes to the Value of a Tool Input</a></span>
-<br />   <span class="subsectionToc" >B.7.4 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.4 <a 
 href="#x1-81000B.7.4" id="QQ2-1-81">EXEC Tool</a></span>
-<br />   <span class="subsectionToc" >B.7.5 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.5 <a 
 href="#x1-82000B.7.5" id="QQ2-1-82">READ-LIST Tool</a></span>
-<br />   <span class="subsectionToc" >B.7.6 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.6 <a 
 href="#x1-83000B.7.6" id="QQ2-1-83">COLLECT Tool</a></span>
-<br />   <span class="subsectionToc" >B.7.7 <a 
+<br />   &#x00A0;&#x00A0;<span class="subsectionToc" >B.7.7 <a 
 href="#x1-84000B.7.7" id="QQ2-1-84">READ-REFERENCE Tool</a></span>
 <br />   <span class="appendixToc" >C <a 
 href="#x1-85000C" id="QQ2-1-85">Derivation Graph Syntax</a></span>
@@ -216,7 +216,6 @@ href="#x1-86000D" id="QQ2-1-86">Derivation Graph Example</a></span>
                                                                                          
    <h2 class="chapterHead"><span class="titlemark">Chapter&#x00A0;1</span><br /><a 
  id="x1-20001"></a>Introduction</h2>
-   
    <h3 class="sectionHead"><span class="titlemark">1.1   </span> <a 
  id="x1-30001.1"></a>Derived Object Managers</h3>
 <!--l. 40--><p class="noindent" >A software environment can be simplified if the user&#8217;s attention is focused on the information provided by the
@@ -238,7 +237,7 @@ class="cmti-10">odin-expressions</span>, and the specification language is
 an extended production system called a <span 
 class="cmti-10">derivation graph </span>in which each tool is described by a single
 declaration.
-   
+<!--l. 70--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">1.2   </span> <a 
  id="x1-40001.2"></a>Odin Objects</h3>
 <!--l. 72--><p class="noindent" >Each Odin object is either a <span 
@@ -248,7 +247,7 @@ class="cmti-10">list </span>(an ordered sequence of objects). An example of a fi
 containing source code, an executable binary file, or an output file from a test run. An example of a
 string is a command flag. An example of a list is the source files of a program or the arguments to a
 command.
-   
+<!--l. 81--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.2.1   </span> <a 
  id="x1-50001.2.1"></a>Source and Derived Objects</h4>
 <!--l. 83--><p class="noindent" >Source objects are files that can be created or modified directly by the user. They can be regular files, directories, or
@@ -264,7 +263,7 @@ only by the Odin system itself, not by users. Examples of objects that can be de
 code are a cross reference listing, executable binary code, or the list of files referenced by <span 
 class="cmtt-10">#include</span>
 statements.
-   
+<!--l. 106--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.2.2   </span> <a 
  id="x1-60001.2.2"></a>The Derived Object Cache</h4>
 <!--l. 109--><p class="noindent" >In the Odin system, all derived objects are stored in a directory called the <span 
@@ -307,7 +306,7 @@ class="cmtt-10">id.type</span>.
 is not available, set the environment variable <span 
 class="tcrm-1000">$</span>ODIN_LOCALIPC and Unix domain sockets will be used
 instead.
-   
+<!--l. 146--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">1.3   </span> <a 
  id="x1-70001.3"></a>Why Not Just Use Make?</h3>
 <!--l. 148--><p class="noindent" >The most ubiquitous build manager is Stu Feldman&#8217;s Make program<span class="cite">[<span 
@@ -324,7 +323,7 @@ not performed. Poor support for variant builds consists primarily of problems wi
 storing the intermediate files for the variants. An indication of the difficulty of specifying a complex build variant is
 that often the only way to find out what a given build description means is to run Make and see what kind of
 commands it executes.
-   
+<!--l. 165--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.1   </span> <a 
  id="x1-80001.3.1"></a>Dependency Information</h4>
 <!--l. 167--><p class="noindent" >Inaccurate dependency information results from a variety of causes. If the user maintains the dependency
@@ -361,7 +360,7 @@ a tool like any other tool). This is not feasible in Make because every time a n
 to the version control file, it would assume everything derived from <span 
 class="cmti-10">any </span>version of that file must be
 recomputed.
-   
+<!--l. 221--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.2   </span> <a 
  id="x1-90001.3.2"></a>Specifying Build Variants</h4>
 <!--l. 223--><p class="noindent" >In Make, a derived file variant is specified by changing the values of the appropriate Make variables. For example,
@@ -393,7 +392,7 @@ class="cmtt-10">io.c </span>is used in a build step. If the parameterized
 filename refers to a list of other files, the parameters are inherited by each of the referenced files. Because of the
 controlled scoping provided by Odin parameters and the expressive power of Odin implicit build rules, explicit build
 rules are hardly ever needed in an Odinfile.
-   
+<!--l. 257--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.3   </span> <a 
  id="x1-100001.3.3"></a>Storing Derived File Variants</h4>
 <!--l. 259--><p class="noindent" >Make usually stores a derived file in the directory containing the source file from which it is derived, since this allows
@@ -441,12 +440,12 @@ class="cmtt-10">/usr/src/prog.c</span>,
 <!--l. 308--><p class="nopar" > is the executable compiled with level-2 optimization. These extended names are parsed by the Odin
 interpreter, which either maps the name to a source file or to the correct derived file in the derived file
 cache.
-   
+<!--l. 314--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.4   </span> <a 
  id="x1-110001.3.4"></a>Parallel Builds</h4>
 <!--l. 315--><p class="noindent" >Odin provides concurrent parallel builds on local and remote hosts. You just specify a list of build hosts and the
 maximum number of parallel builds.
-   
+<!--l. 319--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.5   </span> <a 
  id="x1-120001.3.5"></a>Help</h4>
 <!--l. 320--><p class="noindent" >Odin provides a powerful help system that uses its knowledge of the currently installed set of implicit rules
@@ -454,35 +453,35 @@ maximum number of parallel builds.
 you what kinds of file extensions are currently recognized, what kinds of files can be derived from a
 specific type of file, and what parameters can be specified to produce a variant of a given derived
 file.
-   
+<!--l. 329--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.6   </span> <a 
  id="x1-130001.3.6"></a>Errors</h4>
 <!--l. 330--><p class="noindent" >Odin maintains a persistent database of all error and warning messages associated with each build step. You can
 request a summary report of all errors and/or warnings associated with all the build steps of a particular derived
 object. For derived object variants, any valid error information from other variants is reused from the database
 rather than recomputed.
-   
+<!--l. 338--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.7   </span> <a 
  id="x1-140001.3.7"></a>Operations on Lists</h4>
 <!--l. 339--><p class="noindent" >Enhanced versions of Make each provide their own idiosyncratic set of operations for manipulating filenames and
 lists of filenames. In Odin, these operations are performed by arbitrary Unix tools &#8211; this is feasible because Odin
 caches the results of these tools in the dependency database.
-   
+<!--l. 345--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.8   </span> <a 
  id="x1-150001.3.8"></a>Editing while Building</h4>
 <!--l. 346--><p class="noindent" >You can edit files that are currently being used for one or more builds, and Odin will automatically recognize the
 changes and redo the parts of the builds that are affected by the changes, before letting the builds
 complete.
-   
                                                                                          
                                                                                          
+<!--l. 351--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.9   </span> <a 
  id="x1-160001.3.9"></a>Recursive Implicit Rules</h4>
 <!--l. 352--><p class="noindent" >Odin allows you to recursively chain implicit rules, so for example, you can specify that the files included by a
 file are the files directly included by the file plus the files included by the files included by the file.
 Even enhanced versions of Make that do support chaining of implicit rules do not allow recursive
 chaining.
-   
+<!--l. 359--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.10   </span> <a 
  id="x1-170001.3.10"></a>Circular Dependencies</h4>
 <!--l. 360--><p class="noindent" >Odin allows a file to depend on itself. This may seem unreasonable until you start writing tools that generate code,
@@ -490,7 +489,7 @@ and you find that it would be very useful to have the tool generate part of itse
 terminate the computation when the tool produces a file that is identical to the one used as input to the
 computation (i.e., when the computation reaches a <span 
 class="cmti-10">fixed-point</span>).
-   
+<!--l. 369--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.11   </span> <a 
  id="x1-180001.3.11"></a>Efficient Dependency Computation</h4>
 <!--l. 370--><p class="noindent" >In very large systems, even when a desired derived file is up-to-date, simply <span 
@@ -499,14 +498,14 @@ which it depends can take Make several minutes. Since Odin can broadcast file ch
 database, dependency computation can be made proportional to the number of file dependencies that have <span 
 class="cmti-10">changed</span>
 rather than the total number of file dependencies.
-   
+<!--l. 379--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.12   </span> <a 
  id="x1-190001.3.12"></a>Tool Dependencies</h4>
 <!--l. 380--><p class="noindent" >Build steps automatically depend on the tools and scripts that produce them, so if you change a tool, Odin will
 recompute anything produced by that tool the next time you request a build. If the tool change did not affect a
 particular run of that tool, the recomputation is short-circuited, and the rest of the derived files that depend on that
 output of the tool are marked as still being valid.
-   
+<!--l. 388--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">1.3.13   </span> <a 
  id="x1-200001.3.13"></a>Availability</h4>
 <!--l. 389--><p class="noindent" >Finally, Odin is portable, free, and available in source form. It can be retrieved via anonymous ftp from the
@@ -517,7 +516,6 @@ class="cmtt-10">ftp.cs.colorado.edu (128.138.243.151)</span>.
                                                                                          
    <h2 class="chapterHead"><span class="titlemark">Chapter&#x00A0;2</span><br /><a 
  id="x1-210002"></a>The Odinfile</h2>
-   
    <h3 class="sectionHead"><span class="titlemark">2.1   </span> <a 
  id="x1-220002.1"></a>Targets</h3>
 <!--l. 402--><p class="noindent" >A build <span 
@@ -552,7 +550,7 @@ class="cmtt-10">Odinfile </span>entry:
 class="cmtt-10">prog </span>should always be equal to the value of the file specified by the
 odin-expression <span 
 class="cmtt-10">prog.c+debug:exe</span>.
-   
+<!--l. 430--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">2.2   </span> <a 
  id="x1-230002.2"></a>Odin-Expressions</h3>
 <!--l. 433--><p class="noindent" >Just as any source file can be named with a source filename, any derived file can be named with an
@@ -574,7 +572,7 @@ class="cmtt-10">src/prog.c</span>, and the <span
 class="cmtt-10">:exe </span>(i.e.
 executable binary) derivation is selected from <span 
 class="cmtt-10">src/prog.c+debug</span>.
-   
+<!--l. 449--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">2.2.1   </span> <a 
  id="x1-240002.2.1"></a>Lexical Conventions</h4>
 <!--l. 451--><p class="noindent" >Lexically, an odin-expression is composed of a sequence of <span 
@@ -592,7 +590,8 @@ operators.
 </pre>
 <!--l. 465--><p class="nopar" > must be escaped to be included in an identifier. A single character can be escaped by preceding it with a backslash
 (e.g. <span 
-class="cmtt-10">lost</span><span class="obeylines-h"><code class="verb">\</code></span><span 
+class="cmtt-10">lost</span><span class="obeylines-h"><span class="verb"><span 
+class="cmtt-10">\</span></span></span><span 
 class="cmtt-10">+found</span>). A sequence of characters can be escaped by enclosing them in single quote marks (e.g.
 <span 
 class="cmtt-10">&#8217;lost+found&#8217;</span>).
@@ -610,7 +609,7 @@ example, the odin-expression:
 (such as values of parameters) or for the empty expression <span 
 class="cmtt-10">() </span>which represents an immutable empty
 file.
-   
+<!--l. 487--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">2.2.2   </span> <a 
  id="x1-250002.2.2"></a>Selection Expressions</h4>
 <!--l. 490--><p class="noindent" >A selection expression, indicated by the slash operator, selects a file from a directory. The argument to the slash
@@ -627,8 +626,10 @@ class="cmtt-10">src</span>. (The careful reader will note that an odin-expressio
 entirely of selection expressions bears an uncanny resemblance to a standard Unix filename.) Any special
 character in the key must be escaped. For example, <span 
 class="cmtt-10">prog.c++ </span>must be escaped, as in <span 
-class="cmtt-10">prog.c</span><span class="obeylines-h"><code class="verb">\</code></span><span 
-class="cmtt-10">+</span><span class="obeylines-h"><code class="verb">\</code></span><span 
+class="cmtt-10">prog.c</span><span class="obeylines-h"><span class="verb"><span 
+class="cmtt-10">\</span></span></span><span 
+class="cmtt-10">+</span><span class="obeylines-h"><span class="verb"><span 
+class="cmtt-10">\</span></span></span><span 
 class="cmtt-10">+ </span>or
 <span 
 class="cmtt-10">&#8217;prog.c++&#8217;</span>.
@@ -655,7 +656,7 @@ following relationships hold:
 href="#x1-71000B.3">B.3<!--tex4ht:ref: sourcedecl --></a>), and the root is used to determine
 the object type of generic objects derived from the file (see Section&#x00A0;<a 
 href="#x1-73000B.4.1">B.4.1<!--tex4ht:ref: builtin --></a>).
-   
+<!--l. 527--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">2.2.3   </span> <a 
  id="x1-260002.2.3"></a>Derivation Expressions</h4>
 <!--l. 529--><p class="noindent" >A derivation expression, indicated by the colon operator, is used to specify a derived object. The argument to the
@@ -697,7 +698,7 @@ odin-expressions:
 </pre>
 <!--l. 558--><p class="nopar" > An element of a derived directory cannot be another directory, although it can be a symbolic link to another
 directory.
-   
+<!--l. 562--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">2.2.4   </span> <a 
  id="x1-270002.2.4"></a>Parameterization Expressions</h4>
 <!--l. 564--><p class="noindent" >A parameterization expression, indicated by the plus-sign operator, extends an object with additional information
@@ -839,7 +840,7 @@ class="cmtt-10">my.prms </span>contained the text:
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;+debug&#x00A0;+lib_sp=(/local/lib)&#x00A0;+lib=socket&#x00A0;+lib=dbm&#x00A0;+gnu&#x00A0;:exe
 </pre>
 <!--l. 680--><p class="nopar" > would be equivalent.
-   
+<!--l. 683--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">2.2.5   </span> <a 
  id="x1-280002.2.5"></a>String Expressions</h4>
 <!--l. 685--><p class="noindent" >A string expression, indicated by the equal-sign operator followed by an identifier, is used to specify arguments to
@@ -859,7 +860,7 @@ class="cmtt-10">cxv</span>. For example in the odin-expression:
 <!--l. 695--><p class="nopar" > <span 
 class="cmtt-10">mylib.a </span>refers to the file of that name in the current directory while <span 
 class="cmtt-10">FRED </span>is a string.
-   
+<!--l. 699--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">2.3   </span> <a 
  id="x1-290002.3"></a>Virtual Targets</h3>
 <!--l. 702--><p class="noindent" >In addition to targets, an <span 
@@ -929,7 +930,7 @@ class="cmtt-10">src/models </span>were a host file containing the text:
 <!--l. 757--><p class="nopar" > obtains the virtual target for <span 
 class="cmtt-10">%fastprog </span>from <span 
 class="cmtt-10">src/models</span>.
-   
+<!--l. 761--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">2.4   </span> <a 
  id="x1-300002.4"></a>Text Targets</h3>
 <!--l. 764--><p class="noindent" >The value of a target can be specified directly as lines of text (a <span 
@@ -981,7 +982,7 @@ TAG
 <!--l. 802--><p class="nopar" > defines the contents of the file <span 
 class="cmtt-10">vowels </span>to be the five characters: &#8221;<span 
 class="cmtt-10">aeiou</span>&#8221;.
-   
+<!--l. 806--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">2.4.1   </span> <a 
  id="x1-310002.4.1"></a>Executable Text Targets</h4>
 <!--l. 809--><p class="noindent" >Execute permission can be set for a text target by specifying it to be an <span 
@@ -1000,7 +1001,7 @@ entry:
 </pre>
 <!--l. 819--><p class="nopar" > specifies <span 
 class="cmtt-10">%backup </span>to be an executable text target.
-   
+<!--l. 823--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">2.5   </span> <a 
  id="x1-320002.5"></a>Command Targets</h3>
 <!--l. 826--><p class="noindent" >A target is a <span 
@@ -1028,7 +1029,7 @@ host-command:
 <!--l. 843--><p class="nopar" > makes sure <span 
 class="cmtt-10">prog </span>is up-to-date with respect to <span 
 class="cmtt-10">prog.c.sm+debug:exe</span>, and then executes it.
-   
+<!--l. 848--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">2.6   </span> <a 
  id="x1-330002.6"></a>Nested Target Definitions</h3>
 <!--l. 851--><p class="noindent" >A file containing additional target definitions can be specified in a <span 
@@ -1105,7 +1106,6 @@ class="cmtt-10">/u/fred/hello</span>.
 &#x00A0;&#x00A0;&#x00A0;Hello&#x00A0;World.
 </pre>
 <!--l. 912--><p class="nopar" >
-   
    <h3 class="sectionHead"><span class="titlemark">3.1   </span> <a 
  id="x1-350003.1"></a>Systems with Several Files</h3>
 <!--l. 917--><p class="noindent" >Interesting systems will usually consist of more than one file. In Odin, you list the source files that make up the
@@ -1197,7 +1197,7 @@ both re-used, as you would expect. Somewhat more surprising may be that Odin not
 modified <span 
 class="cmtt-10">print.c </span>produced the same object code. Odin then skips the link phase since the old executable is still
 valid.
-   
+<!--l. 990--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">3.2   </span> <a 
  id="x1-360003.2"></a>Files in Other Directories</h3>
 <!--l. 992--><p class="noindent" >The files in a system model can be in any directory, using either absolute or relative pathnames. Odin knows that
@@ -1224,7 +1224,7 @@ the other in your system model.
 &#x00A0;&#x00A0;&#x00A0;%17&#x00A0;odin&#x00A0;hello
 </pre>
 <!--l. 1011--><p class="nopar" >
-   
+<!--l. 1014--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">3.3   </span> <a 
  id="x1-370003.3"></a>Recursive Odin Calls</h3>
 <!--l. 1016--><p class="noindent" >Suppose that <span 
@@ -1263,7 +1263,7 @@ class="cmtt-10">odin hello </span>is sufficient.
 &#x00A0;&#x00A0;&#x00A0;21%&#x00A0;odin&#x00A0;hello
 </pre>
 <!--l. 1038--><p class="nopar" >
-   
+<!--l. 1041--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">3.4   </span> <a 
  id="x1-380003.4"></a>Debugging Your Program</h3>
 <!--l. 1043--><p class="noindent" >Odin uses parameters instead of tool flags to modify the behavior of tools. In particular, <span 
@@ -1327,7 +1327,6 @@ and <span
 class="cmti-10">variable assignment odin-commands</span>. If the Odin interpreter encounters a question-mark in an
 odin-command, it generates a help message describing what could have been typed at the location of the
 question-mark.
-   
    <h3 class="sectionHead"><span class="titlemark">4.1   </span> <a 
  id="x1-400004.1"></a>Query Odin-Commands</h3>
 <!--l. 1101--><p class="noindent" >A <span 
@@ -1350,7 +1349,7 @@ class="cmtt-10">ErrLevel </span>and <span
 class="cmtt-10">WarnLevel </span>variables (see
 Section&#x00A0;<a 
 href="#x1-520004.4.5">4.4.5<!--tex4ht:ref: errlevel --></a>).
-   
+<!--l. 1118--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.1.1   </span> <a 
  id="x1-410004.1.1"></a>Status of Odin Objects</h4>
 <!--l. 1120--><p class="noindent" >Associated with each Odin object is a status level, where the status level is one of <span 
@@ -1381,7 +1380,7 @@ class="cmtt-10">NOFILE </span>if the host file does not exist, the status of the
 (see Section&#x00A0;<a 
 href="#x1-220002.1">2.1<!--tex4ht:ref: target --></a>) if it is a target, and otherwise <span 
 class="cmtt-10">OK</span>.
-   
+<!--l. 1145--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.1.2   </span> <a 
  id="x1-420004.1.2"></a>Error and Warning Messages</h4>
 <!--l. 1147--><p class="noindent" >The warning or error messages produced by all tool invocations are saved by the Odin system. The difference
@@ -1413,7 +1412,7 @@ class="cmtt-10">prog.c:exe</span>
 object. The <span 
 class="cmtt-10">:warn </span>derivation produces a text file containing both warning and error messages for an
 object.
-   
+<!--l. 1174--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">4.2   </span> <a 
  id="x1-430004.2"></a>Copy Odin-Commands</h3>
 <!--l. 1177--><p class="noindent" >A <span 
@@ -1449,7 +1448,7 @@ class="cmtt-10">/usr/src/prog.c:exe </span>is
 <span 
 class="cmtt-10">prog.c.exe</span>.
 <!--l. 1205--><p class="indent" >   If a list is copied into a directory, each element of the list is copied individually into the directory.
-   
+<!--l. 1208--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.2.1   </span> <a 
  id="x1-440004.2.1"></a>Copying to Standard Output</h4>
 <!--l. 1210--><p class="noindent" >If the destination object is omitted from a copy-to odin-command, the specified object is displayed on the current
@@ -1473,7 +1472,7 @@ class="cmtt-10">prog.c</span>. Note that if d1 is a directory:
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;d1/Odinfile&#x00A0;&#x003E;
 </pre>
 <!--l. 1223--><p class="nopar" >
-   
+<!--l. 1225--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.2.2   </span> <a 
  id="x1-450004.2.2"></a>Editing with the Copy Odin-Command</h4>
 <!--l. 1227--><p class="noindent" >If only the destination object is specified in a copy-from odin-command, the specified object is given to the
@@ -1493,7 +1492,7 @@ class="cmtt-10">emacs</span>, then the odin-command:
 <!--l. 1235--><p class="nopar" > invokes the <span 
 class="cmtt-10">emacs </span>editor on the file <span 
 class="cmtt-10">prog.c</span>.
-   
+<!--l. 1239--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">4.3   </span> <a 
  id="x1-460004.3"></a>Execute Odin-Commands</h3>
 <!--l. 1242--><p class="noindent" >An <span 
@@ -1518,7 +1517,7 @@ characters by preceding it with a backslash.
 <!--l. 1267--><p class="indent" >   If the host-command is omitted, the Odin object itself is executed. If execute permission is set for the Odin
 object, it is given to the host operating system for execution; otherwise, the Odin object is assumed to contain
 odin-commands that are to be executed by the Odin interpreter.
-   
+<!--l. 1274--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">4.4   </span> <a 
  id="x1-470004.4"></a>Variable Assignment Odin-Commands</h3>
 <!--l. 1277--><p class="noindent" >The behavior of the Odin interpreter can be modified by changing the value of an <span 
@@ -1573,7 +1572,7 @@ class="cmtt-10">ODIN</span>. For example, the initial value for <span
 class="cmtt-10">MaxBuilds </span>is specified
 in the <span 
 class="cmtt-10">ODINMAXBUILDS </span>environment variable.
-   
+<!--l. 1327--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.1   </span> <a 
  id="x1-480004.4.1"></a>Dir</h4>
 <!--l. 1329--><p class="noindent" >The current working directory can be changed by assigning a new value to the <span 
@@ -1581,7 +1580,7 @@ class="cmtt-10">Dir </span>variable. The value of the current
 working directory is especially significant for Odin, since Odin identifies source objects by their absolute pathname,
 and the current working directory provides the absolute pathname for all relative names given to the Odin
 interpreter.
-   
+<!--l. 1336--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.2   </span> <a 
  id="x1-490004.4.2"></a>BuildHosts, MaxBuilds</h4>
 <!--l. 1338--><p class="noindent" >The <span 
@@ -1597,7 +1596,7 @@ class="cmtt-10">BuildHosts </span>must have the same machine architecture and fi
 builds on non-equivalent machines are desired, this can be achieved by extending the tool packages (see
 Section&#x00A0;<a 
 href="#x1-67000B.1">B.1<!--tex4ht:ref: package --></a>).
-   
+<!--l. 1352--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.3   </span> <a 
  id="x1-500004.4.3"></a>KeepGoing</h4>
 <!--l. 1355--><p class="noindent" >When a build step reports errors, Odin will continue with build steps that do not depend on the failed build step.
@@ -1605,15 +1604,15 @@ Setting the value of the <span
 class="cmtt-10">KeepGoing </span>variable to <span 
 class="cmtt-10">no </span>will cause Odin to terminate the build when any build step
 reports an error (similar to the default behavior of Make).
-   
+<!--l. 1361--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.4   </span> <a 
  id="x1-510004.4.4"></a>History</h4>
 <!--l. 1364--><p class="noindent" >The <span 
 class="cmtt-10">History </span>variable specifies whether emacs-like history and command line editing is supported by Odin when it is
 used as an interactive command interpreter.
-   
                                                                                          
                                                                                          
+<!--l. 1368--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.5   </span> <a 
  id="x1-520004.4.5"></a>ErrLevel, WarnLevel, LogLevel</h4>
 <!--l. 1371--><p class="noindent" >When an odin-command is executed, Odin indicates any errors or warnings associated with the odin-expressions
@@ -1627,7 +1626,7 @@ steps).
 each tool that is invoked to satisfy a given request. The <span 
 class="cmtt-10">LogLevel </span>variable specifies how detailed these messages
 are.
-   
+<!--l. 1386--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.6   </span> <a 
  id="x1-530004.4.6"></a>HelpLevel</h4>
 <!--l. 1389--><p class="noindent" >The <span 
@@ -1636,32 +1635,28 @@ parameter types (see Section&#x00A0;<a
 href="#x1-570004.5">4.5<!--tex4ht:ref: help --></a>). Normally, only commonly used types are described, but the <span 
 class="cmtt-10">HelpLevel </span>can be
 increased to have all possible types described.
-   
+<!--l. 1395--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.7   </span> <a 
  id="x1-540004.4.7"></a>VerifyLevel</h4>
-<!--l. 1398--><p class="noindent" >By default, Odin checks the modification dates of all relevant source files at the beginning of an Odin session
-and before each interactive odin-command. If all file modifications during the session are performed
-through copy odin-commands or through an editor that has been upgraded to send a <span 
-class="cmtt-10">filename!:test</span>
-odin-command to Odin whenever <span 
-class="cmtt-10">filename </span>is modified, the <span 
-class="cmtt-10">VerifyLevel </span>variable can be set to <span 
-class="cmtt-10">1 </span>and only the
-check at the beginning of the session is performed. If all file modifications since the last session have
-been performed in the above manner, <span 
-class="cmtt-10">VerifyLevel </span>can be set to <span 
-class="cmtt-10">0 </span>and the initial check is avoided as
-well.
-   
+<!--l. 1398--><p class="noindent" >By default, Odin checks the modification dates of all relevant source files at the beginning of an Odin session and
+before each interactive odin-command. With the <span 
+class="cmtt-10">VerifyLevel </span>variable set to <span 
+class="cmtt-10">1 </span>Odin will use Linux inotify to track
+changes. With the <span 
+class="cmtt-10">VerifyLevel </span>variable set to <span 
+class="cmtt-10">2 </span>Odin expects all source file changes to be explicitly indicated via
+the <span 
+class="cmtt-10">filename!:test </span>odin-command,
+<!--l. 1405--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.8   </span> <a 
  id="x1-550004.4.8"></a>Size</h4>
-<!--l. 1413--><p class="noindent" >The value of the <span 
+<!--l. 1407--><p class="noindent" >The value of the <span 
 class="cmtt-10">Size </span>variable indicates how much disk space (in kilobytes) is currently being used by derived
 files.
-   
+<!--l. 1410--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.4.9   </span> <a 
  id="x1-560004.4.9"></a>Environment Variables</h4>
-<!--l. 1419--><p class="noindent" >Environment variables can be used in odin-commands. For example, if the environment variable <span 
+<!--l. 1413--><p class="noindent" >Environment variables can be used in odin-commands. For example, if the environment variable <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">HOME </span>has the value
 <span 
@@ -1672,7 +1667,7 @@ class="cmtt-10">/u/geoff</span>, then the two odin-commands:
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;$HOME/prog.c&#x00A0;:exe
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;/u/geoff/prog.c&#x00A0;:exe
 </pre>
-<!--l. 1425--><p class="nopar" > are equivalent. The value of an environment variable can be quoted by immediately preceding it with a quoted
+<!--l. 1419--><p class="nopar" > are equivalent. The value of an environment variable can be quoted by immediately preceding it with a quoted
 identifier. For example, if the value of <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">PATH </span>is <span 
@@ -1683,30 +1678,30 @@ class="cmtt-10">/bin:/usr/bin</span>, then the two odin-commands:
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;+path=&#8217;/etc:&#8217;$PATH
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;+path=&#8217;/etc:/bin:/usr/bin&#8217;
 </pre>
-<!--l. 1434--><p class="nopar" > are equivalent.
-<!--l. 1437--><p class="indent" >   The environment variable <span 
+<!--l. 1428--><p class="nopar" > are equivalent.
+<!--l. 1431--><p class="indent" >   The environment variable <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">ODINCACHE </span>is set by Odin to be the location of the cache directory (see
 Section&#x00A0;<a 
 href="#x1-60001.2.2">1.2.2<!--tex4ht:ref: cache --></a>).
-<!--l. 1440--><p class="indent" >   An environment variable is given a new value with a variable assignment odin-command of the
+<!--l. 1434--><p class="indent" >   An environment variable is given a new value with a variable assignment odin-command of the
 form:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-78">
 &#x00A0;&#x00A0;&#x00A0;Variable&#x00A0;=&#x00A0;!Value
 </pre>
-<!--l. 1444--><p class="nopar" > For example, the odin-command:
+<!--l. 1438--><p class="nopar" > For example, the odin-command:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-79">
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;HOME&#x00A0;=&#x00A0;!/u/clemm
 </pre>
-<!--l. 1448--><p class="nopar" > sets the value of the environment variable <span 
+<!--l. 1442--><p class="nopar" > sets the value of the environment variable <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">HOME </span>to be <span 
 class="cmtt-10">/u/clemm</span>.
-<!--l. 1451--><p class="indent" >   Although any environment variable can be used in odin-commands, only environment variables declared in a tool
+<!--l. 1445--><p class="indent" >   Although any environment variable can be used in odin-commands, only environment variables declared in a tool
 package (see Section&#x00A0;<a 
 href="#x1-76000B.6">B.6<!--tex4ht:ref: envvardecl --></a>) can be used in <span 
 class="cmtt-10">Odinfile </span>target definitions (see Section&#x00A0;<a 
@@ -1714,16 +1709,16 @@ href="#x1-220002.1">2.1<!--tex4ht:ref: target --></a>) The value of a declared
 environment variable is obtained from the environment at the time the current cache was created or reset. If the
 variable was not set in that environment, the default value specified in the derivation graph declaration of the
 variable is used.
-<!--l. 1461--><p class="indent" >   The expressions <img 
-src="odin0x.png" alt="~"  class="tilde" > and <img 
-src="odin1x.png" alt="~"  class="tilde" ><span 
-class="cmtt-10">name </span>are treated as if they were environment variables, bound respectively to the login
-directory of the current user and the login directory of the user with login <span 
+<!--l. 1455--><p class="indent" >   The expressions <img 
+src="odin0x.png" alt="~  "  class="tilde" > and <img 
+src="odin1x.png" alt="~  "  class="tilde" ><span 
+class="cmtt-10">name </span>are treated as if they were environment variables, bound respectively to the
+login directory of the current user and the login directory of the user with login <span 
 class="cmtt-10">name</span>.
-   
+<!--l. 1460--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">4.5   </span> <a 
  id="x1-570004.5"></a>Help</h3>
-<!--l. 1469--><p class="noindent" >A simple context-sensitive help facility is provided to describe the syntax of odin-commands and the currently
+<!--l. 1463--><p class="noindent" >A simple context-sensitive help facility is provided to describe the syntax of odin-commands and the currently
 available object types and parameter types. If a user types a question-mark anywhere in an odin-command, Odin
 provides a description of what could appear at that location in the odin-command. For example, the following
 odin-command provides a syntax summary:
@@ -1753,11 +1748,11 @@ odin-command provides a syntax summary:
 &#x00A0;&#x00A0;&#x00A0;Variable&#x00A0;=&#x00A0;Value
 &#x00A0;&#x00A0;&#x00A0;Variable&#x00A0;=&#x00A0;!Value
 </pre>
-<!--l. 1499--><p class="nopar" >
-   
+<!--l. 1493--><p class="nopar" >
+<!--l. 1495--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.5.1   </span> <a 
  id="x1-580004.5.1"></a>Source Type Help</h4>
-<!--l. 1503--><p class="noindent" >If a list of the declared source object type-names is desired, a question-mark can be put in place of the extension for
+<!--l. 1497--><p class="noindent" >If a list of the declared source object type-names is desired, a question-mark can be put in place of the extension for
 a file. For example, the odin-command:
                                                                                          
                                                                                          
@@ -1769,13 +1764,13 @@ a file. For example, the odin-command:
 &#x00A0;&#x00A0;&#x00A0;.c.sm&#x00A0;..........&#x00A0;C&#x00A0;system&#x00A0;model&#x00A0;containing&#x00A0;a&#x00A0;list&#x00A0;of&#x00A0;filenames
 &#x00A0;&#x00A0;&#x00A0;,v&#x00A0;.............&#x00A0;RCS&#x00A0;version&#x00A0;control&#x00A0;file
 </pre>
-<!--l. 1513--><p class="nopar" > describes the currently recognized type suffixes, where the message contents is derived from the installed tool
+<!--l. 1507--><p class="nopar" > describes the currently recognized type suffixes, where the message contents is derived from the installed tool
 packages (see Section&#x00A0;<a 
 href="#x1-71000B.3">B.3<!--tex4ht:ref: sourcedecl --></a>).
-   
+<!--l. 1512--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.5.2   </span> <a 
  id="x1-590004.5.2"></a>Derivation Help</h4>
-<!--l. 1520--><p class="noindent" >If a list of possible derivations is desired, a question-mark can be put in place of the derivation name, and the Odin
+<!--l. 1514--><p class="noindent" >If a list of possible derivations is desired, a question-mark can be put in place of the derivation name, and the Odin
 system responds with a list of the possible object types that can appear at that position. For example, the
 odin-command:
                                                                                          
@@ -1788,7 +1783,7 @@ odin-command:
 &#x00A0;&#x00A0;&#x00A0;fmt&#x00A0;........&#x00A0;formatted&#x00A0;version
 &#x00A0;&#x00A0;&#x00A0;xref&#x00A0;.......&#x00A0;cross&#x00A0;reference&#x00A0;listing
 </pre>
-<!--l. 1532--><p class="nopar" > states that all of the following are acceptable odin-expressions:
+<!--l. 1526--><p class="nopar" > states that all of the following are acceptable odin-expressions:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-83">
@@ -1797,11 +1792,11 @@ odin-command:
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;:fmt&#x00A0;:fmt
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;:fmt&#x00A0;:xref
 </pre>
-<!--l. 1539--><p class="nopar" >
-   
+<!--l. 1533--><p class="nopar" >
+<!--l. 1535--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.5.3   </span> <a 
  id="x1-600004.5.3"></a>Parameterization Help</h4>
-<!--l. 1543--><p class="noindent" >If a list of the possible parameter types is desired, a question-mark can be put in place of the parameter, and the
+<!--l. 1537--><p class="noindent" >If a list of the possible parameter types is desired, a question-mark can be put in place of the parameter, and the
 Odin system responds with a list of the possible parameter types that can appear at that position. For example, the
 odin-command:
                                                                                          
@@ -1812,7 +1807,7 @@ odin-command:
 &#x00A0;&#x00A0;&#x00A0;lib&#x00A0;........&#x00A0;object&#x00A0;code&#x00A0;library
 &#x00A0;&#x00A0;&#x00A0;debug&#x00A0;......&#x00A0;flag&#x00A0;to&#x00A0;generate&#x00A0;debugging&#x00A0;information
 </pre>
-<!--l. 1553--><p class="nopar" > states that any of the following are acceptable odin-expressions:
+<!--l. 1547--><p class="nopar" > states that any of the following are acceptable odin-expressions:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-85">
@@ -1820,8 +1815,8 @@ odin-command:
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;:fmt&#x00A0;+debug
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;:fmt&#x00A0;+debug&#x00A0;+lib=(/usr/lib/network.a)
 </pre>
-<!--l. 1559--><p class="nopar" >
-<!--l. 1561--><p class="indent" >   A more exact form of parameter help can be specified by indicating which derivation you intend to apply to the
+<!--l. 1553--><p class="nopar" >
+<!--l. 1555--><p class="indent" >   A more exact form of parameter help can be specified by indicating which derivation you intend to apply to the
 parameterized object. For example, the odin-command:
                                                                                          
                                                                                          
@@ -1830,20 +1825,20 @@ parameterized object. For example, the odin-command:
 &#x00A0;&#x00A0;&#x00A0;Possible&#x00A0;Parameters:
 &#x00A0;&#x00A0;&#x00A0;debug&#x00A0;......&#x00A0;flag&#x00A0;to&#x00A0;generate&#x00A0;debugging&#x00A0;information
 </pre>
-<!--l. 1568--><p class="nopar" > states that the following is an acceptable odin-expression:
+<!--l. 1562--><p class="nopar" > states that the following is an acceptable odin-expression:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-87">
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;:fmt&#x00A0;+debug&#x00A0;:o
 </pre>
-<!--l. 1572--><p class="nopar" > Since the <span 
+<!--l. 1566--><p class="nopar" > Since the <span 
 class="cmtt-10">+lib </span>parameter is not relevant to the derivation from <span 
 class="cmtt-10">:fmt </span>to <span 
 class="cmtt-10">:o</span>, it is not listed.
-   
+<!--l. 1570--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">4.5.4   </span> <a 
  id="x1-610004.5.4"></a>Variable Help</h4>
-<!--l. 1578--><p class="noindent" >A list of the available variable names is generated in response to the odin-command,
+<!--l. 1572--><p class="noindent" >A list of the available variable names is generated in response to the odin-command,
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-88">
@@ -1851,14 +1846,14 @@ class="cmtt-10">:o</span>, it is not listed.
 &#x00A0;&#x00A0;&#x00A0;Dir&#x00A0;MaxBuilds&#x00A0;BuildHosts&#x00A0;Size&#x00A0;KeepGoing&#x00A0;History
 &#x00A0;&#x00A0;&#x00A0;LogLevel&#x00A0;ErrLevel&#x00A0;WarnLevel&#x00A0;HelpLevel&#x00A0;VerifyLevel
 </pre>
-<!--l. 1584--><p class="nopar" > A description of the possible values that can be assigned to a given variable is generated in response to the
+<!--l. 1578--><p class="nopar" > A description of the possible values that can be assigned to a given variable is generated in response to the
 odin-command:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-89">
 &#x00A0;&#x00A0;&#x00A0;Variable&#x00A0;=&#x00A0;?
 </pre>
-<!--l. 1589--><p class="nopar" > For example, the odin-command:
+<!--l. 1583--><p class="nopar" > For example, the odin-command:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-90">
@@ -1872,7 +1867,7 @@ odin-command:
 &#x00A0;&#x00A0;&#x00A0;6:&#x00A0;And&#x00A0;names&#x00A0;of&#x00A0;objects&#x00A0;deleted.
 &#x00A0;&#x00A0;&#x00A0;7:&#x00A0;And&#x00A0;names&#x00A0;of&#x00A0;objects&#x00A0;touched&#x00A0;by&#x00A0;broadcast.
 </pre>
-<!--l. 1601--><p class="nopar" > describes the possible values of the <span 
+<!--l. 1595--><p class="nopar" > describes the possible values of the <span 
 class="cmtt-10">LogLevel </span>variable.
                                                                                          
                                                                                          
@@ -1880,7 +1875,7 @@ class="cmtt-10">LogLevel </span>variable.
  id="x1-61001r39"></a>
    <h2 class="appendixHead"><span class="titlemark">Appendix&#x00A0;A</span><br /><a 
  id="x1-62000A"></a>Dependency Database Utilities</h2>
-<!--l. 1610--><p class="noindent" >Odin provides the following utilities for browsing and modifying the dependency database: <span 
+<!--l. 1604--><p class="noindent" >Odin provides the following utilities for browsing and modifying the dependency database: <span 
 class="cmtt-10">:test</span>, <span 
 class="cmtt-10">:redo</span>, <span 
 class="cmtt-10">:inputs</span>,
@@ -1895,10 +1890,10 @@ execute odin-command. For example, the odin-command:
    <pre class="verbatim" id="verbatim-91">
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;:o&#x00A0;!&#x00A0;:redo
 </pre>
-<!--l. 1619--><p class="nopar" > would invoke the <span 
+<!--l. 1613--><p class="nopar" > would invoke the <span 
 class="cmtt-10">:redo </span>utility with <span 
 class="cmtt-10">prog.c:o </span>as its argument.
-<!--l. 1623--><p class="indent" >   Unlike objects named in all other kinds of odin-commands, the object specified as an argument to a database
+<!--l. 1617--><p class="indent" >   Unlike objects named in all other kinds of odin-commands, the object specified as an argument to a database
 utility is <span 
 class="cmti-10">not </span>made up-to-date before the database utility is executed. If you wish the database utility to be
 executed on an up-to-date object, first give the object as an argument to a query odin-command. For
@@ -1909,29 +1904,28 @@ example:
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;:o
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;:o&#x00A0;!&#x00A0;:redo
 </pre>
-<!--l. 1632--><p class="nopar" >
-   
+<!--l. 1626--><p class="nopar" >
    <h3 class="sectionHead"><span class="titlemark">A.1   </span> <a 
  id="x1-63000A.1"></a>Testing Host Files for Changes</h3>
-<!--l. 1636--><p class="noindent" >Normally Odin checks all host files for changes at the beginning of an Odin session and before each interactive
+<!--l. 1630--><p class="noindent" >Normally Odin checks all host files for changes at the beginning of an Odin session and before each interactive
 odin-command (Odin actually performs these checks lazily, and will <span 
 class="cmtt-10">fstat() </span>a file only when it is needed as input
 to a tool). It also checks a particular host file for changes after it is used as the destination of a copy
 odin-command.
-<!--l. 1644--><p class="indent" >   Odin&#8217;s runtime efficiency can be significantly improved by setting the Odin <span 
+<!--l. 1638--><p class="indent" >   Odin&#8217;s runtime efficiency can be significantly improved by setting the Odin <span 
 class="cmtt-10">VerifyLevel </span>variable to <span 
 class="cmtt-10">1 </span>(see
 Section&#x00A0;<a 
 href="#x1-540004.4.7">4.4.7<!--tex4ht:ref: verifylevel --></a>). In this mode, the user (or a tool such as the user&#8217;s editor) must notify Odin with the <span 
 class="cmtt-10">:test </span>utility
 whenever a file changes other than through a copy odin-command.
-<!--l. 1651--><p class="indent" >   For example, the odin-command:
+<!--l. 1645--><p class="indent" >   For example, the odin-command:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-93">
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;/usr/src/prog.c&#x00A0;!&#x00A0;:test
 </pre>
-<!--l. 1654--><p class="nopar" > causes Odin to check to see if <span 
+<!--l. 1648--><p class="nopar" > causes Odin to check to see if <span 
 class="cmtt-10">/usr/src/prog.c </span>has changed, to determine whether objects derived from
 this file must be recomputed. If no source is specified for the <span 
 class="cmtt-10">:test </span>utility, i.e. the odin-command is
@@ -1941,16 +1935,16 @@ just:
    <pre class="verbatim" id="verbatim-94">
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;!&#x00A0;:test
 </pre>
-<!--l. 1661--><p class="nopar" > then all source files known to Odin are checked.
-<!--l. 1664--><p class="indent" >   The Odin distribution includes an <span 
+<!--l. 1655--><p class="nopar" > then all source files known to Odin are checked.
+<!--l. 1658--><p class="indent" >   The Odin distribution includes an <span 
 class="cmtt-10">odin.el </span>file that extends the gnu-emacs editor to issue the appropriate
 <span 
 class="cmti-10">filename</span><span 
 class="cmtt-10">!:test </span>message whenever a file is saved.
-   
+<!--l. 1662--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">A.2   </span> <a 
  id="x1-64000A.2"></a>Redoing a Particular Derivation Step</h3>
-<!--l. 1670--><p class="noindent" >The <span 
+<!--l. 1664--><p class="noindent" >The <span 
 class="cmtt-10">:redo </span>utility allows the user to tell Odin that a particular step in a derivation should be recomputed when it is
 next requested, even if that step has already been computed and inputs to that step have not changed. For example,
 the odin-commands:
@@ -1960,13 +1954,13 @@ the odin-commands:
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;+debug&#x00A0;:o&#x00A0;!&#x00A0;:redo
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;+debug&#x00A0;:o
 </pre>
-<!--l. 1679--><p class="nopar" > causes Odin to redo the <span 
+<!--l. 1673--><p class="nopar" > causes Odin to redo the <span 
 class="cmtt-10">prog.c+debug:o </span>step. This utility is useful when a transient error in a derivation step
 occurs, but the tool that implements the derivation step did not recognize it as a transient error.
-   
+<!--l. 1679--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">A.3   </span> <a 
  id="x1-65000A.3"></a>Browsing the Dependency Database</h3>
-<!--l. 1687--><p class="noindent" >The <span 
+<!--l. 1681--><p class="noindent" >The <span 
 class="cmtt-10">:inputs </span>utility displays the direct inputs to the specified derived object. The <span 
 class="cmtt-10">:outputs </span>utility displays the
 direct outputs of the specified object. The <span 
@@ -1979,9 +1973,9 @@ odin-command:
    <pre class="verbatim" id="verbatim-96">
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;prog.c&#x00A0;+debug&#x00A0;:exe&#x00A0;!:&#x00A0;inputs
 </pre>
-<!--l. 1698--><p class="nopar" > displays the input objects used to compute the derived object <span 
+<!--l. 1692--><p class="nopar" > displays the input objects used to compute the derived object <span 
 class="cmtt-10">prog.c+debug:exe</span>.
-<!--l. 1702--><p class="indent" >   The <span 
+<!--l. 1696--><p class="indent" >   The <span 
 class="cmtt-10">:dpath </span>utility displays a dependency path from one object to another (if there is one). Normally, <span 
 class="cmtt-10">:dpath </span>is
 applied to an object with a trailing <span 
@@ -1991,10 +1985,10 @@ class="cmtt-10">+depend </span>parameter. For example:
    <pre class="verbatim" id="verbatim-97">
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;:exe&#x00A0;+depend=(/usr/include/stdio.h)&#x00A0;!&#x00A0;:dpath
 </pre>
-<!--l. 1708--><p class="nopar" > would display the dependency path from <span 
+<!--l. 1702--><p class="nopar" > would display the dependency path from <span 
 class="cmtt-10">/usr/include/stdio.h </span>to <span 
 class="cmtt-10">prog.c:exe</span>.
-<!--l. 1712--><p class="indent" >   When browsing the dependency database, you may encounter certain internal object types that you
+<!--l. 1706--><p class="indent" >   When browsing the dependency database, you may encounter certain internal object types that you
 have not explicitly declared. For example, if you have declared a tool with multiple outputs, there will
 be an object whose type ends with <span 
 class="cmtt-10">*composite </span>which represents the set of output objects from a
@@ -2009,7 +2003,7 @@ object.
  id="x1-65001r39"></a>
    <h2 class="appendixHead"><span class="titlemark">Appendix&#x00A0;B</span><br /><a 
  id="x1-66000B"></a>Tool Package Libraries</h2>
-<!--l. 1724--><p class="noindent" >In the Odin system, all information about tools, object types, and parameter types is specified in special directories
+<!--l. 1718--><p class="noindent" >In the Odin system, all information about tools, object types, and parameter types is specified in special directories
 called <span 
 class="cmti-10">tool package libraries</span>. When a cache (see Section&#x00A0;<a 
 href="#x1-60001.2.2">1.2.2<!--tex4ht:ref: cache --></a>) is created, <span 
@@ -2019,12 +2013,12 @@ the package is the name of the sub-directory. The list of tool packages and the 
 loaded is specified in a file named <span 
 class="cmtt-10">PKGLST </span>(one package name per line) in the tool package library
 directory.
-<!--l. 1736--><p class="indent" >   A default tool package library that is provided with the Odin distribution is installed into every cache. This
+<!--l. 1730--><p class="indent" >   A default tool package library that is provided with the Odin distribution is installed into every cache. This
 default library is commonly located in <span 
 class="cmtt-10">/usr/local/lib/Odin</span>. Do not add, delete, or modify packages from this
 library. This ensures that installation of newer versions of Odin will not delete or overwrite any local
 modifications.
-<!--l. 1743--><p class="indent" >   A user can have the packages from additional libraries installed by specifying these libraries (separated by
+<!--l. 1737--><p class="indent" >   A user can have the packages from additional libraries installed by specifying these libraries (separated by
 colons) in the <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">ODINPATH </span>environment variable. For example, if a user sets the <span 
@@ -2039,26 +2033,25 @@ with a given name occurs in several package libraries, the package from the libr
 class="tctt-1000">$</span><span 
 class="cmtt-10">ODINPATH</span>
 is used.
-<!--l. 1754--><p class="indent" >   The entries in <span 
+<!--l. 1748--><p class="indent" >   The entries in <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">ODINPATH </span>can also be individual tool packages rather than tool package libraries, in which case
 those packages are added to the list of packages to be installed into the cache.
-   
    <h3 class="sectionHead"><span class="titlemark">B.1   </span> <a 
  id="x1-67000B.1"></a>Tool Packages</h3>
-<!--l. 1763--><p class="noindent" >A tool package is a directory that contains a <span 
+<!--l. 1757--><p class="noindent" >A tool package is a directory that contains a <span 
 class="cmti-10">derivation graph </span>file and any support files that implement the tools
 declared in the derivation graph. If <span 
 class="cmtt-10">pkgx </span>is the name of the tool package, then <span 
 class="cmtt-10">pkgx.dg </span>is the name of the derivation
 graph file.
-<!--l. 1769--><p class="indent" >   The derivation graph is the mechanism for declaring object types, parameter types, environment varables, and
+<!--l. 1763--><p class="indent" >   The derivation graph is the mechanism for declaring object types, parameter types, environment varables, and
 tools for the tool package. It is described in detail in Section&#x00A0;<a 
 href="#x1-70000B.2">B.2<!--tex4ht:ref: derivationgraph --></a>.
-   
+<!--l. 1768--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.1.1   </span> <a 
  id="x1-68000B.1.1"></a>Tool Package Selection</h4>
-<!--l. 1776--><p class="noindent" >The <span 
+<!--l. 1770--><p class="noindent" >The <span 
 class="cmtt-10">odin -R </span>command installs tool packages into the cache that it creates, listing on standard output
 the packages that it installs. By default, <span 
 class="cmtt-10">odin -R </span>loads packages from odin&#8217;s install directory e.g.
@@ -2066,33 +2059,33 @@ class="cmtt-10">odin -R </span>loads packages from odin&#8217;s install director
 class="cmtt-10">/usr/local/lib/Odin</span>. You can load packages from other directories using the <span 
 class="cmtt-10">ODINPKG </span>environment
 variable.
-<!--l. 1782--><p class="indent" >   <span 
+<!--l. 1776--><p class="indent" >   <span 
 class="cmtt-10">ODINPKG </span>is a colon-separated list of directories to search, and odin looks for a <span 
 class="cmtt-10">PKGLST </span>file in each of these in turn.
 PKGLST lists, one per line, the packages to load from that directory.
-<!--l. 1786--><p class="indent" >   Odin does not load &#8221;duplicate&#8221; packages, eg where a <span 
+<!--l. 1780--><p class="indent" >   Odin does not load &#8221;duplicate&#8221; packages, eg where a <span 
 class="cmtt-10">PKGLST </span>file specifies package X, but package
 X has already been loaded via a <span 
 class="cmtt-10">PKGLST </span>from a directory earlier in the <span 
 class="cmtt-10">ODINPKG </span>list, the latter X
 is ignored. You can therefor &#8221;replace&#8221; standard odin packages with your own package of the same
 name.
-<!--l. 1792--><p class="indent" >   Note that although you cannot tell odin not to load a particular standard package, you can achieve the affect by
+<!--l. 1786--><p class="indent" >   Note that although you cannot tell odin not to load a particular standard package, you can achieve the affect by
 creating your own package of the same name with an empty .dg file.
-<!--l. 1796--><p class="indent" >   Note that the standard Odin packages are not detailed in this manual, even though the tutorial makes use of
+<!--l. 1790--><p class="indent" >   Note that the standard Odin packages are not detailed in this manual, even though the tutorial makes use of
 them. Browse the .dg files to see the capabilities of the standard odin packages. Also look for their use in others&#8217;
 Odinfiles (including in the odin distribution).
-   
+<!--l. 1795--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.1.2   </span> <a 
  id="x1-69000B.1.2"></a>Versioned Tool Packages</h4>
                                                                                          
                                                                                          
-<!--l. 1803--><p class="noindent" >By default, a tool package is symbolically linked into each cache in which it is installed. Since the Odin system
+<!--l. 1797--><p class="noindent" >By default, a tool package is symbolically linked into each cache in which it is installed. Since the Odin system
 maintains the dependency of each build step on the package scripts used by that build step, a change to a build
 script will cause the recomputation of all build steps that use that script. In case the script change is an
 enhancement rather than a bug fix, it is often preferable to allow each user to decide when to upgrade his cache to
 use the new packages.
-<!--l. 1813--><p class="indent" >   To provide this functionality, a tool package library can contain a file named <span 
+<!--l. 1807--><p class="indent" >   To provide this functionality, a tool package library can contain a file named <span 
 class="cmtt-10">LIBVER </span>in addition to
 the tool package subdirectories. The <span 
 class="cmtt-10">LIBVER </span>file contains text of the form <span 
@@ -2105,7 +2098,7 @@ version, these changes are not seen by a user until he resets his cache with the
 class="cmtt-10">-R </span>option to the <span 
 class="cmtt-10">odin</span>
 host-command.
-<!--l. 1825--><p class="indent" >   The tool package version installed into a cache is the one specifed by the <span 
+<!--l. 1819--><p class="indent" >   The tool package version installed into a cache is the one specifed by the <span 
 class="cmtt-10">PKGVER.i </span>file. For example,
 if <span 
 class="cmtt-10">LIBVER </span>contained the text <span 
@@ -2122,7 +2115,7 @@ class="cmtt-10">pkgx </span>installs the <span
 class="cmtt-10">1.1-beta </span>version of
 <span 
 class="cmtt-10">pkgx</span>.
-<!--l. 1836--><p class="indent" >   When a new version of the library is installed, the <span 
+<!--l. 1830--><p class="indent" >   When a new version of the library is installed, the <span 
 class="cmtt-10">i </span>in <span 
 class="cmtt-10">PKGVER.i </span>is incremented, e.g. to <span 
 class="cmtt-10">PKGVER.8</span>, and a
@@ -2130,29 +2123,29 @@ class="cmtt-10">PKGVER.8</span>, and a
 class="cmtt-10">PKGVER.8 </span>file is created in each of the package subdirectories. The library can be reverted back to an earlier version
 of the packages by editing the <span 
 class="cmtt-10">LIBVER </span>file.
-   
+<!--l. 1837--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">B.2   </span> <a 
  id="x1-70000B.2"></a>Derivation Graphs</h3>
-<!--l. 1846--><p class="noindent" >A derivation graph consists of a sequence of source, object type, parameter type, environment variable, and tool
+<!--l. 1840--><p class="noindent" >A derivation graph consists of a sequence of source, object type, parameter type, environment variable, and tool
 declarations. A source declaration associates a filename pattern with an object type. An object type declaration
 associates an object type with a set of supertypes. A parameter type declaration associates a parameter type with
 an object type for the parameter values. An environment variable declaration specifies a default value for an
 environment variable. A tool declaration specifies the inputs and outputs of the tool, where the inputs are
 object types, parameter types, odin-expressions, and identifiers, and where the outputs are object
 types.
-<!--l. 1860--><p class="indent" >   In the derivation graph, the following characters are special:
+<!--l. 1854--><p class="indent" >   In the derivation graph, the following characters are special:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-98">
 &#x00A0;&#x00A0;&#x00A0;&#x003C;whitespace&#x003E;&#x00A0;#&#x00A0;\&#x00A0;&#8217;&#x00A0;:&#x00A0;+&#x00A0;=&#x00A0;(&#x00A0;)&#x00A0;/&#x00A0;%&#x00A0;;&#x00A0;?&#x00A0;*&#x00A0;&#x003C;&#x00A0;&#x003E;&#x00A0;@&#x00A0;&amp;&#x00A0;$
 </pre>
-<!--l. 1863--><p class="nopar" > The quoting and commenting conventions for the derivation graph are the same as those for odin-expressions (see
+<!--l. 1857--><p class="nopar" > The quoting and commenting conventions for the derivation graph are the same as those for odin-expressions (see
 Section&#x00A0;<a 
 href="#x1-230002.2">2.2<!--tex4ht:ref: odinexpr --></a>).
-   
+<!--l. 1862--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">B.3   </span> <a 
  id="x1-71000B.3"></a>Source Declarations</h3>
-<!--l. 1871--><p class="noindent" >A source declaration specifies the type for a host file based on the filename of the host file. It consists of a <span 
+<!--l. 1865--><p class="noindent" >A source declaration specifies the type for a host file based on the filename of the host file. It consists of a <span 
 class="cmti-10">filename</span>
 <span 
 class="cmti-10">expression</span>, a right arrow (composed from an equal-sign and a right-angle-bracket), and the name of a
@@ -2168,7 +2161,7 @@ entries:
 &#x00A0;&#x00A0;&#x00A0;s.*&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:sccs;
 &#x00A0;&#x00A0;&#x00A0;*&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:FILE;
 </pre>
-<!--l. 1887--><p class="nopar" > declare that the object type of a filename ending with <span 
+<!--l. 1881--><p class="nopar" > declare that the object type of a filename ending with <span 
 class="cmtt-10">.c </span>is <span 
 class="cmtt-10">:c</span>, the object type of a filename ending with <span 
 class="cmtt-10">.c.c </span>is
@@ -2178,7 +2171,7 @@ class="cmtt-10">s. </span>is <span
 class="cmtt-10">:sccs</span>, and the object type of any filename is
 <span 
 class="cmtt-10">:FILE</span>.
-<!--l. 1893--><p class="indent" >   The following disambiguation rules are used to ensure that every host file has a single object type: if a host
+<!--l. 1887--><p class="indent" >   The following disambiguation rules are used to ensure that every host file has a single object type: if a host
 filename matches both a prefix filename expression and a suffix filename expression, then the host file is an instance
 of the prefix filename expression; if a host filename matches two different prefix filename expressions
 or two different suffix filename expressions, then the host file is an instance of the longer filename
@@ -2193,11 +2186,11 @@ assigned:
 &#x00A0;&#x00A0;&#x00A0;src/s.test.c.c&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;sccs
 &#x00A0;&#x00A0;&#x00A0;src/test&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;FILE
 </pre>
-<!--l. 1909--><p class="nopar" >
-   
+<!--l. 1903--><p class="nopar" >
+<!--l. 1906--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">B.4   </span> <a 
  id="x1-72000B.4"></a>Object Type Declarations</h3>
-<!--l. 1915--><p class="noindent" >An object type declaration consists of the object type being declared, a <span 
+<!--l. 1909--><p class="noindent" >An object type declaration consists of the object type being declared, a <span 
 class="cmti-10">help identifier</span>, a right arrow, and the <span 
 class="cmti-10">direct</span>
 <span 
@@ -2209,7 +2202,7 @@ class="cmti-10">supertypes </span>of the type being declared. For example, the d
 &#x00A0;&#x00A0;&#x00A0;:source&#x00A0;&#8217;source&#x00A0;code&#8217;&#x00A0;=&#x003E;&#x00A0;:FILE;
 &#x00A0;&#x00A0;&#x00A0;:fmt&#x00A0;&#8217;formatted&#x00A0;source&#x00A0;code&#8217;&#x00A0;=&#x003E;&#x00A0;:FILE;
 </pre>
-<!--l. 1924--><p class="nopar" > declare that the direct supertype of <span 
+<!--l. 1918--><p class="nopar" > declare that the direct supertype of <span 
 class="cmtt-10">:c </span>is <span 
 class="cmtt-10">:source</span>, the direct supertype of <span 
 class="cmtt-10">:source </span>is <span 
@@ -2217,7 +2210,7 @@ class="cmtt-10">:FILE</span>, and the direct
 supertype of <span 
 class="cmtt-10">:fmt </span>is <span 
 class="cmtt-10">:FILE</span>.
-<!--l. 1930--><p class="indent" >   The <span 
+<!--l. 1924--><p class="indent" >   The <span 
 class="cmti-10">help identifier </span>is used by the Odin help system to generate messages about the installed types (see
 Section&#x00A0;<a 
 href="#x1-570004.5">4.5<!--tex4ht:ref: help --></a>). The help identifier is followed by a question-mark to indicate that it should be displayed in help
@@ -2225,7 +2218,7 @@ messages. The user can explictly request to see all help identifiers by increasi
 class="cmtt-10">HelpLevel</span>
 variable (see Section&#x00A0;<a 
 href="#x1-530004.4.6">4.4.6<!--tex4ht:ref: helplevel --></a>).
-<!--l. 1938--><p class="indent" >   An object type can be declared with multiple direct supertypes, either in a single declaration or in separate
+<!--l. 1932--><p class="indent" >   An object type can be declared with multiple direct supertypes, either in a single declaration or in separate
 declarations. For example, the derivation graph entries:
                                                                                          
                                                                                          
@@ -2233,14 +2226,14 @@ declarations. For example, the derivation graph entries:
 &#x00A0;&#x00A0;&#x00A0;:fmt.c&#x00A0;&#8217;formatted&#x00A0;version&#x00A0;of&#x00A0;C&#x00A0;code&#8217;&#x00A0;=&#x003E;&#x00A0;:c;
 &#x00A0;&#x00A0;&#x00A0;:fmt.c&#x00A0;&#8217;formatted&#x00A0;version&#x00A0;of&#x00A0;C&#x00A0;code&#8217;&#x00A0;=&#x003E;&#x00A0;:fmt;
 </pre>
-<!--l. 1944--><p class="nopar" > and
+<!--l. 1938--><p class="nopar" > and
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-103">
 &#x00A0;&#x00A0;&#x00A0;:fmt.c&#x00A0;&#8217;formatted&#x00A0;version&#x00A0;of&#x00A0;C&#x00A0;code&#8217;&#x00A0;=&#x003E;&#x00A0;:c&#x00A0;:fmt;
 </pre>
-<!--l. 1948--><p class="nopar" > are equivalent.
-<!--l. 1951--><p class="indent" >   The <span 
+<!--l. 1942--><p class="nopar" > are equivalent.
+<!--l. 1945--><p class="indent" >   The <span 
 class="cmti-10">supertypes </span>of an object type are the transitive closure of the direct supertypes (i.e. the supertypes are the
 direct supertypes and all supertypes of the direct supertypes). For example, from the preceding object type
 declarations, the supertypes of <span 
@@ -2249,7 +2242,7 @@ class="cmtt-10">:c</span>, <span
 class="cmtt-10">:fmt</span>, <span 
 class="cmtt-10">:source</span>, and <span 
 class="cmtt-10">:FILE</span>.
-<!--l. 1959--><p class="indent" >   The supertypes of an object type help determine what objects can be derived from an object of that type. In
+<!--l. 1953--><p class="indent" >   The supertypes of an object type help determine what objects can be derived from an object of that type. In
 particular, if the type of the object <span 
 class="cmtt-10">obj </span>is <span 
 class="cmtt-10">:o</span>, then the odin-expression <span 
@@ -2262,7 +2255,7 @@ class="cmtt-10">:o</span>, or if <span
 class="cmtt-10">:deriv </span>is a supertype of an object
 that can be derived from <span 
 class="cmtt-10">:o</span>.
-<!--l. 1969--><p class="indent" >   In some rare circumstances, a tool produces an object of a specified type, but this object should not be used to
+<!--l. 1963--><p class="indent" >   In some rare circumstances, a tool produces an object of a specified type, but this object should not be used to
 provide this type as an intermediate step in derivations. In this case, the output type of the tool should be declared
 to be a <span 
 class="cmtt-10">base subtype </span>of the specified type. This is indicated by placing angle brackets around the supertype. For
@@ -2272,7 +2265,7 @@ example, the derivation graph entry:
    <pre class="verbatim" id="verbatim-104">
 &#x00A0;&#x00A0;&#x00A0;:dummy_main.c&#x00A0;&#8217;dummy&#x00A0;main&#x00A0;program&#x00A0;for&#x00A0;a&#x00A0;C&#x00A0;executable&#8217;&#x00A0;=&#x003E;&#x00A0;&#x003C;:c&#x003E;;
 </pre>
-<!--l. 1978--><p class="nopar" > declares that the direct base supertype of <span 
+<!--l. 1972--><p class="nopar" > declares that the direct base supertype of <span 
 class="cmtt-10">:dummy</span><span 
 class="cmtt-10">_main.c </span>is <span 
 class="cmtt-10">:c</span>. This states that derivations appropriate to objects
@@ -2284,10 +2277,10 @@ class="cmtt-10">:dummy</span><span
 class="cmtt-10">_main.c</span>
 cannot be used for a derivation that must produce an object of type <span 
 class="cmtt-10">:c</span>.
-   
+<!--l. 1980--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.4.1   </span> <a 
  id="x1-73000B.4.1"></a>Built-In Supertypes</h4>
-<!--l. 1989--><p class="noindent" >The following object type declarations are built into the Odin system:
+<!--l. 1983--><p class="noindent" >The following object type declarations are built into the Odin system:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-105">
@@ -2301,26 +2294,26 @@ class="cmtt-10">:c</span>.
 &#x00A0;&#x00A0;&#x00A0;:PIPE&#x00A0;&#8217;a&#x00A0;file&#x00A0;produced&#x00A0;by&#x00A0;a&#x00A0;type-preserving&#x00A0;tool&#8217;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:FILE;
 &#x00A0;&#x00A0;&#x00A0;:DERIVED-DIRECTORY&#x00A0;&#8217;a&#x00A0;derived&#x00A0;directory&#8217;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:FILE;
 </pre>
-<!--l. 2000--><p class="nopar" > Every object type other than the built-in object types must be a subtype of exactly one of <span 
+<!--l. 1994--><p class="nopar" > Every object type other than the built-in object types must be a subtype of exactly one of <span 
 class="cmtt-10">:FILE</span>, <span 
 class="cmtt-10">:LIST</span>, or
 <span 
 class="cmtt-10">:VOID</span>.
-<!--l. 2005--><p class="indent" >   If the type of an object is a subtype of <span 
+<!--l. 1999--><p class="indent" >   If the type of an object is a subtype of <span 
 class="cmtt-10">:VOID</span>, the the object does not have a value. These types are useful for
 declaring tools that do not generate an output file, but do have side effects such as printing a file or writing a
 tape.
-<!--l. 2010--><p class="indent" >   If the type of an object is a subtype of <span 
+<!--l. 2004--><p class="indent" >   If the type of an object is a subtype of <span 
 class="cmtt-10">:REFERENCE</span>, then the object refers to another object. Whenever a
 reference object is used, such as when it is displayed or when it is given as input to a tool, it is automatically
 dereferenced by Odin.
-<!--l. 2016--><p class="indent" >   If the type of an object is a subtype of <span 
+<!--l. 2010--><p class="indent" >   If the type of an object is a subtype of <span 
 class="cmtt-10">:EXECUTABLE</span>, when the object is specified in a query odin-command (see
 Section&#x00A0;<a 
 href="#x1-400004.1">4.1<!--tex4ht:ref: query --></a>), the object is automatically executed after it has been made up-to-date. Executable types are analagous
 to executable targets (see Section&#x00A0;<a 
 href="#x1-310002.4.1">2.4.1<!--tex4ht:ref: executabletarget --></a>).
-<!--l. 2023--><p class="indent" >   If the type of an object is a subtype of <span 
+<!--l. 2017--><p class="indent" >   If the type of an object is a subtype of <span 
 class="cmtt-10">:GENERIC</span>, then the object is a derived file whose type is
 based on the root of the source file from which it is derived (see Section&#x00A0;<a 
 href="#x1-250002.2.2">2.2.2<!--tex4ht:ref: selection --></a>). A generic type is
@@ -2338,10 +2331,10 @@ entry:
    <pre class="verbatim" id="verbatim-106">
 &#x00A0;&#x00A0;&#x00A0;:checkout&#x00A0;&#8217;version&#x00A0;checked&#x00A0;out&#x00A0;of&#x00A0;a&#x00A0;version&#x00A0;control&#x00A0;file&#8217;&#x00A0;=&#x003E;&#x00A0;:GENERIC;
 </pre>
-<!--l. 2035--><p class="nopar" > then the type of <span 
+<!--l. 2029--><p class="nopar" > then the type of <span 
 class="cmtt-10">prog.c.sm,v :checkout </span>is <span 
 class="cmtt-10">:c.sm</span>.
-<!--l. 2038--><p class="indent" >   If the type of an object is a subtype of <span 
+<!--l. 2032--><p class="indent" >   If the type of an object is a subtype of <span 
 class="cmtt-10">:PIPE</span>, then the object is a derived file whose type is the same as the
 input object to the tool that produced it. For example, if <span 
 class="cmtt-10">:stdout </span>is declared in the derivation graph
@@ -2351,15 +2344,15 @@ entry:
    <pre class="verbatim" id="verbatim-107">
 &#x00A0;&#x00A0;&#x00A0;:stdout&#x00A0;&#8217;standard&#x00A0;output&#x00A0;file&#x00A0;of&#x00A0;a&#x00A0;tool&#x00A0;run&#8217;&#x00A0;=&#x003E;&#x00A0;:PIPE;
 </pre>
-<!--l. 2044--><p class="nopar" > and if the type of <span 
+<!--l. 2038--><p class="nopar" > and if the type of <span 
 class="cmtt-10">prog.c </span>is <span 
 class="cmtt-10">:c</span>, then the type of <span 
 class="cmtt-10">prog.c +cmd=&#8217;sed s/a/b/&#8217; :stdout </span>is also <span 
 class="cmtt-10">:c</span>.
-<!--l. 2048--><p class="indent" >   If the type of an object is a subtype of <span 
+<!--l. 2042--><p class="indent" >   If the type of an object is a subtype of <span 
 class="cmtt-10">:DERIVED-DIRECTORY</span>, then the object must be a directory produced by a
 tool.
-   
+<!--l. 2045--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.4.2   </span> <a 
  id="x1-74000B.4.2"></a>Built-In Derived Object Types</h4>
                                                                                          
@@ -2390,40 +2383,40 @@ tool.
 &#x00A0;&#x00A0;&#x00A0;:apply&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#8217;apply&#x00A0;operations&#8217;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:REFERENCE;
 &#x00A0;&#x00A0;&#x00A0;:odin_help&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#8217;top&#x00A0;level&#x00A0;help&#x00A0;for&#x00A0;odin&#8217;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:EXECUTABLE;
 </pre>
-<!--l. 2079--><p class="nopar" >
-<!--l. 2081--><p class="indent" >   The <span 
+<!--l. 2073--><p class="nopar" >
+<!--l. 2075--><p class="indent" >   The <span 
 class="cmtt-10">:err </span>derivation produces a text file from an arbitrary input object. This text file contains all error messages
 generated by any tool used in the process of creating the input object. The <span 
 class="cmtt-10">:warn </span>derivation produces a text file
 that contains both warning and error messages.
-<!--l. 2087--><p class="indent" >   An <span 
+<!--l. 2081--><p class="indent" >   An <span 
 class="cmtt-10">Odinfile </span>can contain nested target definitions (see Section&#x00A0;<a 
 href="#x1-330002.6">2.6<!--tex4ht:ref: nestedtarget --></a>). The <span 
 class="cmtt-10">:targets </span>derivation produces a
 flattened version of the <span 
 class="cmtt-10">Odinfile </span>containing all target definitions.
-<!--l. 2092--><p class="indent" >   The <span 
+<!--l. 2086--><p class="indent" >   The <span 
 class="cmtt-10">:name </span>derivation produces a text file that contains an odin-expression that specifies the input object. The
 <span 
 class="cmtt-10">:names </span>derivation produces a text file from a list, where the text file contains a sequence of odin-expressions
 corresponding to the elements of the input object.
-<!--l. 2098--><p class="indent" >   The <span 
+<!--l. 2092--><p class="indent" >   The <span 
 class="cmtt-10">:filename </span>derivation produces a text file from a file, where the text file contains the host filename of the
 input object. The <span 
 class="cmtt-10">:ls </span>derivation produces a text file from a list, where the text file contains a sequence of host
 filenames corresponding to the elements of the input object. The filename of a string object is the identifier that
 names the string object.
-<!--l. 2105--><p class="indent" >   The <span 
+<!--l. 2099--><p class="indent" >   The <span 
 class="cmtt-10">:cat </span>derivation produces a text file from a list, where the text file contains the concatenation of the
 contents of the elements of the input object. The contents of a string object is the identifier that names the string
 object.
-<!--l. 2110--><p class="indent" >   The <span 
+<!--l. 2104--><p class="indent" >   The <span 
 class="cmtt-10">:first </span>derivation produces an object from a list, by selecting the first element of the list. This derivations is
 primarily used in parameter type declarations.
-<!--l. 2114--><p class="indent" >   The <span 
+<!--l. 2108--><p class="indent" >   The <span 
 class="cmtt-10">:union </span>derivation produces a list from a list, where each element in the input list appears exactly once in
 the output list.
-<!--l. 2117--><p class="indent" >   The <span 
+<!--l. 2111--><p class="indent" >   The <span 
 class="cmtt-10">:id </span>derivation generates a text file containing a unique integer for the input object. The <span 
 class="cmtt-10">:label </span>derivation
 generates a text file containing the label of the input object. The <span 
@@ -2432,20 +2425,20 @@ a list, where the text file contains a sequence of labels corresponding to the e
 object.
                                                                                          
                                                                                          
-<!--l. 2125--><p class="indent" >   The <span 
+<!--l. 2119--><p class="indent" >   The <span 
 class="cmtt-10">:dir </span>derivation produces a reference object that refers to the directory containing the input object. If the
 input object is a derived object, then <span 
 class="cmtt-10">:dir </span>produces the directory that contains the source object from which the
 input object is derived.
-<!--l. 2131--><p class="indent" >   The <span 
+<!--l. 2125--><p class="indent" >   The <span 
 class="cmtt-10">:vir</span><span 
 class="cmtt-10">_dir </span>derivation produces a derived directory containing all the virtual targets defined in the input file.
 For the syntax of a virtual target definition, see Section&#x00A0;<a 
 href="#x1-290002.3">2.3<!--tex4ht:ref: virtualtarget --></a>.
-<!--l. 2136--><p class="indent" >   The <span 
+<!--l. 2130--><p class="indent" >   The <span 
 class="cmtt-10">:depend </span>derivation produces a list from an arbitrary input object. This list contains all source objects used
 in the process of creating the input object.
-<!--l. 2141--><p class="indent" >   The <span 
+<!--l. 2135--><p class="indent" >   The <span 
 class="cmtt-10">:source</span><span 
 class="cmtt-10">_names </span>derivation produces a text file from a text file. The format of the input text file is a
 sequence of odin-expressions naming file objects. The output text file contains just the initial source filename
@@ -2457,7 +2450,7 @@ operations are removed). An example of such an input file would be:
 &#x00A0;&#x00A0;&#x00A0;../prog.c&#x00A0;:fmt&#x00A0;+debug
 &#x00A0;&#x00A0;&#x00A0;test.c&#x00A0;+inc_sp=(..)
 </pre>
-<!--l. 2151--><p class="nopar" > The result of applying <span 
+<!--l. 2145--><p class="nopar" > The result of applying <span 
 class="cmtt-10">:source</span><span 
 class="cmtt-10">_names </span>to this input file would be:
                                                                                          
@@ -2466,8 +2459,8 @@ class="cmtt-10">_names </span>to this input file would be:
 &#x00A0;&#x00A0;&#x00A0;../prog.c
 &#x00A0;&#x00A0;&#x00A0;test.c
 </pre>
-<!--l. 2156--><p class="nopar" >
-<!--l. 2158--><p class="indent" >   The <span 
+<!--l. 2150--><p class="nopar" >
+<!--l. 2152--><p class="indent" >   The <span 
 class="cmtt-10">:operation</span><span 
 class="cmtt-10">_names </span>derivation produces a text file from a text file. The format of the input text file is a
 sequence of odin-expressions naming file objects, one odin-expression per line. The output text file contains any text
@@ -2480,7 +2473,7 @@ be:
 &#x00A0;&#x00A0;&#x00A0;../prog.c&#x00A0;:fmt&#x00A0;+debug
 &#x00A0;&#x00A0;&#x00A0;test.c&#x00A0;+inc_sp=(..)
 </pre>
-<!--l. 2168--><p class="nopar" > The result of applying <span 
+<!--l. 2162--><p class="nopar" > The result of applying <span 
 class="cmtt-10">:operation</span><span 
 class="cmtt-10">_names </span>to this input file would be:
                                                                                          
@@ -2489,8 +2482,8 @@ class="cmtt-10">_names </span>to this input file would be:
 &#x00A0;&#x00A0;&#x00A0;:fmt&#x00A0;+debug
 &#x00A0;&#x00A0;&#x00A0;+inc_sp=(..)
 </pre>
-<!--l. 2173--><p class="nopar" >
-<!--l. 2175--><p class="indent" >   The <span 
+<!--l. 2167--><p class="nopar" >
+<!--l. 2169--><p class="indent" >   The <span 
 class="cmtt-10">:view </span>derivation produces a list from a text file. The format of the text file is sequences of odin-expressions
 naming file objects, where each sequence is terminated by an odin-expression naming a string object. An example of
 such an input file would be:
@@ -2507,7 +2500,7 @@ such an input file would be:
 &#x00A0;&#x00A0;&#x00A0;SCCS/s.sys.h&#x00A0;:co
 &#x00A0;&#x00A0;&#x00A0;=&#x00A0;&#8217;sys.h&#8217;
 </pre>
-<!--l. 2190--><p class="nopar" > The <span 
+<!--l. 2184--><p class="nopar" > The <span 
 class="cmtt-10">:view </span>list contains the first file from each sequence whose status is greater than <span 
 class="cmtt-10">ERROR</span>. If none of the files in a
 particular sequence have the appropriate status, the status of the <span 
@@ -2519,7 +2512,7 @@ is terminated by the empty string odin-expression:
    <pre class="verbatim" id="verbatim-114">
 &#x00A0;&#x00A0;&#x00A0;=&#x00A0;&#8217;&#8217;
 </pre>
-<!--l. 2198--><p class="nopar" > in which case that sequence is just ignored. The <span 
+<!--l. 2192--><p class="nopar" > in which case that sequence is just ignored. The <span 
 class="cmtt-10">:view </span>derivation depends only on the file selected from
 a given sequence and on the files preceding the selected file in the given sequence. This means that
 error messages from these preceding files are included in <span 
@@ -2528,19 +2521,19 @@ class="cmtt-10">:view </span>object, but any
 derived files following a selected files from a given sequence are ignored when the <span 
 class="cmtt-10">:view </span>object is made
 up-to-date.
-<!--l. 2209--><p class="indent" >   The <span 
+<!--l. 2203--><p class="indent" >   The <span 
 class="cmtt-10">:expand</span><span 
 class="cmtt-10">_hooks </span>derivation produces a text file from an input text file by expanding all <span 
 class="cmti-10">hooks </span>found in the
 input file. A hook is a way of linking a message back to an appropriate area in a source file that is relevant to
 understanding the given message.
-<!--l. 2214--><p class="indent" >   A hook is text of the form:
+<!--l. 2208--><p class="indent" >   A hook is text of the form:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-115">
 &#x00A0;&#x00A0;&#x00A0;(|&#x00A0;odin-expression&#x00A0;|&#x00A0;hooktype&#x00A0;|&#x00A0;hookdata&#x00A0;|)
 </pre>
-<!--l. 2217--><p class="nopar" > where <span 
+<!--l. 2211--><p class="nopar" > where <span 
 class="cmtt-10">odin-expression </span>is the name of the object referenced by the hook, <span 
 class="cmtt-10">hooktype </span>is the type of the hook, and
 <span 
@@ -2551,7 +2544,7 @@ class="cmsy-10">|</span>&#8217;, or &#8216;<span
 class="cmsy-10">|</span><span 
 class="cmtt-10">)</span>&#8217;, precede it with a
 backslash.
-<!--l. 2224--><p class="indent" >   The <span 
+<!--l. 2218--><p class="indent" >   The <span 
 class="cmtt-10">:expand</span><span 
 class="cmtt-10">_hooks </span>derivation replaces all constructs of this form with the result of applying <span 
 class="cmtt-10">:hooktype </span>to the
@@ -2566,14 +2559,14 @@ class="cmtt-10">:hooktype </span>tool. The result of the
 class="cmtt-10">:hooktype </span>derivation should be text that references the appropriate location in a source file. This text can in turn
 contain additional hooks that will be expanded (in particular, this allows for the expansion of nested
 hooks).
-<!--l. 2235--><p class="indent" >   If <span 
+<!--l. 2229--><p class="indent" >   If <span 
 class="cmtt-10">:hooktype </span>cannot be applied to the object specified by <span 
 class="cmtt-10">odin-expression</span>, Odin attempts to apply <span 
 class="cmtt-10">:hooktype</span>
 to any object from which this object can be derived. If all attempts to apply <span 
 class="cmtt-10">:hooktype </span>fail, the result of hook
 expansion is the input text with the delimiters around the hook deleted.
-<!--l. 2242--><p class="indent" >   The <span 
+<!--l. 2236--><p class="indent" >   The <span 
 class="cmtt-10">:apply </span>derivation produces a reference object from an input object and a <span 
 class="cmtt-10">+apply </span>parameter. The value of
 the <span 
@@ -2587,15 +2580,15 @@ contained the text:
    <pre class="verbatim" id="verbatim-116">
 &#x00A0;&#x00A0;&#x00A0;+debug&#x00A0;:output&#x00A0;/OUT.DAT
 </pre>
-<!--l. 2251--><p class="nopar" > the two odin-expressions:
+<!--l. 2245--><p class="nopar" > the two odin-expressions:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-117">
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;+debug&#x00A0;:output&#x00A0;/OUT.DAT
 &#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;+apply=(apply.expr)&#x00A0;:apply
 </pre>
-<!--l. 2256--><p class="nopar" > would be equivalent.
-<!--l. 2259--><p class="indent" >   The <span 
+<!--l. 2250--><p class="nopar" > would be equivalent.
+<!--l. 2253--><p class="indent" >   The <span 
 class="cmtt-10">:odin</span><span 
 class="cmtt-10">_help </span>derivation produces an executable file from the current working directory. This file is executed
 whenever the user requests help with the odin-command
@@ -2604,14 +2597,14 @@ whenever the user requests help with the odin-command
    <pre class="verbatim" id="verbatim-118">
 &#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;?
 </pre>
-<!--l. 2264--><p class="nopar" > The <span 
+<!--l. 2258--><p class="nopar" > The <span 
 class="cmtt-10">:odin</span><span 
 class="cmtt-10">_help </span>derivation can be overridden in a tool package to provide a different response to this help
 command.
-   
+<!--l. 2263--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">B.5   </span> <a 
  id="x1-75000B.5"></a>Parameter Type Declarations</h3>
-<!--l. 2272--><p class="noindent" >A parameter type declaration consists of the parameter type being declared, a help identifier, a right
+<!--l. 2266--><p class="noindent" >A parameter type declaration consists of the parameter type being declared, a help identifier, a right
 arrow, and an object type. When a parameter type is used as the input to a tool, the list of values for
 that parameter type is first derived to the specified object type. For example, the derivation graph
 entries:
@@ -2622,17 +2615,17 @@ entries:
 &#x00A0;&#x00A0;&#x00A0;+lib&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#8217;an&#x00A0;object&#x00A0;code&#x00A0;library&#8217;&#x00A0;=&#x003E;&#x00A0;:ls;
 &#x00A0;&#x00A0;&#x00A0;+debug&#x00A0;&#x00A0;&#8217;debug&#x00A0;flag&#8217;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;:first;
 </pre>
-<!--l. 2283--><p class="nopar" > declare a <span 
+<!--l. 2277--><p class="nopar" > declare a <span 
 class="cmtt-10">+define </span>parameter type whose values are <span 
 class="cmtt-10">:cat</span>&#8217;ed, a <span 
 class="cmtt-10">+lib </span>parameter type whose values are <span 
 class="cmtt-10">:ls</span>&#8217;ed, and a
 <span 
 class="cmtt-10">+debug </span>parameter type which is a flag.
-   
+<!--l. 2283--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">B.6   </span> <a 
  id="x1-76000B.6"></a>Environment Variable Declarations</h3>
-<!--l. 2292--><p class="noindent" >An environment variable declaration consists of the environment variable being declared, a help identifier, an
+<!--l. 2286--><p class="noindent" >An environment variable declaration consists of the environment variable being declared, a help identifier, an
 equal-sign, and either an identifier or a parenthesized odin-expression. The value following the equal-sign specifies
 the default value for that variable. For example, the derivation graph entries:
                                                                                          
@@ -2642,7 +2635,7 @@ the default value for that variable. For example, the derivation graph entries:
 
 &#x00A0;&#x00A0;&#x00A0;$CC_HOME&#x00A0;&#8217;directory&#x00A0;containing&#x00A0;the&#x00A0;C&#x00A0;compiler&#x00A0;tools&#8217;&#x00A0;=&#x00A0;&#8217;/usr/local/bin&#8217;;
 </pre>
-<!--l. 2303--><p class="nopar" > specify default values for <span 
+<!--l. 2297--><p class="nopar" > specify default values for <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">CC </span>and <span 
 class="tctt-1000">$</span><span 
@@ -2660,15 +2653,15 @@ class="cmtt-10">CC</span><span
 class="cmtt-10">_HOME </span>is <span 
 class="cmtt-10">/usr/public/bin </span>whenever it is used in odin-expressions or odin-commands for that
 cache.
-<!--l. 2314--><p class="indent" >   If the default value is a parenthesized odin-expression, the expression is evaluated and the resulting filename is
+<!--l. 2308--><p class="indent" >   If the default value is a parenthesized odin-expression, the expression is evaluated and the resulting filename is
 used as the default value.
-<!--l. 2318--><p class="indent" >   The current environment variables for a cache can be found in <span 
+<!--l. 2312--><p class="indent" >   The current environment variables for a cache can be found in <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">ODINCACHE/ENV</span>.
-   
+<!--l. 2316--><p class="noindent" >
    <h3 class="sectionHead"><span class="titlemark">B.7   </span> <a 
  id="x1-77000B.7"></a>Tool Declarations</h3>
-<!--l. 2325--><p class="noindent" >A tool declaration consists of a tool name, the tool inputs, a right arrow, and the tool outputs. The tool name is
+<!--l. 2319--><p class="noindent" >A tool declaration consists of a tool name, the tool inputs, a right arrow, and the tool outputs. The tool name is
 either <span 
 class="cmtt-10">EXEC</span>, <span 
 class="cmtt-10">COLLECT</span>, <span 
@@ -2677,13 +2670,13 @@ class="cmtt-10">READ-REFERENCE</span>. A tool input is an identifier or an <span
 class="cmti-10">input-expression </span>in
 parentheses (see Section&#x00A0;<a 
 href="#x1-78000B.7.1">B.7.1<!--tex4ht:ref: input --></a>). A tool output is an object type in parentheses.
-<!--l. 2333--><p class="indent" >   For example, the derivation graph entry:
+<!--l. 2327--><p class="indent" >   For example, the derivation graph entry:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-121">
 &#x00A0;&#x00A0;&#x00A0;EXEC&#x00A0;(/bin/yacc)&#x00A0;-dv&#x00A0;(:y)&#x00A0;=&#x003E;&#x00A0;(:y.tab.c)&#x00A0;(:y.tab.h)&#x00A0;(:y.output);
 </pre>
-<!--l. 2336--><p class="nopar" > declares an <span 
+<!--l. 2330--><p class="nopar" > declares an <span 
 class="cmtt-10">EXEC </span>tool that has inputs <span 
 class="cmtt-10">(/bin/yacc)</span>, <span 
 class="cmtt-10">-dv</span>, and <span 
@@ -2692,10 +2685,10 @@ class="cmtt-10">(:y.tab.c)</span>,
 <span 
 class="cmtt-10">(:y.tab.h)</span>, and <span 
 class="cmtt-10">(:y.output)</span>.
-   
+<!--l. 2336--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.1   </span> <a 
  id="x1-78000B.7.1"></a>Input-Expressions</h4>
-<!--l. 2345--><p class="noindent" >An <span 
+<!--l. 2339--><p class="noindent" >An <span 
 class="cmti-10">input-expression </span>is just like an odin-expression, except that a <span 
 class="cmti-10">derived input </span>or a <span 
 class="cmti-10">parameter input </span>can
@@ -2706,7 +2699,7 @@ class="cmtt-10">:o</span>), while a <span
 class="cmti-10">parameter input </span>consists of a declared parameter type (e.g.
 <span 
 class="cmtt-10">+debug</span>).
-<!--l. 2352--><p class="indent" >   An input-expression can contain references to declared environment variables. For example, the following
+<!--l. 2346--><p class="indent" >   An input-expression can contain references to declared environment variables. For example, the following
 derivation graph entries declare and reference the environment variable <span 
 class="tctt-1000">$</span><span 
 class="cmtt-10">YACC</span><span 
@@ -2718,8 +2711,8 @@ class="cmtt-10">_HOME</span>:
 
 &#x00A0;&#x00A0;&#x00A0;EXEC&#x00A0;($YACC_HOME/yacc)&#x00A0;-dv&#x00A0;(:y)&#x00A0;=&#x003E;&#x00A0;(:y.tab.c)&#x00A0;(:y.tab.h)&#x00A0;(:y.output);
 </pre>
-<!--l. 2360--><p class="nopar" >
-<!--l. 2362--><p class="indent" >   An input-expression can contain <span 
+<!--l. 2354--><p class="nopar" >
+<!--l. 2356--><p class="indent" >   An input-expression can contain <span 
 class="cmti-10">second-order derivations</span>. A second-order derivation consists of
 a <span 
 class="cmti-10">second-order object type </span>followed by an equal sign and a derivation expression. For example, the
@@ -2729,10 +2722,10 @@ input-expression:
    <pre class="verbatim" id="verbatim-123">
 &#x00A0;&#x00A0;&#x00A0;:lookup=:o
 </pre>
-<!--l. 2369--><p class="nopar" > contains the second-order object type <span 
+<!--l. 2363--><p class="nopar" > contains the second-order object type <span 
 class="cmtt-10">:lookup </span>whose argument is the derivation <span 
 class="cmtt-10">:o</span>.
-<!--l. 2373--><p class="indent" >   The five second-order object types are <span 
+<!--l. 2367--><p class="indent" >   The five second-order object types are <span 
 class="cmtt-10">:map</span>, <span 
 class="cmtt-10">:recurse</span>, <span 
 class="cmtt-10">:extract</span>, <span 
@@ -2761,10 +2754,10 @@ produces a reference to an object which is the application of <span
 class="cmtt-10">:type </span>to the input object, except that each
 parameter value that is a reference or list is replaced by the sequence of files contained by the reference or
 list.
-   
+<!--l. 2390--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.2   </span> <a 
  id="x1-79000B.7.2"></a>Ignoring the Status of a Tool Input</h4>
-<!--l. 2398--><p class="noindent" >By default, a tool is not run if any of its inputs have <span 
+<!--l. 2392--><p class="noindent" >By default, a tool is not run if any of its inputs have <span 
 class="cmtt-10">ERROR </span>status or less. In case the tool should ignore the status of
 an input object, an ampersand is appended to the declaration of that input. For example, the derivation graph
 entry:
@@ -2773,13 +2766,13 @@ entry:
    <pre class="verbatim" id="verbatim-124">
 &#x00A0;&#x00A0;&#x00A0;EXEC&#x00A0;(od.sh)&#x00A0;(:FILE)&amp;&#x00A0;=&#x003E;&#x00A0;(:FILE);
 </pre>
-<!--l. 2405--><p class="nopar" > declares that the <span 
+<!--l. 2399--><p class="nopar" > declares that the <span 
 class="cmtt-10">od.sh </span>tool does not care what the status of the <span 
 class="cmtt-10">:FILE </span>input object is.
-   
+<!--l. 2403--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.3   </span> <a 
  id="x1-80000B.7.3"></a>Ignoring Changes to the Value of a Tool Input</h4>
-<!--l. 2411--><p class="noindent" >If a tool only uses the name of an input file or only uses the names of the elements of an input list, then
+<!--l. 2405--><p class="noindent" >If a tool only uses the name of an input file or only uses the names of the elements of an input list, then
 that input is marked with an at-sign. In this case Odin ignores changes to the value(s) of the input
 object, and only reruns the tool if the name(s) change. For example, consider a tool that takes all
 relative names specified in <span 
@@ -2791,17 +2784,17 @@ is:
    <pre class="verbatim" id="verbatim-125">
 &#x00A0;&#x00A0;&#x00A0;EXEC&#x00A0;(c_inc.sh)&#x00A0;(:c)&#x00A0;(+search_path)@&#x00A0;=&#x003E;&#x00A0;(:c_inc);
 </pre>
-<!--l. 2423--><p class="nopar" > This declares that <span 
+<!--l. 2417--><p class="nopar" > This declares that <span 
 class="cmtt-10">c</span><span 
 class="cmtt-10">_incs.sh </span>should be re-executed if the <span 
 class="cmtt-10">:c </span>file or the names in the <span 
 class="cmtt-10">+search</span><span 
 class="cmtt-10">_path </span>parameter
 change, but not if the contents of the directories in the search path change.
-   
+<!--l. 2422--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.4   </span> <a 
  id="x1-81000B.7.4"></a>EXEC Tool</h4>
-<!--l. 2431--><p class="noindent" >The <span 
+<!--l. 2425--><p class="noindent" >The <span 
 class="cmtt-10">EXEC </span>tool passes its inputs to the Unix <span 
 class="cmtt-10">execl() </span>system call and expects its outputs to be placed in current
 working directory. For example, the derivation graph entry:
@@ -2810,22 +2803,22 @@ working directory. For example, the derivation graph entry:
    <pre class="verbatim" id="verbatim-126">
 &#x00A0;&#x00A0;&#x00A0;EXEC&#x00A0;(/bin/ld)&#x00A0;-o&#x00A0;exe&#x00A0;(:o)&#x00A0;=&#x003E;&#x00A0;(:exe);
 </pre>
-<!--l. 2436--><p class="nopar" > declares that a file named <span 
+<!--l. 2430--><p class="nopar" > declares that a file named <span 
 class="cmtt-10">exe </span>is produced in the current working directory by executing the C statement:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-127">
 &#x00A0;&#x00A0;&#x00A0;status&#x00A0;=&#x00A0;execl("/bin/ld",&#x00A0;"/bin/ld",&#x00A0;"-o",&#x00A0;"exe",&#x00A0;"/xxx/filename.o");
 </pre>
-<!--l. 2441--><p class="nopar" > where <span 
+<!--l. 2435--><p class="nopar" > where <span 
 class="cmtt-10">/xxx/filename.o </span>is the name of a file with type <span 
 class="cmtt-10">:o</span>. When the <span 
 class="cmtt-10">execl() </span>completes, Odin moves all output
 files into the cache.
-<!--l. 2446--><p class="indent" >   An identifier input is passed to the <span 
+<!--l. 2440--><p class="indent" >   An identifier input is passed to the <span 
 class="cmtt-10">execl() </span>as a <span 
 class="cmtt-10">C </span>string.
-<!--l. 2448--><p class="indent" >   An input-expression is passed to the <span 
+<!--l. 2442--><p class="indent" >   An input-expression is passed to the <span 
 class="cmtt-10">execl() </span>as an absolute pathname of the file named by the input-expression.
 Any relative source filename in the input-expression refers to a file in the same directory as the derivation graph
 file containing the type expression. For example, if an <span 
@@ -2836,28 +2829,28 @@ class="cmtt-10">(od.sh)</span>, then this input is passed to the <span
 class="cmtt-10">execl() </span>as
 <span 
 class="cmtt-10">"/usr/local/Odin/misc/1.0/od.sh"</span>.
-<!--l. 2458--><p class="indent" >   The value of a derived or parameter input in the input-expression depends on the input object to which the tool
+<!--l. 2452--><p class="indent" >   The value of a derived or parameter input in the input-expression depends on the input object to which the tool
 is being applied. For example, in the odin-expression:
                                                                                          
                                                                                          
    <pre class="verbatim" id="verbatim-128">
 &#x00A0;&#x00A0;&#x00A0;&#x00A0;prog.c&#x00A0;+debug&#x00A0;:exe
 </pre>
-<!--l. 2463--><p class="nopar" > the input object to the <span 
+<!--l. 2457--><p class="nopar" > the input object to the <span 
 class="cmtt-10">:exe </span>derivation is <span 
 class="cmtt-10">prog.c+debug</span>.
-<!--l. 2466--><p class="indent" >   Each derived input is replaced by a file that is the result of applying the derived input object type to the input
+<!--l. 2460--><p class="indent" >   Each derived input is replaced by a file that is the result of applying the derived input object type to the input
 object. For example, when the <span 
 class="cmtt-10">:exe </span>object is being computed for <span 
 class="cmtt-10">prog.c+debug:exe</span>, the <span 
 class="cmtt-10">:o </span>derived input is
 replaced by the file <span 
 class="cmtt-10">prog.c+debug:o</span>.
-<!--l. 2473--><p class="indent" >   Each parameter input is replaced by the object resulting from applying the object type specified in the
+<!--l. 2467--><p class="indent" >   Each parameter input is replaced by the object resulting from applying the object type specified in the
 parameter declaration for that parameter type, to the list of values of all parameters of that type associated with
 the input object. As a special case, if no parameters of that type are associated with the input object, the parameter
 input is replaced by the empty string.
-<!--l. 2482--><p class="indent" >   Each <span 
+<!--l. 2476--><p class="indent" >   Each <span 
 class="cmtt-10">execl() </span>is invoked in an empty directory provided by Odin, and the tool is expected to put its output files
 in that directory. The name of an output file should be the same as the type-name of the output.
 For example, the result of the <span 
@@ -2865,7 +2858,7 @@ class="cmtt-10">execl() </span>call for the output <span
 class="cmtt-10">(:exe) </span>should be an output file named
 <span 
 class="cmtt-10">exe</span>.
-<!--l. 2488--><p class="indent" >   In addition to the declared outputs, there are two standard output files named <span 
+<!--l. 2482--><p class="indent" >   In addition to the declared outputs, there are two standard output files named <span 
 class="cmtt-10">ERRORS </span>and <span 
 class="cmtt-10">WARNINGS</span>. Fatal
 errors should be written to <span 
@@ -2875,7 +2868,7 @@ class="cmtt-10">ERRORS </span>and
 <span 
 class="cmtt-10">WARNINGS </span>files are used by Odin to determine if error or warning status should be set for the output of the
 tool.
-<!--l. 2496--><p class="indent" >   Normally, the standard input of the <span 
+<!--l. 2490--><p class="indent" >   Normally, the standard input of the <span 
 class="cmtt-10">execl() </span>is assigned to <span 
 class="cmtt-10">/dev/null </span>and the standard output and error is
 assigned to a temporary file that is written to the standard output of the Odin client process after the <span 
@@ -2886,7 +2879,7 @@ class="cmtt-10">MaxBuilds </span>is set to <span
 class="cmtt-10">1</span>, the standard input,
 output, and error of the <span 
 class="cmtt-10">execl() </span>are those of the Odin client process.
-<!--l. 2505--><p class="indent" >   If the exit status of the <span 
+<!--l. 2499--><p class="indent" >   If the exit status of the <span 
 class="cmtt-10">execl() </span>call is non-zero, Odin ignores the results of the <span 
 class="cmtt-10">execl()</span>, and aborts the current
 odin-command. Non-zero exit status should therefore only be used to indicate transient failures (such as
@@ -2894,7 +2887,7 @@ memory or disk errors). This means that most standard Unix tools must be wrapped
 that normal error messages are sent to the file <span 
 class="cmtt-10">ERRORS </span>and only transient errors cause a non-zero exit
 status.
-<!--l. 2514--><p class="indent" >   Since the Odin system caches the results of <span 
+<!--l. 2508--><p class="indent" >   Since the Odin system caches the results of <span 
 class="cmtt-10">EXEC </span>tools and assumes the results are still valid if none of the input
 objects change, the tool writer must ensure that all files referenced during a tool run are specified as inputs to that
 tool. In addition to explicit input files, many tools use additional implicit input files whose names are specified in
@@ -2908,7 +2901,7 @@ derivation graph entry:
    <pre class="verbatim" id="verbatim-129">
 &#x00A0;&#x00A0;&#x00A0;EXEC&#x00A0;(cc.sh)&#x00A0;(:c)&#x00A0;(+cc_flags)&#x00A0;NEEDS&#x00A0;(:all_c_inc)&#x00A0;=&#x003E;&#x00A0;(:o);
 </pre>
-<!--l. 2529--><p class="nopar" > declares that the script <span 
+<!--l. 2523--><p class="nopar" > declares that the script <span 
 class="cmtt-10">cc.sh </span>uses as inputs an object of type <span 
 class="cmtt-10">:c </span>and a parameter of type <span 
 class="cmtt-10">+cc</span><span 
@@ -2917,10 +2910,10 @@ indirectly uses as input an object of type <span
 class="cmtt-10">:all</span><span 
 class="cmtt-10">_c</span><span 
 class="cmtt-10">_incs</span>.
-   
+<!--l. 2528--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.5   </span> <a 
  id="x1-82000B.7.5"></a>READ-LIST Tool</h4>
-<!--l. 2536--><p class="noindent" >The <span 
+<!--l. 2530--><p class="noindent" >The <span 
 class="cmtt-10">READ-LIST </span>tool produces a list from an input object. If the input object is a directory, this list contains all the
 files in the directory. If the input object is a file, this list contains the objects named by the odin-expressions in the
 input file. For example, the derivation graph entry:
@@ -2929,13 +2922,13 @@ input file. For example, the derivation graph entry:
    <pre class="verbatim" id="verbatim-130">
 &#x00A0;&#x00A0;&#x00A0;READ-LIST&#x00A0;(:c.sm)&#x00A0;=&#x003E;&#x00A0;(:c.sm.list)&#x00A0;;
 </pre>
-<!--l. 2544--><p class="nopar" > declares that <span 
+<!--l. 2538--><p class="nopar" > declares that <span 
 class="cmtt-10">:c.sm.list </span>is the list specified by the contents of a file of type <span 
 class="cmtt-10">:c.sm</span>.
-   
+<!--l. 2542--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.6   </span> <a 
  id="x1-83000B.7.6"></a>COLLECT Tool</h4>
-<!--l. 2550--><p class="noindent" >When the output type of a <span 
+<!--l. 2544--><p class="noindent" >When the output type of a <span 
 class="cmtt-10">COLLECT </span>tool declaration is a list, the <span 
 class="cmtt-10">COLLECT </span>tool produces a list whose elements are
 the input objects. For example, the derivation graph entry:
@@ -2945,7 +2938,7 @@ the input objects. For example, the derivation graph entry:
 &#x00A0;&#x00A0;&#x00A0;COLLECT&#x00A0;(:c_inc)&#x00A0;(:c_inc&#x00A0;:map=:all_c_inc)&#x00A0;=&#x003E;&#x00A0;(:all_c_inc);
 &#x00A0;&#x00A0;&#x00A0;:all_c_inc&#x00A0;&#8217;all&#x00A0;c&#x00A0;includes&#8217;&#x00A0;=&#x003E;&#x00A0;:LIST;
 </pre>
-<!--l. 2556--><p class="nopar" > declares that <span 
+<!--l. 2550--><p class="nopar" > declares that <span 
 class="cmtt-10">:all</span><span 
 class="cmtt-10">_c</span><span 
 class="cmtt-10">_inc </span>is a list that contains <span 
@@ -2957,7 +2950,7 @@ class="cmtt-10">_inc </span>to each element of
 <span 
 class="cmtt-10">:c</span><span 
 class="cmtt-10">_inc</span>.
-<!--l. 2560--><p class="indent" >   When the output type of a <span 
+<!--l. 2554--><p class="indent" >   When the output type of a <span 
 class="cmtt-10">COLLECT </span>tool declaration is a reference, the <span 
 class="cmtt-10">COLLECT </span>tool produces a reference to the
 input object. For example, the derivation graph entry:
@@ -2967,14 +2960,14 @@ input object. For example, the derivation graph entry:
 &#x00A0;&#x00A0;&#x00A0;COLLECT&#x00A0;(:c&#x00A0;+debug&#x00A0;:o)&#x00A0;=&#x003E;&#x00A0;(:debug.o);
 &#x00A0;&#x00A0;&#x00A0;:debug.o&#x00A0;&#8217;C&#x00A0;compile&#x00A0;with&#x00A0;debug&#x00A0;on&#8217;&#x00A0;=&#x003E;&#x00A0;:REFERENCE;
 </pre>
-<!--l. 2566--><p class="nopar" > declares that <span 
+<!--l. 2560--><p class="nopar" > declares that <span 
 class="cmtt-10">:debug.o </span>is a reference to an object that results from applying <span 
 class="cmtt-10">+debug:o </span>to a <span 
 class="cmtt-10">:c </span>file.
-   
+<!--l. 2564--><p class="noindent" >
    <h4 class="subsectionHead"><span class="titlemark">B.7.7   </span> <a 
  id="x1-84000B.7.7"></a>READ-REFERENCE Tool</h4>
-<!--l. 2572--><p class="noindent" >The <span 
+<!--l. 2566--><p class="noindent" >The <span 
 class="cmtt-10">READ-REFERENCE </span>tool produces a reference to the object named by the single odin-expression in the input file.
 For example, the derivation graph entry:
                                                                                          
@@ -2982,11 +2975,11 @@ For example, the derivation graph entry:
    <pre class="verbatim" id="verbatim-133">
 &#x00A0;&#x00A0;&#x00A0;READ-REFERENCE&#x00A0;(:stub.name)&#x00A0;=&#x003E;&#x00A0;(:stub.ref)&#x00A0;;
 </pre>
-<!--l. 2577--><p class="nopar" > declares that <span 
+<!--l. 2571--><p class="nopar" > declares that <span 
 class="cmtt-10">:stub.ref </span>will be a reference to the object named by the contents of a file of type
 <span 
 class="cmtt-10">:stub.name</span>.
-<!--l. 2582--><p class="indent" >   Unlike <span 
+<!--l. 2576--><p class="indent" >   Unlike <span 
 class="cmtt-10">COLLECT</span>, <span 
 class="cmtt-10">READ-REFERENCE </span>allows the referee to be selected and/or ratified programmatically by using an
 <span 
@@ -3069,7 +3062,7 @@ Word&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x0
 
 Variable&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;&#x00A0;-&#x003E;&#x00A0;&#8217;$&#8217;&#x00A0;"Identifier";
 </pre>
-<!--l. 2655--><p class="nopar" >
+<!--l. 2649--><p class="nopar" >
                                                                                          
                                                                                          
 <a 
@@ -3161,7 +3154,7 @@ COLLECT&#x00A0;(:c)
 EXEC&#x00A0;(ld.sh)&#x00A0;(:c.sm.list&#x00A0;:map=:o)&#x00A0;(+debug)&#x00A0;(+gnu)&#x00A0;(+prof)&#x00A0;(+ld_flags)
 &#x00A0;&#x00A0;&#x00A0;=&#x003E;&#x00A0;(:exe)&#x00A0;;
 </pre>
-<!--l. 2740--><p class="nopar" >
+<!--l. 2734--><p class="nopar" >
     
 </body></html> 
 

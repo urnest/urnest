@@ -31,6 +31,7 @@ inc%check
    tg-gen_lex.c; tg-gen_nod.c; tg-nod_grm.c; tg-yylex.c; tregrm-yacc.c
    ../gmc/gmc.c
    ../gmc/err-no-ipc.c
+   ../gmc/inotify-stub.c
    %nod.c
 
 %nod.c==../gmc/xxx-nod.c+cmd=sed -e 's=xxx/inc=tregrm/inc=g':stdout
