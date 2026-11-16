@@ -1,6 +1,7 @@
 #ifndef TPS_POS
 #define TPS_POS
 
+typedef int		tp_PType;
 
 typedef struct _tps_Pos {
    tp_PType PType;

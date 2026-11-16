@@ -41,7 +41,6 @@ typedef struct _tps_Tool *	tp_Tool;
 
 typedef int		tp_DPType;
 typedef int		tp_FKind;
-typedef int		tp_PType;
 
 typedef struct _tps_Pos *	tp_Pos;
 

@@ -1,4 +1,4 @@
-#!/bin/sh -e
+#!/bin/sh
 
 ODIN_pytest3conf=$1;shift;
 ODIN_FILE=$1;       shift; 
@@ -9,6 +9,9 @@ pySp="$1";          shift;
 ODIN_extra_env=$1;  shift;
 ODIN_nocov=$1;      shift;
 runcov="$1";        shift
+ODIN_wrap=$1;shift;
+
+set -e
 
 if [ -z "$pySp" ]
 then
@@ -38,6 +41,9 @@ if [ -n "$ODIN_extra_env" ] ; then
     while read n ; do echo -n " $n" ; done )
 fi
 
+if [ "$ODIN_wrap" != "" ] ; then
+   wrap=`cat $ODIN_wrap`; fi
+
 if [ -z "$nocov" ]
 then
   cov="$runcov ../pytest.py3.cov "
@@ -63,7 +69,7 @@ pytest_overrides=" -o cache_dir=$(pwd)/pytest3.exec/pytest-cache"
 
 L=""
 if [ "$ODINVERBOSE" != "" ] ; then
-   echo ${ODINRBSHOST}env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" \`cat "$ODIN_env"\` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE"; 
+   echo ${ODINRBSHOST}env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" \`cat "$ODIN_env"\` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env $wrap $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE"; 
 fi
 (
   mkdir pytest3.exec
@@ -75,21 +81,25 @@ fi
   (
     cd files
     if [ $ODIN_stderr = "trace" ]
-    then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"`  PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" 2>&1 >../output
-      echo $? > ../status
+    then (
+      set +e
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"`  PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env $wrap python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" 2>&1 >../output
+      echo $? > ../status; )
     elif  [ $ODIN_stderr = "output" ]
-    then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" >../output 2>&1
-      echo $? > ../status
+    then (
+      set +e
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env $wrap python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" >../output 2>&1
+      echo $? > ../status; )
     elif  [ $ODIN_stderr = "error" ]
-    then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" >../output 2>../errors
-      echo $? > ../status
+    then (
+      set +e
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env $wrap python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" >../output 2>../errors
+      echo $? > ../status; )
     elif [ $ODIN_stderr = "warn" ]
-    then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" >../output
-      echo $? > ../status
+    then (
+      set +e
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" PYTHONPATH="$PYPATH:$ODIN_PYTHON3PATH" `cat "$ODIN_env"` PYTEST_PLUGINS="$ODIN_PYTEST3_PLUGINS" PYTHONUNBUFFERED=1 $ODIN_extra_env $wrap python3 $cov $pytest3 -c $ODIN_pytest3conf $pytest_overrides "$ODIN_FILE" >../output
+      echo $? > ../status; )
     else
       echo "error: +stderr, \"$ODIN_stderr\" is not one of trace, output, error, warn.">&2
       false

@@ -23,7 +23,7 @@ boot%check
 
 %etags! == !<<
 #!/bin/csh
-   etags ipcgen/ig-gen.c *.c inc/*.{h,hh}
+   etags *.c inc/*.{h,hh}
 
 %size == () +cmd= wc `cat (%src-files)` :stdout
 

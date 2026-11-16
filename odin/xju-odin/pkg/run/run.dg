@@ -28,6 +28,8 @@
 
 +cmd 'host command'? => :LIST;
 
++wrap 'command(s) to wrap the execution in, e.g. xvfb-run'? => :LIST;
+
 +need 'run dependency'? => :LIST;
 
 +stderr 'what to do with command stderr: \\"output\\" to combine with stdout (default), \\"warn\\" to generate warnings, \\"error\\" to display as errors if command fails and command trace otherwise, \\"trace\\" to show as command trace'? => :first;
@@ -51,7 +53,7 @@ EXEC (pipe.run.sh) (:FILE) (+cmd :ls) NEEDS (+cmd) (+need)
    => (:stdout) (:output);
 
 # :FILE is stdin to command
-EXEC (exec.sh) (:FILE) (+cmd :ls) (:env) (+stderr) NEEDS (+cmd) (+need)
+EXEC (exec.sh) (:FILE) (+cmd :ls) (:env) (+stderr) (+wrap :ls) NEEDS (+cmd) (+need) (+wrap)
   => (:exec);
 
 :exec.output.ref ':exec.output ref' => :FILE;

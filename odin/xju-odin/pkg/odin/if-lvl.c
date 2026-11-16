@@ -26,7 +26,7 @@ geoff@boulder.colorado.edu
 #include <odin/inc/FKind_.h>
 #include <odin/inc/FilTyp.h>
 #include <odin/inc/MemEdg.h>
-#include <odin/inc/Pos.h>
+#include <gmc/Pos.h>
 #include <odin/inc/PType_.h>
 
 

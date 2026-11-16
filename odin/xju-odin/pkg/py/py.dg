@@ -166,12 +166,12 @@ COLLECT (:py_import :map=:py_import_all) (:py_import)
    => (:py_import_all);
 
 #:FILE is stdin
-EXEC (py3.pipe.run.sh) (:FILE) (+py) (+cmd :ls) (+py:dir)@ (+py_sp) NEEDS (+cmd) (+need) (+py:main.py_import.view_desc:py_import_all)
+EXEC (py3.pipe.run.sh) (:FILE) (+py) (+cmd :ls) (+py:dir)@ (+py_sp) (+wrap :ls) NEEDS (+cmd) (+need) (+py:main.py_import.view_desc:py_import_all) (+wrap)
    => (:py3.stdout) (:py3.output);
 
-EXEC (py3.exec.sh) (:FILE) (+cmd :ls) (:env) (+stderr) (+py:dir)@ (+py_sp) (+py_nocov) (run-cov)
+EXEC (py3.exec.sh) (:FILE) (+cmd :ls) (:env) (+stderr) (+py:dir)@ (+py_sp) (+py_nocov) (run-cov) (+wrap :ls)
   NEEDS (+cmd) (+need) (:FILE:main.py_import.view_desc:py_import_all)
-        (:FILE:main.mypy3) (:FILE:main.stylecheck)
+        (:FILE:main.mypy3) (:FILE:main.stylecheck) (+wrap)
   => (:py3.exec);
 
 EXEC (main.mypy3.sh) (:FILE) (:mypy.config) (:env) (+py_sp) (+mypy_flags) (:mypy.config:id)

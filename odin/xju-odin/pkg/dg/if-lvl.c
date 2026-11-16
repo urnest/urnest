@@ -25,9 +25,8 @@ geoff@boulder.colorado.edu
 #include <dg/inc/EqvEdg.h>
 #include <dg/inc/FKind_.h>
 #include <dg/inc/FilTyp.h>
-#include <dg/inc/Lvl.h>
 #include <dg/inc/MemEdg.h>
-#include <dg/inc/Pos.h>
+#include <gmc/Pos.h>
 #include <dg/inc/PType_.h>
 
 

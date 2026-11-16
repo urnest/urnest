@@ -4,6 +4,7 @@ ODIN_FILE=$1;shift;
 ODIN_cmd=$1;shift;
 ODIN_env=$1;shift;
 ODIN_stderr=$1;shift;
+ODIN_wrap=$1;shift;
 if [ -z "$ODIN_stderr" ]
 then
     ODIN_stderr="output"
@@ -11,10 +12,12 @@ fi
 cmd=cat
 if [ "$ODIN_cmd" != "" ] ; then
    cmd=`cat $ODIN_cmd`; fi
+if [ "$ODIN_wrap" != "" ] ; then
+   wrap=`cat $ODIN_wrap`; fi
 
 L=""
 if [ "$ODINVERBOSE" != "" ] ; then
-   echo ${ODINRBSHOST}env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" \`cat "$ODIN_env"\` $cmd; 
+   echo ${ODINRBSHOST}env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" \`cat "$ODIN_env"\` $wrap $cmd; 
 fi
 (
   mkdir exec &&
@@ -26,19 +29,19 @@ fi
     cd files &&
     if [ $ODIN_stderr = "trace" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $cmd 2>&1 >../output
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd 2>&1 >../output
       echo $? > ../status
     elif [ $ODIN_stderr = "output" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $cmd >../output 2>&1
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output 2>&1
       echo $? > ../status
     elif [ $ODIN_stderr = "error" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $cmd >../output 2>../errors
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output 2>../errors
       echo $? > ../status
     elif [ $ODIN_stderr = "warn" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $cmd >../output
+      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output
       echo $? > ../status
     else
       echo "error: +stderr, \"$ODIN_stderr\" is not one of trace, output, error, warn.">&2 &&
