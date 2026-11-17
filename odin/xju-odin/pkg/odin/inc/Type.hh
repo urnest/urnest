@@ -7,7 +7,6 @@
 typedef int		tp_LogLevel;
 typedef int		tp_ISKind;
 typedef int		tp_DPType;
-typedef int		tp_Flag;
 typedef int		tp_FTClass;
 typedef int		tp_ParseKind;
 typedef int		tp_PrmClass;

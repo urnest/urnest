@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <gmc/PType_.h>
 #include <gmc/FKind_.h>
+#include <gmc/Flag_.h>
 
 #ifndef ERROR
 #define			ERROR 0

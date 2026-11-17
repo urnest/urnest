@@ -20,7 +20,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Type.hh>
 #include <odin/inc/Func.hh>
 #include <odin/inc/Var.hh>
-#include <odin/inc/Flag_.h>
 #include <dg/inc/InpKind_.h>
 #include <odin/inc/Status_.h>
 

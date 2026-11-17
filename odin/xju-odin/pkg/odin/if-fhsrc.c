@@ -21,7 +21,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Type.hh>
 #include <odin/inc/Func.hh>
 #include <odin/inc/Client.h>
-#include <odin/inc/Flag_.h>
 #include <odin/inc/Status_.h>
 #include <dg/inc/InpKind_.h>
 

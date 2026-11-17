@@ -21,7 +21,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Func.hh>
 #include <odin/inc/Var.hh>
 #include <dg/inc/DPType_.h>
-#include <odin/inc/Flag_.h>
 #include <dg/inc/InpKind_.h>
 #include <odin/inc/LogLevel_.h>
 #include <odin/inc/Status_.h>
