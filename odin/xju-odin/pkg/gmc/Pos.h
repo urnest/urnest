@@ -1,7 +1,9 @@
 #ifndef TPS_POS
 #define TPS_POS
 
-typedef int		tp_PType;
+#include <gmc/PType_.h>
+
+typedef enum PType tp_PType;
 
 typedef struct _tps_Pos {
    tp_PType PType;

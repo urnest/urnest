@@ -12,7 +12,7 @@ typedef int		tp_Flag;
 typedef int		tp_FTClass;
 typedef int		tp_ParseKind;
 typedef int		tp_PrmClass;
-typedef int		tp_PType;
+typedef enum PType		tp_PType;
 typedef int		tp_InpKind;
 typedef int		tp_Status;
 typedef int		tp_TClass;

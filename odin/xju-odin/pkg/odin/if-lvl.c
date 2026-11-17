@@ -27,7 +27,7 @@ geoff@boulder.colorado.edu
 #include <odin/inc/FilTyp.h>
 #include <odin/inc/MemEdg.h>
 #include <gmc/Pos.h>
-#include <odin/inc/PType_.h>
+#include <gmc/PType_.h>
 
 
 int			num_PosS = 0;

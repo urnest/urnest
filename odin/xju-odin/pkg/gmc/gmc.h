@@ -2,6 +2,7 @@
 #define GMC_GMC_H
 
 #include <stdbool.h>
+#include <gmc/PType_.h>
 
 #ifndef ERROR
 #define			ERROR 0
