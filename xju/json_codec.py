@@ -31,6 +31,7 @@ import builtins
 import sys
 from dataclasses import dataclass, Field, MISSING, field
 from inspect import getmro
+from pathlib import Path
 from typing import NewType,NamedTuple
 from xju.time import Timestamp
 from xju.xn import Xn,in_context,in_function_context,readable_repr
@@ -2976,7 +2977,7 @@ def format_typescript_defs(
 
 class RustUQNTag:pass
 class RustUQN(xju.newtype.Str[RustUQNTag]):pass
-type TypeScriptFQN=tuple[RustUQN, ...]
+type RustFQN=tuple[RustUQN, ...]
 
 class RustSourceCodeTag:pass
 class RustSourceCode(xju.newtype.Str[RustSourceCodeTag]):pass

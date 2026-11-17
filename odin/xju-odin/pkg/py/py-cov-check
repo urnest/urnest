@@ -7,13 +7,16 @@ import dis
 import re
 
 usage=f'''\
-usage {sys.argv[0]} [--cov-check-warn] <x.cov> <y.py>
+usage {sys.argv[0]} [--cov-check-warn] [--exclude=xxx ...] <x.cov> <y.py>
   verifies y.py has 100% covered according to x.cov data
     - if not, reports non-covered lines as errors and exits non-zero,
       unless -cov-check-warn is specified, in which case lists non-covered lines
-      as warnings and exits with zero status'''
+      as warnings and exits with zero status
+    - excludes lines containing #pragma NO COVER
+    - excludes lines containing xxx'''
 
 cov_error=True
+exclude=['#pragma NO COVER']
 
 args=sys.argv[1:]
 while len(args):
@@ -21,8 +24,11 @@ while len(args):
         break
     arg=args[0]
     args=args[1:]
+    print(arg)
     if arg=='--cov-check-warn':
         cov_error=False
+    elif arg.startswith('--exclude='):
+        exclude.append(arg[len('--exclude='):])
     else:
         print(f'unknown option {arg}',file=sys.stderr)
         sys.exit(1)
@@ -30,7 +36,7 @@ while len(args):
     pass
 
 if len(args) != 2:
-    print(usage)
+    print(usage, file=sys.stderr)
     sys.exit(2)
     pass
 
@@ -63,8 +69,8 @@ tag='error' if cov_error else 'warning'
 with open(py) as r:
     for lineno, line in enumerate(r.readlines(), 1):
         if (lineno not in lines_hit and lineno in code_lines and not pass_only.match(line) and
-            not '#pragma NO COVER' in line):
-        
+            not any(True for x in exclude if x in line)
+        ):
             print(f'File "{py}", line {lineno}, {tag}: not covered',file=sys.stderr)
             result=False
             pass

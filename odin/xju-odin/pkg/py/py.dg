@@ -120,6 +120,8 @@
 
 +py_cov_check_warn 'warn only on :py3.cov.checked where coverage is 100% (default is error)' => :first;
 
++py_cov_exclude 'exclude lines containing value exactly'? => :ls;
+
 +stderr 'what to do with command stderr: \\"output\\" to combine with stdout (default), \\"warn\\" to generate warnings, \\"error\\" to display as errors if command fails and command trace otherwise, \\"trace\\" to show as command trace'? => :first;
 
 +mypy_flags 'flags to pass to mypy' => :cat;
@@ -192,7 +194,8 @@ EXEC (py.stylecheck.sh) (:py) (:env) (+py_sp)
 EXEC (/usr/bin/touch) 'egg.py.stylecheck' (:egg)
   => (:egg.py.stylecheck);
 
-EXEC (py-cov-check.sh) (py-cov-check) (:py) (+py_cov_check_warn) (+py_cov)
+EXEC (py-cov-check.sh) (py-cov-check) (:py) (+py_cov_check_warn) (+py_cov) (+py_cov_exclude:ls)
+  NEEDS (+py_cov_exclude)
   => (:file.py3.cov.checked);
 
 :py3.exec.output.ref ':py3.exec.output ref' => :FILE;
