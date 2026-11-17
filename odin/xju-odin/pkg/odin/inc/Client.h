@@ -2,12 +2,15 @@
 #define TPS_CLIENT
 
 #include <odin/inc/Type.hh>
+#include <odin/inc/LogLevel_.h>
 
 typedef struct _tps_Client {
    tp_ClientID ClientID;
    tp_FHLst CWDFilHdrS;
    bool KeepGoing;
-   int ErrLevel, WarnLevel, LogLevel, HelpLevel;
+   int ErrLevel, WarnLevel;
+   tp_LogLevel LogLevel;
+   int HelpLevel;
    tp_FilHdr FilHdr;
    bool NeedsData;
    tp_FHLst ToDo, LastToDo;

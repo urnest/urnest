@@ -245,7 +245,7 @@ New_Client(tp_ClientID ClientID)
    Client->KeepGoing = false;
    Client->ErrLevel = 0;
    Client->WarnLevel = 0;
-   Client->LogLevel = 0;
+   Client->LogLevel = LOGLEVEL_Zero;
    Client->HelpLevel = 0;
    Client->CWDFilHdrS = NIL;
    Client->FilHdr = NIL;

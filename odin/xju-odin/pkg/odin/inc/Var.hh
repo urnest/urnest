@@ -3,6 +3,7 @@
 
 #include <gmc/gmc.h>
 #include <odin/inc/Type.hh>
+#include <odin/inc/LogLevel_.h>
 
 extern tp_Str		RBS_Cmd;
 extern bool		ShortCacheNameFlag;
@@ -28,7 +29,7 @@ extern int		MaxBuilds;
 extern int		CurSize;
 extern int		DataNum;
 extern int		HelpLevel;
-extern int		LogLevel;
+extern tp_LogLevel	LogLevel;
 extern tp_Client	LocalClient;
 extern tp_Client	CurrentClient;
 extern tp_Client	FirstClient;
