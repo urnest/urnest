@@ -26,7 +26,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Var.hh>
 #include <dg/inc/InpKind_.h>
 #include <odin/inc/FilPVal.h>
-#include <dg/inc/FKind_.h>
 #include <odin/inc/Flag_.h>
 
 

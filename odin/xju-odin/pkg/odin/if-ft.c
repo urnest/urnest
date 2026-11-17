@@ -20,7 +20,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Func.hh>
 #include <odin/inc/Type.hh>
 #include <odin/inc/FilTyp.h>
-#include <dg/inc/FKind_.h>
 #include <dg/inc/FTClass_.h>
 #include <odin/inc/SrcTyp.h>
 #include <dg/inc/TClass_.h>

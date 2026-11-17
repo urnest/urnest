@@ -18,7 +18,6 @@ geoff@boulder.colorado.edu
 #include <dg/inc/Func.hh>
 #include <dg/inc/Type.hh>
 #include <dg/inc/FilTyp.h>
-#include <dg/inc/FKind_.h>
 #include <dg/inc/FTClass_.h>
 #include <dg/inc/SrcTyp.h>
 #include <dg/inc/TClass_.h>

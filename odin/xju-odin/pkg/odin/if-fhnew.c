@@ -24,7 +24,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Var.hh>
 #include <odin/inc/FilHdr.h>
 #include <odin/inc/FilTyp.h>
-#include <dg/inc/FKind_.h>
 #include <odin/inc/LogLevel_.h>
 #include <odin/inc/Status_.h>
 

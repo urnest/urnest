@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <gmc/PType_.h>
+#include <gmc/FKind_.h>
 
 #ifndef ERROR
 #define			ERROR 0

@@ -24,7 +24,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Var.hh>
 #include <dg/inc/DPType_.h>
 #include <odin/inc/DrvSpc.h>
-#include <dg/inc/FKind_.h>
 
 
 static tp_DrvSpc	FreeDrvSpc;

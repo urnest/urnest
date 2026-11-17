@@ -22,7 +22,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Func.hh>
 #include <dg/inc/DPType_.h>
 #include <dg/inc/DrvPth.h>
-#include <dg/inc/FKind_.h>
 
 
 static tp_DrvPth	FreeDrvPth = NIL;

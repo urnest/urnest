@@ -25,7 +25,6 @@ geoff@boulder.colorado.edu
 #include <dg/inc/DrvEdg.h>
 #include <dg/inc/EqvEdg.h>
 #include <dg/inc/FilTyp.h>
-#include <dg/inc/FKind_.h>
 #include <dg/inc/FTClass_.h>
 #include <dg/inc/InpSpc.h>
 #include <dg/inc/InpEdg.h>

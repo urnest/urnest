@@ -20,7 +20,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Func.hh>
 #include <odin/inc/Var.hh>
 #include <odin/inc/FilInp.h>
-#include <dg/inc/FKind_.h>
 #include <odin/inc/InpSpc.h>
 #include <odin/inc/InpInf.h>
 #include <dg/inc/InpKind_.h>

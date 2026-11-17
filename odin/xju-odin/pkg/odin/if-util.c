@@ -24,7 +24,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/FilElm.h>
 #include <odin/inc/FilHdr.h>
 #include <odin/inc/FilInp.h>
-#include <dg/inc/FKind_.h>
 #include <odin/inc/HdrInf.h>
 #include <odin/inc/LogLevel_.h>
 #include <odin/inc/ModKind_.h>

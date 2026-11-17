@@ -23,7 +23,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/DrvEdg.h>
 #include <odin/inc/DrvPth.h>
 #include <odin/inc/EqvEdg.h>
-#include <odin/inc/FKind_.h>
 #include <odin/inc/FilTyp.h>
 #include <odin/inc/MemEdg.h>
 #include <gmc/Pos.h>

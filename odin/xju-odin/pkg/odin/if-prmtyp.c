@@ -21,7 +21,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Func.hh>
 #include <odin/inc/Var.hh>
 #include <odin/inc/Client.h>
-#include <dg/inc/FKind_.h>
 #include <odin/inc/PrmTyp.h>
 #include <string.h>
 

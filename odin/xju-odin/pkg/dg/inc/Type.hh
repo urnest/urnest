@@ -40,7 +40,6 @@ typedef struct _tps_Tool *	tp_Tool;
 /* for if.lvl.c */
 
 typedef int		tp_DPType;
-typedef int		tp_FKind;
 
 typedef struct _tps_Pos *	tp_Pos;
 

@@ -25,7 +25,6 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Func.hh>
 #include <odin/inc/Var.hh>
 #include <odin/inc/FilHdr.h>
-#include <dg/inc/FKind_.h>
 #include <odin/inc/Flag_.h>
 #include <odin/inc/SKind_.h>
 #include <odin/inc/Status_.h>
