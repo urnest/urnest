@@ -4,6 +4,7 @@
 #include <gmc/gmc.h>
 #include <odin/inc/SKind_.h>
 #include <odin/inc/LogLevel_.h>
+#include <odin/inc/ModKind_.h>
 
 typedef int		tp_ISKind;
 typedef int		tp_DPType;
@@ -14,7 +15,6 @@ typedef enum PType		tp_PType;
 typedef int		tp_InpKind;
 typedef int		tp_Status;
 typedef int		tp_TClass;
-typedef int		tp_ModKind;
 
 typedef int		tp_JobID;
 typedef int		tp_BuildID;

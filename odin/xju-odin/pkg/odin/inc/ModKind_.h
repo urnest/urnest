@@ -1,8 +1,11 @@
 #ifndef TP_MODKIND
 #define TP_MODKIND
 
-#define				MODKIND_Elm 1
-#define				MODKIND_ElmName 2
-#define				MODKIND_Input 3
+typedef enum ModKind {
+  MODKIND_Elm=1,
+  MODKIND_ElmName=2,
+  MODKIND_Input=3
+}
+  tp_ModKind;
 
 #endif
