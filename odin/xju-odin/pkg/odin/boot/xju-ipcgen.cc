@@ -267,6 +267,9 @@ std::string mapParamType(std::string const& x)
   else if (x=="int"){
     return "int";
   }
+  else if (x=="tp_Status"){
+    return "tp_Status";
+  }
   else if (x=="bool"){
     return "bool";
   }
@@ -345,6 +348,9 @@ int main(int argc, char* argv[])
         else if (paramType == "int"){
           inStubs << "   IPC_Read_Int(IPC_AbortPtr, &" << paramName << ");" << "\n";
         }
+        else if (paramType=="tp_Status"){
+          inStubs << "   IPC_Read_Int(IPC_AbortPtr, (int*)&" << paramName << ");" << "\n";
+        }
         else if (paramType == "bool"){
           inStubs << "   IPC_Read_Bool(IPC_AbortPtr, &" << paramName << ");" << "\n";
         }
@@ -393,6 +399,9 @@ int main(int argc, char* argv[])
           if (paramType == "int"){
             inStubs << "   IPC_Read_Int(IPC_AbortPtr, &" << paramName << ");\n";
           }
+          else if (paramType == "tp_Status"){
+            inStubs << "   IPC_Read_Int(IPC_AbortPtr, (int*&" << paramName << ");\n";
+          }
           else if (paramType == "bool"){
             inStubs << "   IPC_Read_Bool(IPC_AbortPtr, &" << paramName << ");\n";
           }
@@ -414,7 +423,7 @@ int main(int argc, char* argv[])
           std::string const paramName = hcp_ast::reconstruct(
             hcp_ast::findOnlyChildOfType<hcp_ast::VarName>(inOrOutArg));
           for(auto& arg: hcp_ast::findChildrenOfType<OutArgDecl>(inOrOutArg)){
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               localParams.push_back(std::string("&"+paramName));
             }
             else if (paramType == "bool"){
@@ -428,7 +437,7 @@ int main(int argc, char* argv[])
             }
           }
           for(auto& arg: hcp_ast::findChildrenOfType<InArgDecl>(inOrOutArg)){
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               localParams.push_back(std::string(paramName));
             }
             else if (paramType == "bool"){
@@ -453,7 +462,7 @@ int main(int argc, char* argv[])
               hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<ParamType>(arg)));
             auto const paramName(
               hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<hcp_ast::VarName>(arg)));
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               inStubs << "   IPC_Write_Int(IPC_AbortPtr, " << paramName << ");\n";
             }
             else if (paramType == "bool"){
@@ -501,6 +510,9 @@ int main(int argc, char* argv[])
           if (paramType == "int"){
             inStubs << "   IPC_Read_Int(IPC_AbortPtr, &" << paramName << ");\n";
           }
+          else if (paramType == "tp_Status"){
+            inStubs << "   IPC_Read_Int(IPC_AbortPtr, (int*)&" << paramName << ");\n";
+          }
           else if (paramType == "bool"){
             inStubs << "   IPC_Read_Bool(IPC_AbortPtr, &" << paramName << ");\n";
           }
@@ -522,7 +534,7 @@ int main(int argc, char* argv[])
           std::string const paramName = hcp_ast::reconstruct(
             hcp_ast::findOnlyChildOfType<hcp_ast::VarName>(inOrOutArg));
           for(auto& arg: hcp_ast::findChildrenOfType<OutArgDecl>(inOrOutArg)){
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               localParams.push_back(std::string("&"+paramName));
             }
             else if (paramType == "bool"){
@@ -536,7 +548,7 @@ int main(int argc, char* argv[])
             }
           }
           for(auto& arg: hcp_ast::findChildrenOfType<InArgDecl>(inOrOutArg)){
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               localParams.push_back(std::string(paramName));
             }
             else if (paramType == "bool"){
@@ -561,7 +573,7 @@ int main(int argc, char* argv[])
               hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<ParamType>(arg)));
             auto const paramName(
               hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<hcp_ast::VarName>(arg)));
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               inStubs << "   IPC_Write_Int(IPC_AbortPtr, " << paramName << ");\n";
             }
             else if (paramType == "bool"){
@@ -601,6 +613,9 @@ int main(int argc, char* argv[])
           if (paramType == "int"){
             inStubs << "   IPC_Read_Int(IPC_AbortPtr, &" << paramName << ");\n";
           }
+          else if (paramType == "tp_Status"){
+            inStubs << "   IPC_Read_Int(IPC_AbortPtr, (int*)&" << paramName << ");\n";
+          }
           else if (paramType == "bool"){
             inStubs << "   IPC_Read_Bool(IPC_AbortPtr, &" << paramName << ");\n";
           }
@@ -632,7 +647,7 @@ int main(int argc, char* argv[])
               hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<ParamType>(arg)));
             auto const paramName(
               hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<hcp_ast::VarName>(arg)));
-            if (paramType == "int"){
+            if (paramType == "int" || paramType == "tp_Status"){
               inStubs << "   IPC_Write_Int(IPC_AbortPtr, " << paramName << ");\n";
             }
             else if (paramType == "bool"){
@@ -675,7 +690,7 @@ int main(int argc, char* argv[])
           if (paramType=="str"){
             inStubs << "      (void)strcpy(IPC_SArg"<<i<<", " << paramName << ");\n";
           }
-          else if (paramType=="int") {
+          else if (paramType=="int" || paramType == "tp_Status") {
             inStubs << "      *IPC_IArg"<<i<<" = " << paramName << ";\n";
           }
           else if (paramType=="bool") {
@@ -702,7 +717,7 @@ int main(int argc, char* argv[])
           if (paramType=="str"){
             inStubs << "   IPC_Write_Str(&IPC_Abort, " << paramName << ");\n";
           }
-          else if (paramType=="int") {
+          else if (paramType=="int" || paramType == "tp_Status") {
             inStubs << "   IPC_Write_Int(&IPC_Abort, " << paramName << ");\n";
           }
           else if (paramType=="bool") {
@@ -822,7 +837,7 @@ int main(int argc, char* argv[])
         if (paramType=="str"){
           outStubs << "   IPC_Write_Str(&IPC_Abort, "<<paramName<<");\n";
         }
-        else if (paramType=="int"){
+        else if (paramType=="int" || paramType=="tp_Status"){
           outStubs << "   IPC_Write_Int(&IPC_Abort, "<<paramName<<");\n";
         }
         else if (paramType=="bool"){
@@ -909,7 +924,7 @@ int main(int argc, char* argv[])
           if (paramType=="str"){
             outStubs << "   IPC_Write_Str(&IPC_Abort, "<<paramName<<");\n";
           }
-          else if (paramType=="int"){
+          else if (paramType=="int" || paramType == "tp_Status"){
             outStubs << "   IPC_Write_Int(&IPC_Abort, "<<paramName<<");\n";
           }
           else if (paramType=="bool"){
@@ -934,6 +949,9 @@ int main(int argc, char* argv[])
           }
           else if (paramType=="int"){
             outStubs << "   IPC_Read_Int(&IPC_Abort, "<<paramName<<");\n";
+          }
+          else if (paramType == "tp_Status"){
+            outStubs << "   IPC_Read_Int(&IPC_Abort, (int*)"<<paramName<<");\n";
           }
           else if (paramType=="bool"){
             outStubs << "   IPC_Read_Bool(&IPC_Abort, "<<paramName<<");\n";
@@ -1005,7 +1023,7 @@ int main(int argc, char* argv[])
             hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<ParamType>(arg)));
           auto const paramName(
             hcp_ast::reconstruct(hcp_ast::findOnlyChildOfType<hcp_ast::VarName>(arg)));
-          if (paramType=="int"){
+          if (paramType=="int" || paramType == "tp_Status"){
             outStubs << "   IPC_Write_Int(&IPC_Abort, "<<paramName<<");\n";
           }
           else if (paramType=="bool"){
@@ -1047,7 +1065,7 @@ int main(int argc, char* argv[])
         outStubs << "      FORBIDDEN(IPC_SArg1 != NIL);\n";
         outStubs << "      IPC_SArg1 = FileName;\n";
         outStubs << "      FORBIDDEN(IPC_IArg2 != NIL);\n";
-        outStubs << "      IPC_IArg2 = StatusPtr;\n";
+        outStubs << "      IPC_IArg2 = (int*)StatusPtr;\n";
         outStubs << "      FORBIDDEN(IPC_BArg3 != NIL);\n";
         outStubs << "      IPC_BArg3 = ExecFlagPtr;\n";
         outStubs << "      Local_Get_OdinFile(OdinExpr, NeedsData);\n";
@@ -1073,7 +1091,7 @@ int main(int argc, char* argv[])
         outStubs << "   IPC_Do_Return = false;\n";
         outStubs << "   IPC_Read_Str(&IPC_Abort, FileName);\n";
         outStubs << "   if (IPC_Abort) IPC_Do_Abort();\n";
-        outStubs << "   IPC_Read_Int(&IPC_Abort, StatusPtr);\n";
+        outStubs << "   IPC_Read_Int(&IPC_Abort, (int*)StatusPtr);\n";
         outStubs << "   if (IPC_Abort) IPC_Do_Abort();\n";
         outStubs << "   IPC_Read_Bool(&IPC_Abort, ExecFlagPtr);\n";
         outStubs << "   if (IPC_Abort) IPC_Do_Abort();\n";

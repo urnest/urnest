@@ -490,7 +490,7 @@ Get_OdinFile(
       FORBIDDEN(IPC_SArg1 != NIL);
       IPC_SArg1 = FileName;
       FORBIDDEN(IPC_IArg2 != NIL);
-      IPC_IArg2 = StatusPtr;
+      IPC_IArg2 = (int*)StatusPtr;
       FORBIDDEN(IPC_BArg3 != NIL);
       IPC_BArg3 = ExecFlagPtr;
       Local_Get_OdinFile(OdinExpr, NeedsData);
@@ -516,7 +516,7 @@ Get_OdinFile(
    IPC_Do_Return = false;
    IPC_Read_Str(&IPC_Abort, FileName);
    if (IPC_Abort) IPC_Do_Abort();
-   IPC_Read_Int(&IPC_Abort, StatusPtr);
+   IPC_Read_Int(&IPC_Abort, (int*)StatusPtr);
    if (IPC_Abort) IPC_Do_Abort();
    IPC_Read_Bool(&IPC_Abort, ExecFlagPtr);
    if (IPC_Abort) IPC_Do_Abort();
@@ -969,9 +969,9 @@ Get_Status(
    FORBIDDEN(IPC_Cmd_Abort);
    FORBIDDEN(!IPC_Do_Return);
    IPC_Do_Return = false;
-   IPC_Read_Int(&IPC_Abort, StatusPtr);
+   IPC_Read_Int(&IPC_Abort, (int*)StatusPtr);
    if (IPC_Abort) IPC_Do_Abort();
-   IPC_Read_Int(&IPC_Abort, ElmStatusPtr);
+   IPC_Read_Int(&IPC_Abort, (int*)ElmStatusPtr);
    if (IPC_Abort) IPC_Do_Abort();
 #ifndef CLIENT_ONLY
    };

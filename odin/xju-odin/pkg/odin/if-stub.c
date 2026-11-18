@@ -131,7 +131,7 @@ Test_All()
 /*server*/ /*split-request*/
 Get_OdinFile(FileName, StatusPtr, ExecFlagPtr, OdinExpr, NeedsData)
    /*out*/ /*str*/ tp_FileName FileName;
-   /*out*/ /*int*/ tp_Status *StatusPtr;
+   /*out*/ /*tp_Status*/ tp_Status *StatusPtr;
    /*out*/ /*bool*/ bool *ExecFlagPtr;
    /*in*/ /*str*/ tp_Str OdinExpr;
    /*in*/ /*bool*/ bool NeedsData;
@@ -240,8 +240,8 @@ ID_LongOdinExpr(OdinExpr, ID)
 
 /*server*/ /*request*/
 Get_Status(StatusPtr, ElmStatusPtr, ID)
-   /*out*/ /*int*/ tp_Status *StatusPtr;
-   /*out*/ /*int*/ tp_Status *ElmStatusPtr;
+   /*out*/ /*tp_Status*/ tp_Status *StatusPtr;
+   /*out*/ /*tp_Status*/ tp_Status *ElmStatusPtr;
    /*in*/ /*int*/ int ID;
 {
    Local_Get_Status(StatusPtr, ElmStatusPtr, ID);}

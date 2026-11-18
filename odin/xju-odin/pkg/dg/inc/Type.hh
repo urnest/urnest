@@ -4,7 +4,6 @@
 typedef int			tp_FTClass;
 typedef int			tp_InpKind;
 typedef int			tp_ISKind;
-typedef int			tp_Status;
 typedef int			tp_TClass;
 
 typedef char *			tp_Pattern;

@@ -5,6 +5,7 @@
 #include <odin/inc/SKind_.h>
 #include <odin/inc/LogLevel_.h>
 #include <odin/inc/ModKind_.h>
+#include <odin/inc/Status_.h>
 
 typedef int		tp_ISKind;
 typedef int		tp_DPType;
@@ -13,7 +14,6 @@ typedef int		tp_ParseKind;
 typedef int		tp_PrmClass;
 typedef enum PType		tp_PType;
 typedef int		tp_InpKind;
-typedef int		tp_Status;
 typedef int		tp_TClass;
 
 typedef int		tp_JobID;

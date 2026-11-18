@@ -574,8 +574,8 @@ static void
 Get_Status_Msg(
    bool* IPC_AbortPtr)
 {
-   int StatusPtr;
-   int ElmStatusPtr;
+   tp_Status StatusPtr;
+   tp_Status ElmStatusPtr;
    int ID;
 
    *IPC_AbortPtr = false;
