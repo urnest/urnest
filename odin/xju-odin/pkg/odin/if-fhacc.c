@@ -643,15 +643,8 @@ Update_SrcFilHdr(tp_FilHdr FilHdr,bool InitOnly)
 	       Status = ((SKind == SK_NoFile) ? STAT_NoFile : STAT_OK);
 	       break;}/*case*/;
 	    case SK_Dir: {
-               tps_FileName OdinfileName;
-               tp_FilHdr OdinfileFilHdr;
 	       FKind = FK_SrcDir;
 	       Status = STAT_OK;
-               strncpy(OdinfileName,FileName,sizeof(OdinfileName));
-               FORBIDDEN(OdinfileName[sizeof(OdinfileName)-1]!=0);
-               OdinfileFilHdr=HostFN_FilHdr(OdinfileName);
-               Update_SrcFilHdr(OdinfileFilHdr,InitOnly);
-               Ret_FilHdr(OdinfileFilHdr);
                break;}/*case*/;
 	    case SK_SymLink: {
 	       Push_ContextFilHdr(Copy_FilHdr(DirFilHdr));

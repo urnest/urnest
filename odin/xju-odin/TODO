@@ -571,11 +571,22 @@ x some internals:
 		onto pending with IK_Simple.
 	      Sets verify date to current date.
 	    - if not source... REVISIT
-
-... so break at if-get.c:83 and see what it does. Does it push tgtval to ToDo or
-pending? (Maybe instrument so we can see from trace.)
-		
-
+            ... so break at if-get.c:83 and see what it does. Does it push tgtval to ToDo or
+            pending? (Maybe instrument so we can see from trace.)
+	      * Update_SrcFilHdr and IsTgtValUpToDate seem to be used independently
+              at if-get.c:83. Are they really independent? Does Update_SrcFilHdr look
+              at TgtVal?
+              * What does TgtVal mean for a source file?
+                  IsSource(FilHdr) => x.HdrInf.FKind in SrcReg, SrcDir, SymLinkReg, SymLinkDir, BoundSrc, BoundSymLink
+                  Only source files have TgtVal, which is stored in HdrInf.TgtValLocElm, which is
+                  optional. Would expect it to be always present for source files? No: Update_SrcFilHdr
+                  updates adjusts it IsDir? clears it: sets it
+              * what does Bound mean? (See IsBound and FKind... where does FKind come from?)
+                  
+              x How much does IsTgtValUpToDate cover? It must cover not only identifying
+                any TgtVal but also the value of the identified TgtVal
+                - yes and it is only valid for IsSource
+                
 	      
 x best way to debug:
   odin -s
