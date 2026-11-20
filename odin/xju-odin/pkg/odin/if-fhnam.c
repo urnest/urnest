@@ -258,6 +258,22 @@ Do_Keys(tp_FilHdr FilHdr,tp_Key Key)
 
 
 tp_FilHdr
+Do_Existing_SrcFilKeys(tp_FilHdr FilHdr,tp_Key Key)
+{
+   tps_Str SubKey;
+   int i, j;
+
+   for (i=0; Key[i] != 0; i += 1) {
+      for (j = 0; Key[i] != 0 && Key[i] != '/'; i += 1, j += 1) {
+	 SubKey[j] = Key[i]; }/*for*/;
+      SubKey[j] = 0;
+      FilHdr = Do_Existing_SrcFilKey(FilHdr, SubKey);
+      if (Key[i] == 0) i -= 1; }/*for*/;
+   return FilHdr;
+   }/*Do_Existing_SrcFilKeys*/
+
+
+tp_FilHdr
 CacheFileName_FilHdr(tp_FileName CacheFileName)
 {
    tp_FilHdr FilHdr;

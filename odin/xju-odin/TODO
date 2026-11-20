@@ -44,9 +44,9 @@ how?
   * avoid instantiating filhdrs on change notification, we end up traversing entire
     file system:
       Local_Test >> Noify_Change
-      OdinExpr_FilHdr >> OdinExpr_Closest_Existing_Src_FilHdr  ... but do we have to touch it
+      OdinExpr_FilHdr >> OdinExpr_Closest_Existing_SrcFilHdr  ... but do we have to touch it
       if it is not the leaf?
-      Nod_PrmFHdr >> Nod_Closest_Existing_Src_PrmFHdr
+      Nod_PrmFHdr >> Nod_Closest_Existing_SrcPrmFHdr
         /tmp/x/a:
 if-candrv.c
 612           case DRVFIL: {

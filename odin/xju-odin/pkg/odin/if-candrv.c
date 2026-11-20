@@ -252,6 +252,28 @@ Do_Key(tp_FilHdr FilHdr,tp_Key Key)
 
 
 tp_FilHdr
+Do_Existing_SrcFilKey(tp_FilHdr FilHdr,tp_Key Key)
+{
+   tp_FilHdr DirFilHdr, DirSymFilHdr, SymDirFilHdr;
+   tp_FilTyp FilTyp;
+   tp_FKind FKind;
+
+   if (FilHdr == ERROR || Key == ERROR) {
+      Ret_FilHdr(FilHdr);
+      return ERROR; }/*if*/;
+
+   FORBIDDEN(strcmp(Key, ".") == 0);
+
+   FORBIDDEN(strcmp(Key, "") == 0
+             && !(FilHdr == RootFilHdr || FilHdr == NetRootFilHdr));
+   FORBIDDEN(!IsSource(FilHdr));
+   FORBIDDEN(strcmp(Key, "..") == 0);
+   FilHdr = Extend_Existing_SrcFilHdr(FilHdr, Key_FilTyp(Key), RootFilPrm, Key);
+   return FilHdr;
+   }/*Do_Existing_SrcFilKey*/
+
+
+tp_FilHdr
 Str_FilHdr(tp_Str Str,tp_PrmTyp PrmTyp)
 {
    if (strcmp(Str, "") == 0) {
@@ -570,6 +592,64 @@ Nod_PrmFHdr(tp_Nod Nod)
 
    return Apply_OprNods(FilHdr, RootFilPrm, OprNod);
    }/*Nod_PrmFHdr*/
+
+
+tp_PrmFHdr
+Get_Existing_PrmFHdr_Of_AbsFilNod(tp_Nod Nod)
+{
+   tp_FilHdr FilHdr;
+   tp_Nod RootNod, OprNod;
+   tp_Key Key;
+
+   if (Nod == ERROR) return ERROR;
+
+   switch (Nod_NodTyp(Nod)) {
+      case NSTDEF: case FILDEF: case SEGDEF: case WORD: {
+	 SystemError("Syntax error: Unexpected target.\n");
+	 return ERROR; }/*case*/;
+      case DRVFIL: {
+	 break; }/*case*/;
+      default: {
+	 FATALERROR("Unexpected node type.\n"); };}/*switch*/;
+
+   RootNod = Nod_Son(1, Nod);
+   OprNod = Nod_Brother(RootNod);
+   switch (Nod_NodTyp(RootNod)) {
+      case EMPFIL: {
+         return ERROR; }/*case*/;
+      case ARTFIL: {
+	 return ERROR; }/*case*/;
+      case OBJTID: {
+	 return ERROR; }/*case*/;
+      case WORD: {
+	 return ERROR; }/*case*/;
+      case ABSFIL: {
+	 Key = Sym_Str(Nod_Sym(Nod_Son(1, RootNod)));
+	 FilHdr = Do_Existing_SrcFilKeys(Copy_FilHdr(RootFilHdr), Key);
+	 break; }/*case*/;
+      case SEGOPR: {
+	 return ERROR; }/*case*/;
+      case DRVOPR: {
+	 return ERROR; }/*case*/;
+      case STRING: {
+	 return ERROR; }/*case*/;
+      default: {
+	 FATALERROR("Unexpected node type.\n"); };}/*switch*/;
+
+   while (OprNod != NIL) {
+     tp_Nod ElmNod;
+     tp_NodTyp NodTyp;
+      NodTyp = Nod_NodTyp(OprNod);
+      FORBIDDEN(NodTyp != ELMOPR);
+      ElmNod = Nod_Son(1, OprNod);
+      FORBIDDEN((FilHdr == RootFilHdr || FilHdr == NetRootFilHdr));
+      FilHdr = Do_Existing_SrcFilKeys(FilHdr, Sym_Str(Nod_Sym(ElmNod)));
+      if (FilHdr == ERROR) {
+        return ERROR; }/*if*/;
+      OprNod = Nod_Brother(OprNod);
+   }
+   return New_PrmFHdr(FilHdr, RootFilPrm);
+}/*Get_Existing_PrmFHdr_Of_AbsFilNod*/
 
 
 tp_LocElm

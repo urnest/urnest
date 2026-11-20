@@ -127,6 +127,36 @@ Extend_FilHdr(tp_FilHdr BaseFilHdr,tp_FKind FKind,tp_FilTyp FilTyp,tp_FilPrm Fil
 
 
 tp_FilHdr
+Extend_Existing_SrcFilHdr(tp_FilHdr BaseFilHdr,tp_FilTyp FilTyp ,tp_FilPrm FilPrm,tp_Str IdentStr)
+{
+   tp_FilHdr FilHdr;
+   tp_LocHdr LocHdr;
+   tp_Ident Ident;
+
+   FilHdr = ERROR;
+   if (BaseFilHdr == ERROR || FilTyp == ERROR || FilPrm == ERROR) {
+      Ret_FilHdr(BaseFilHdr);
+      return FilHdr; }/*if*/;
+
+   Ident = Sym_Str(Str_Sym(IdentStr));
+   FORBIDDEN(Ident == NIL);
+
+   for (FilHdr = LocHdr_FilHdr(BaseFilHdr->HdrInf.Son);
+	FilHdr != NIL;
+	LocHdr = FilHdr->HdrInf.Brother, Ret_FilHdr(FilHdr),
+	 FilHdr = LocHdr_FilHdr(LocHdr)) {
+      if (FilHdr->FilTyp == FilTyp
+	  && (FilHdr->Ident == Ident)
+	  && (FilHdr->HdrInf.FKind == FK_SrcReg
+	      || IsSource_FKind(FilHdr->HdrInf.FKind))
+	  && Equal_FilPrm(FilHdr->FilPrm, FilPrm)) {
+	 Ret_FilHdr(BaseFilHdr);
+	 return FilHdr; }/*if*/; }/*for*/;
+   return ERROR;
+   }/*Extend_Existing_SrcFilHdr*/
+
+
+tp_FilHdr
 Get_Drv(tp_FilHdr BaseFilHdr,tp_FKind FKind,tp_FilTyp FilTyp,tp_FilPrm FilPrm,tp_Ident Ident)
 {
    tp_FilHdr FilHdr, PipeBaseFilHdr;

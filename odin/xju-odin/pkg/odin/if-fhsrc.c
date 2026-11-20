@@ -102,6 +102,23 @@ Local_Test(tp_FileName FileName)
    }/*Local_Test*/
 
 
+// "test" absolute source file for change signalled by inotify
+// really, ensure that if it has changed, that
+// change will be noticed for all future target updates
+void
+INotify_Change(tp_FileName FileName)
+{
+   tp_FilHdr FilHdr, SymLinkFH;
+
+   FilHdr = Get_Existing_SrcFilHdr_Of_AbsFile(FileName);
+   if (FilHdr == ERROR) {
+      return; }/*if*/;
+   if (IsSource(FilHdr)) {
+      Update_SrcFilHdr(FilHdr, false); }/*if*/;
+   Ret_FilHdr(FilHdr);
+   }/*INotify_Change*/
+
+
 void
 Local_Test_All()
 {

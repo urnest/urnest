@@ -29,7 +29,9 @@ extern tp_DrvPth Find_GroupingDrvPthElm(tp_DrvPth);
 extern tp_FilHdr Do_DrvPth(tp_FilHdr, tp_FilPrm, tp_FilPrm, tp_DrvPth);
 extern tp_FilHdr Do_Deriv(tp_FilHdr, tp_FilPrm, tp_FilPrm, tp_FilTyp);
 extern tp_FilHdr Do_Key(tp_FilHdr, tp_Key);
+extern tp_FilHdr Do_Existing_SrcFilKey(tp_FilHdr FilHdr,tp_Key Key);
 extern tp_FilHdr Do_Keys(tp_FilHdr, tp_Key);
+extern tp_FilHdr Do_Existing_SrcFilKeys(tp_FilHdr FilHdr,tp_Key Key);
 extern tp_FilHdr Str_FilHdr(tp_Str, tp_PrmTyp);
 extern tp_FilHdr Do_VTgt(tp_FilHdr, tp_Key);
 extern void WriteDrvHelp(tp_FilDsc, tp_FilHdr);
@@ -37,6 +39,7 @@ extern void WritePrmHelp(tp_FilDsc, tp_FilHdr, tp_FilPrm);
 extern void WriteNameDesc(tp_FilDsc, tp_Str, tp_Desc);
 extern tp_FilHdr Get_BaseVTgtFilHdr(tp_FilHdr);
 extern tp_PrmFHdr Nod_PrmFHdr(tp_Nod);
+extern tp_PrmFHdr Get_Existing_PrmFHdr_Of_AbsFilNod(tp_Nod Nod);
 extern tp_LocElm Make_ApplyLocElm(tp_FilHdr, tp_FilHdr, tp_FileName);
 extern tp_LocElm Make_MapLocElm(tp_FilHdr, tp_FilHdr);
 extern tp_LocElm Make_RecurseLocElm(tp_FilHdr, tp_FilHdr);
@@ -264,6 +267,10 @@ extern tp_FilHdr DataFileName_FilHdr(tp_FileName);
 extern void Make_RootHdrInf(tp_HdrInf, tp_LocHdr);
 extern tp_FilHdr Insert_FilHdr(tp_FilHdr, tp_FKind, tp_FilTyp, tp_FilPrm, tp_Ident);
 extern tp_FilHdr Extend_FilHdr(tp_FilHdr, tp_FKind, tp_FilTyp, tp_FilPrm, tp_Str);
+extern tp_FilHdr Extend_Existing_SrcFilHdr(tp_FilHdr BaseFilHdr,
+                                           tp_FilTyp FilTyp ,
+                                           tp_FilPrm FilPrm,
+                                           tp_Str IdentStr);
 extern tp_FilHdr Get_Drv(tp_FilHdr, tp_FKind, tp_FilTyp, tp_FilPrm, tp_Ident);
 extern tp_FilHdr Get_KeyDrv(tp_FilHdr, tp_FKind, tp_Key);
 /* if-fhsrc.c */
@@ -271,6 +278,7 @@ extern void Deref_Pntrs(tp_FilHdr *, tp_FilPrm *, tp_FilHdr, bool);
 extern tp_FilHdr Deref(tp_FilHdr);
 extern tp_FilHdr Deref_SymLink(tp_FilHdr);
 extern void Local_Test(tp_FileName);
+extern void INotify_Change(tp_FileName);
 extern void Local_Test_All();
 extern tp_FilHdr Get_Copy_DestFilHdr(tp_FilHdr);
 extern tp_LocElm Make_CopyLocElm(tp_FilHdr, tp_FilHdr, tp_FilHdr);
@@ -703,6 +711,7 @@ extern void Local_ID_OdinExpr(tp_Str, int);
 extern void Local_ID_LongOdinExpr(tp_Str, int);
 extern void Do_Log(const char*, tp_FilHdr, tp_LogLevel);
 extern tp_FilHdr OdinExpr_FilHdr(const char *);
+extern tp_FilHdr Get_Existing_SrcFilHdr_Of_AbsFile(const char *);
 extern void WritePrmOdinExpr(tp_FilDsc, tp_FilHdr, tp_FilPrm);
 extern void Local_Set_Debug(tp_Str);
 extern void Local_Get_Status(tp_Status *, tp_Status *, int);

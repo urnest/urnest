@@ -212,7 +212,6 @@ tp_FilHdr
 OdinExpr_FilHdr(
    const char* OdinExpr
    )
-   
 {
    tp_Nod DS_Nod;
    tp_PrmFHdr PrmFHdr;
@@ -225,6 +224,26 @@ OdinExpr_FilHdr(
    Use_PrmFHdr(&FilHdr, &FilPrm, PrmFHdr);
    return FilHdr;
    }/*OdinExpr_FilHdr*/
+
+
+// return the FilHdr for OdinExpr if it already
+// exists, otherwise return ERROR
+tp_FilHdr
+Get_Existing_SrcFilHdr_Of_AbsFile(
+   const char* AbsFileName
+   )
+{
+   tp_Nod DS_Nod;
+   tp_PrmFHdr PrmFHdr;
+   tp_FilHdr FilHdr;
+   tp_FilPrm FilPrm;
+
+   DS_Nod = YY_Parser(AbsFileName, (tp_FileName)NIL, (int *)NIL);
+   PrmFHdr = Get_Existing_PrmFHdr_Of_AbsFilNod(DS_Nod);
+   Ret_Nod(DS_Nod);
+   Use_PrmFHdr(&FilHdr, &FilPrm, PrmFHdr);
+   return FilHdr;
+   }/*Get_Existing_SrcFilHdr_Of_AbsFile*/
 
 
 void
