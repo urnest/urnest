@@ -113,16 +113,19 @@ INotify_Change(tp_FileName FileName)
 
    FilHdr = Get_Existing_SrcFilHdr_Of_AbsFile(FileName);
    if (FilHdr == ERROR) {
-      return; }/*if*/;
+      return;
+   }
    if (FilHdr_Status(FilHdr) == STAT_Busy) {
      // e.g. "copy out" to target, notification is on target
      fprintf(stderr, "ignoring inotify for busy %s\n", FileName);
+     Ret_FilHdr(FilHdr);
      return;
    }
    if (IsSource(FilHdr)) {
-      Update_SrcFilHdr(FilHdr, false); }/*if*/;
+      Update_SrcFilHdr(FilHdr, false);
+   }
    Ret_FilHdr(FilHdr);
-   }/*INotify_Change*/
+}/*INotify_Change*/
 
 
 void
@@ -143,7 +146,7 @@ Consume_INotifies()
       INotify_Change((char*)fileName);
     }
   }
-}
+}/*Consume_INotifies*/
 
 
 void

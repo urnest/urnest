@@ -129,11 +129,10 @@ Extend_FilHdr(tp_FilHdr BaseFilHdr,tp_FKind FKind,tp_FilTyp FilTyp,tp_FilPrm Fil
 tp_FilHdr
 Extend_Existing_SrcFilHdr(tp_FilHdr BaseFilHdr,tp_FilTyp FilTyp ,tp_FilPrm FilPrm,tp_Str IdentStr)
 {
-   tp_FilHdr FilHdr;
+   tp_FilHdr FilHdr = ERROR;
    tp_LocHdr LocHdr;
    tp_Ident Ident;
 
-   FilHdr = ERROR;
    if (BaseFilHdr == ERROR || FilTyp == ERROR || FilPrm == ERROR) {
       Ret_FilHdr(BaseFilHdr);
       return FilHdr; }/*if*/;

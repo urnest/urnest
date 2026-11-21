@@ -236,8 +236,7 @@ Get_Existing_SrcFilHdr_Of_AbsFile(
    tp_Str TmpStr;
    FORBIDDEN(AbsFileName[0] != '/');
    (void)strncpy(TmpStr, AbsFileName+1, strlen(AbsFileName)-1);
-   tp_FilHdr FilHdr;
-   FilHdr = Do_Existing_SrcFilKeys(Copy_FilHdr(RootFilHdr), TmpStr);
+   tp_FilHdr FilHdr = Do_Existing_SrcFilKeys(Copy_FilHdr(RootFilHdr), TmpStr);
    return FilHdr;
    }/*Get_Existing_SrcFilHdr_Of_AbsFile*/
 
