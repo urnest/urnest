@@ -23,7 +23,8 @@ geoff@boulder.colorado.edu
 #include <odin/inc/Client.h>
 #include <odin/inc/Status_.h>
 #include <dg/inc/InpKind_.h>
-
+#include <stdio.h>
+#include <string.h>
 
 void
 Deref_Pntrs(tp_FilHdr* FilHdrPtr,tp_FilPrm* FilPrmPtr,tp_FilHdr FilHdr,bool IgnoreStatus)
@@ -113,10 +114,48 @@ INotify_Change(tp_FileName FileName)
    FilHdr = Get_Existing_SrcFilHdr_Of_AbsFile(FileName);
    if (FilHdr == ERROR) {
       return; }/*if*/;
+   if (FilHdr_Status(FilHdr) == STAT_Busy) {
+     // e.g. "copy out" to target, notification is on target
+     fprintf(stderr, "ignoring inotify for busy %s\n", FileName);
+     return;
+   }
    if (IsSource(FilHdr)) {
       Update_SrcFilHdr(FilHdr, false); }/*if*/;
    Ret_FilHdr(FilHdr);
    }/*INotify_Change*/
+
+
+void
+Consume_INotifies()
+{
+  char const* fileName=0;
+  while((fileName=Inotify_Get_Next_Change()) != INOTIFY_NONE){
+    if (fileName == INOTIFY_EVENT_QUEUE_OVERFLOW)
+    {
+      fprintf(stderr, "inotify says event queue overflowed\n");
+      Local_Test_All();
+    }
+    else if (fileName == INOTIFY_UNWATCHED_FILE) {
+      // noop
+    }
+    else {
+      fprintf(stderr, "inotify says %s changed\n", fileName);
+      /* some tools use "xxx;339" as a temporary file, odin has
+         no support for filenames containing ';' - it probably never will
+         ... just ignore such files, being temporary there's no point
+         tracking them
+
+         ... same for #
+
+         REVISIT: don't parse fileName as expression in INotify_Change,
+         let Do_Existing_SrcFilKeys handle
+      */
+      if (strchr(fileName, ';')==0 || strchr(fileName, '#')==0) {
+        INotify_Change((char*)fileName);
+      }
+    }
+  }
+}
 
 
 void

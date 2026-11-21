@@ -264,6 +264,14 @@ ChildAction(bool* AbortPtr,bool* DonePtr)
 	 }else if (PId_Host(BuildID) != NIL) {
 	    RBS_Done(PId_Host(BuildID));
 	 }else{
+            // out job might be "copy out", which will already
+            // have generated inotify on the target, we don't
+            // want to double bump that file as it will cause
+            // another verify, so consume inotify while its
+            // FilHdr is still BUSY
+            if (Inotify_Active()) {
+               Consume_INotifies();
+            }
 	    Build_Done(BuildID_Build(BuildID), Abort);
 	    };}/*select*/; }/*while*/;
    }/*ChildAction*/

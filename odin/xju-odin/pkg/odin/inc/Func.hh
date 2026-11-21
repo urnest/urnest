@@ -279,6 +279,7 @@ extern tp_FilHdr Deref(tp_FilHdr);
 extern tp_FilHdr Deref_SymLink(tp_FilHdr);
 extern void Local_Test(tp_FileName);
 extern void INotify_Change(tp_FileName);
+extern void Consume_INotifies();
 extern void Local_Test_All();
 extern tp_FilHdr Get_Copy_DestFilHdr(tp_FilHdr);
 extern tp_LocElm Make_CopyLocElm(tp_FilHdr, tp_FilHdr, tp_FilHdr);
@@ -692,6 +693,7 @@ extern void Update_RefFile(tp_FilHdr, tp_Status, tp_Date);
 extern void Set_DrvDirConfirm(tp_FilHdr, tp_Status);
 extern void Set_ListStatus(tp_FilHdr, tp_Status);
 /* if-inotify.c */
+bool Inotify_Active();
 int Create_Inotify_Fd();
 void Inotify_Watch_Dir(tp_FileName FileName);
 void Inotify_Watch_File(tp_FileName FileName);

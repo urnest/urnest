@@ -20,6 +20,10 @@ static int inotifyFd = -1;
 std::set<std::string>* watching = 0;
 std::map<int, std::string>* watches = 0;
 
+bool Inotify_Active() {
+  return inotifyFd != -1;
+}
+
 int Create_Inotify_Fd(){
   if (inotifyFd != -1){
     fprintf(stderr,"Create_Inotify_Fd already called\n");
