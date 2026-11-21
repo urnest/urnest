@@ -19,6 +19,8 @@
 
 +optimize 'optimization flag, rustc -O'? => :first;
 
++rs-cov 'build/run with coverage instrumentation'? => :first;
+
 +I 'crate src search directory'? => :ls;
 
 +L 'crate lib search directory'? => :ls;
@@ -97,7 +99,7 @@ COLLECT (:crate-src-deps :map=:crate-src-deps-all) (:crate-src-deps)
 
 EXEC (rustc-exe.sh) (:rs)
  (:rs:cr-crate-src-deps:crate-src-deps-all:rlib.vir_dir_specs:cat:vir_dir)
- (+L) (+debug) (+optimize) (+rs_flags)
+ (+L) (+debug) (+optimize) (+rs_flags) (+rs-cov)
    NEEDS (:cr-mod-deps:mod-deps-all)
          (:rs:cr-crate-src-deps:crate-src-deps-all:map=:rlib)
 	 (+L:list)
@@ -105,7 +107,7 @@ EXEC (rustc-exe.sh) (:rs)
 
 EXEC (rustc-rlib.sh) (:rs)
  (:rs:cr-crate-src-deps:crate-src-deps-all:rlib.vir_dir_specs:cat:vir_dir)
- (+L) (+debug) (+optimize) (+rs_flags)
+ (+L) (+debug) (+optimize) (+rs_flags) (+rs-cov)
    NEEDS (:cr-mod-deps:mod-deps-all)
          (:rs:cr-crate-src-deps:crate-src-deps-all:map=:rlib)
 	 (+L:list)

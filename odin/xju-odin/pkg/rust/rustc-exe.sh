@@ -19,6 +19,7 @@ cmd="$cmd $L"  # crate dirs
 if [ -n "$1" ]; then cmd="$cmd -g"; fi; shift # +debug
 if [ -n "$1" ]; then cmd="$cmd -O"; fi; shift # +optimize
 if [ -n "$1" ]; then cmd="$cmd $(cat $1)"; fi; shift # +rs_flags
+if [ -n "$1" ]; then cmd="$cmd -C instrument-coverage"; fi; shift # +rs_flags
 
 crate_name=$(basename $rs | sed -e 's=\([^.]*\).*=\1=g' -e 's=-=_=g')
 

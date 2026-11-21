@@ -1,0 +1,30 @@
+#
+# Package for LLVM profiling stuff.
+#
+
+# Types
+
+*.profraw => :profraw;
+
+:profraw 'LLVM raw profiler e.g. coverage data'? => :FILE;
+
+:profraw.list 'list of :profraw'? => :LIST;
+
+:profdata 'indexed profile data'? => :FILE;
+
+$ODIN_LLVM_PROFDATA 'name of node.js executable' = 'llvm-profdata';
+$ODIN_LLVM_PROFDATA_PATH 'path to set when running llvm-profdata ($ODIN_LLVM_PROFDATA_PATH)' = '/usr/bin:/bin';
+
+EXEC (llvm-profdata-merge.sh) (:which-llvm-profdata) (:profraw.list:ls) NEEDS (:profraw.list)
+  => (:profdata);
+
+COLLECT (:LIST:extract=:profraw) => (:profraw.list);
+
+
+:which-llvm-profdata 'llvm-profdata exe from +llvm-profdata or ODIN_LLVM_PROFDATA_PATH'
+  => :REFERENCE;
+:which-llvm-profdata-viewspec 'viewspec to locate llvm-profdata exe' => :FILE;
+
+EXEC (which-llvm-profdata-viewspec.sh) => (:which-llvm-profdata-viewspec);
+
+COLLECT (:which-llvm-profdata-viewspec:view:first) => (:which-llvm-profdata);

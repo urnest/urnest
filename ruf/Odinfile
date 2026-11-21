@@ -12,6 +12,10 @@ rs-dep%all
 +rs_dep=(rs-dep%rs-dep)
 +I=(.)
 
+%rs-cov-opts==<<
++(%rs-opts)
++rs-cov
+
 %test-refs == test-refs.rs+(%rs-opts):exe
 %test-refs.output == ()+cmd=RUST_BACKTRACE\=full (%test-refs):exec.output
 

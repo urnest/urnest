@@ -24,6 +24,8 @@
 
 :exec.files ':exec/files.tar where :exec/status is 0'? => :REFERENCE;
 
+:exec.profraw ':exec llvm .profraw where :exec/status is 0'? => :REFERENCE;
+
 # Parameter Types
 
 +cmd 'host command'? => :LIST;
@@ -58,6 +60,7 @@ EXEC (exec.sh) (:FILE) (+cmd :ls) (:env) (+stderr) (+wrap :ls) NEEDS (+cmd) (+ne
 
 :exec.output.ref ':exec.output ref' => :FILE;
 :exec.files.ref ':exec.files ref' => :FILE;
+:exec.profraw.ref ':exec.profraw ref' => :FILE;
 
 EXEC (exec.output.sh) (:exec/output) (:exec/errors) (:exec/status) (:exec:name) (+stderr)
   => (:exec.output.ref);
@@ -68,5 +71,10 @@ EXEC (exec.files.sh) (:exec/files.tar) (:exec/errors) (:exec/status) (:exec:name
   => (:exec.files.ref);
 
 READ-REFERENCE (:exec.files.ref) => (:exec.files);
+
+EXEC (exec.profraw.sh) (:exec/exec.profraw) (:exec/errors) (:exec/status) (:exec:name) (:exec/output) (+stderr)
+  => (:exec.profraw.ref);
+
+READ-REFERENCE (:exec.profraw.ref) => (:exec.profraw);
 
 EXEC (env.sh) (env.cc) ($ODINCACHE/ENV) => (:env);

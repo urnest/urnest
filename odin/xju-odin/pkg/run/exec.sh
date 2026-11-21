@@ -1,5 +1,7 @@
 #!/bin/sh
 
+echo "$@" >&2
+
 ODIN_FILE=$1;shift; 
 ODIN_cmd=$1;shift;
 ODIN_env=$1;shift;
@@ -29,19 +31,19 @@ fi
     cd files &&
     if [ $ODIN_stderr = "trace" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd 2>&1 >../output
+      eval env - LLVM_PROFILE_FILE=../exec.profraw LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd 2>&1 >../output
       echo $? > ../status
     elif [ $ODIN_stderr = "output" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output 2>&1
+      eval env - LLVM_PROFILE_FILE=../exec.profraw LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output 2>&1
       echo $? > ../status
     elif [ $ODIN_stderr = "error" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output 2>../errors
+      eval env - LLVM_PROFILE_FILE=../exec.profraw LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output 2>../errors
       echo $? > ../status
     elif [ $ODIN_stderr = "warn" ]
     then
-      eval env - LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output
+      eval env - LLVM_PROFILE_FILE=../exec.profraw LD_LIBRARY_PATH="$ODIN_EXEC_LD_LIBRARY_PATH" PATH="$ODIN_EXEC_PATH" `cat "$ODIN_env"` $wrap $cmd >../output
       echo $? > ../status
     else
       echo "error: +stderr, \"$ODIN_stderr\" is not one of trace, output, error, warn.">&2 &&
