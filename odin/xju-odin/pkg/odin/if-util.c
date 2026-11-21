@@ -233,15 +233,11 @@ Get_Existing_SrcFilHdr_Of_AbsFile(
    const char* AbsFileName
    )
 {
-   tp_Nod DS_Nod;
-   tp_PrmFHdr PrmFHdr;
+   tp_Str TmpStr;
+   FORBIDDEN(AbsFileName[0] != '/');
+   (void)strncpy(TmpStr, AbsFileName+1, strlen(AbsFileName)-1);
    tp_FilHdr FilHdr;
-   tp_FilPrm FilPrm;
-
-   DS_Nod = YY_Parser(AbsFileName, (tp_FileName)NIL, (int *)NIL);
-   PrmFHdr = Get_Existing_PrmFHdr_Of_AbsFilNod(DS_Nod);
-   Ret_Nod(DS_Nod);
-   Use_PrmFHdr(&FilHdr, &FilPrm, PrmFHdr);
+   FilHdr = Do_Existing_SrcFilKeys(Copy_FilHdr(RootFilHdr), TmpStr);
    return FilHdr;
    }/*Get_Existing_SrcFilHdr_Of_AbsFile*/
 

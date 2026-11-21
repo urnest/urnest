@@ -140,19 +140,7 @@ Consume_INotifies()
     }
     else {
       fprintf(stderr, "inotify says %s changed\n", fileName);
-      /* some tools use "xxx;339" as a temporary file, odin has
-         no support for filenames containing ';' - it probably never will
-         ... just ignore such files, being temporary there's no point
-         tracking them
-
-         ... same for #
-
-         REVISIT: don't parse fileName as expression in INotify_Change,
-         let Do_Existing_SrcFilKeys handle
-      */
-      if (strchr(fileName, ';')==0 || strchr(fileName, '#')==0) {
-        INotify_Change((char*)fileName);
-      }
+      INotify_Change((char*)fileName);
     }
   }
 }
