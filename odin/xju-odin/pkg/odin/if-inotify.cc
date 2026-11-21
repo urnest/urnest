@@ -73,8 +73,8 @@ void Inotify_Watch_Dir(tp_FileName FileName){
     int w=inotify_add_watch(inotifyFd, d.c_str(),(
                               IN_ATTRIB|IN_CLOSE_WRITE|IN_CREATE|IN_MOVED_TO|
                               IN_DELETE|IN_MOVED_FROM|IN_ONLYDIR|IN_DELETE_SELF));
-    if (w==-1){
-      fprintf(stderr, "failed to watch %s",d.c_str());
+    if (w==-1 && errno != ENOENT){
+      fprintf(stderr, "failed to watch directory %s",d.c_str());
       perror(" because ");
     }
     else{
