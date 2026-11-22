@@ -132,6 +132,7 @@ char const* const Inotify_Get_Next_Change() {
   if((end-p)>=sizeof(inotify_event)){
     auto event((inotify_event const*)p);
     p+=sizeof(inotify_event)+event->len;
+    FORBIDDEN(p>buffer+32000);
     if (event->mask & IN_Q_OVERFLOW) {
       fprintf(stderr,"Inotify_Get_Next_Change: event queue overflow\n");
       return INOTIFY_EVENT_QUEUE_OVERFLOW;

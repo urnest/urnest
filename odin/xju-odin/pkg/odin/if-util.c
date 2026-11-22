@@ -230,13 +230,11 @@ OdinExpr_FilHdr(
 // exists, otherwise return ERROR
 tp_FilHdr
 Get_Existing_SrcFilHdr_Of_AbsFile(
-   const char* AbsFileName
+   tp_FileName AbsFileName
    )
 {
-   tp_Str TmpStr;
    FORBIDDEN(AbsFileName[0] != '/');
-   (void)strncpy(TmpStr, AbsFileName+1, strlen(AbsFileName)-1);
-   tp_FilHdr FilHdr = Do_Existing_SrcFilKeys(Copy_FilHdr(RootFilHdr), TmpStr);
+   tp_FilHdr FilHdr = Do_Existing_SrcFilKeys(Copy_FilHdr(RootFilHdr), AbsFileName+1);
    return FilHdr;
    }/*Get_Existing_SrcFilHdr_Of_AbsFile*/
 

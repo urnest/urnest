@@ -151,6 +151,7 @@ Extend_Existing_SrcFilHdr(tp_FilHdr BaseFilHdr,tp_FilTyp FilTyp ,tp_FilPrm FilPr
 	  && Equal_FilPrm(FilHdr->FilPrm, FilPrm)) {
 	 Ret_FilHdr(BaseFilHdr);
 	 return FilHdr; }/*if*/; }/*for*/;
+   Ret_FilHdr(BaseFilHdr);
    return ERROR;
    }/*Extend_Existing_SrcFilHdr*/
 

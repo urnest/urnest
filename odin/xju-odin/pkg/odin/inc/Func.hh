@@ -713,7 +713,7 @@ extern void Local_ID_OdinExpr(tp_Str, int);
 extern void Local_ID_LongOdinExpr(tp_Str, int);
 extern void Do_Log(const char*, tp_FilHdr, tp_LogLevel);
 extern tp_FilHdr OdinExpr_FilHdr(const char *);
-extern tp_FilHdr Get_Existing_SrcFilHdr_Of_AbsFile(const char *);
+extern tp_FilHdr Get_Existing_SrcFilHdr_Of_AbsFile(tp_FileName AbsFileName);
 extern void WritePrmOdinExpr(tp_FilDsc, tp_FilHdr, tp_FilPrm);
 extern void Local_Set_Debug(tp_Str);
 extern void Local_Get_Status(tp_Status *, tp_Status *, int);

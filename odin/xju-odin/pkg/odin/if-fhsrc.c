@@ -109,7 +109,7 @@ Local_Test(tp_FileName FileName)
 void
 INotify_Change(tp_FileName FileName)
 {
-   tp_FilHdr FilHdr, SymLinkFH;
+   tp_FilHdr FilHdr;
 
    FilHdr = Get_Existing_SrcFilHdr_Of_AbsFile(FileName);
    if (FilHdr == ERROR) {
@@ -143,7 +143,10 @@ Consume_INotifies()
     }
     else {
       fprintf(stderr, "inotify says %s changed\n", fileName);
-      INotify_Change((char*)fileName);
+      tps_Str TmpStr;
+      (void)strncpy(TmpStr, fileName, sizeof(TmpStr));
+      FORBIDDEN(TmpStr[sizeof(TmpStr)-1] != 0);
+      INotify_Change(TmpStr);
     }
   }
 }/*Consume_INotifies*/
