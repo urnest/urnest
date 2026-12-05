@@ -248,4 +248,6 @@ fn main() {
     x.truncate(2);
     assert::equal(&x, &S1::from("fr"));
     
+    let invalid: Vec<u8> = vec![240, 159, 146];
+    assert::equal(&S1::from_utf8(invalid.clone()).err(), &String::from_utf8(invalid).err());
 }

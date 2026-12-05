@@ -5,20 +5,17 @@
 %test-cssish-selector.output
 %mod.rs.cov.check
 
-%mod.rs.cov.check == %lncovs.ls:list+cov-warn-only:cov-checked
+%mod.rs.cov.check == %lncovs.ls:list:cov-checked
 
 %test-tree == test-tree.rs+(..%rs-cov-opts):exe
-%test-tree.output == (%test-tree)+env=RUST_BACKTRACE\=full:llvm.exec.output
+%test-tree.output == (%test-tree)+(..%rs-cov-opts):llvm.exec.output
 
 %test-cssish-selector == test-cssish-selector.rs+(..%rs-cov-opts):exe
-%test-cssish-selector.output == (%test-cssish-selector)+env=RUST_BACKTRACE\=full:llvm.exec.output
+%test-cssish-selector.output == (%test-cssish-selector)+(..%rs-cov-opts):llvm.exec.output
 
 %lncovs.ls == <<
-%srcs-for-cov-check+cov=(%test-cssish-selector+env=RUST_BACKTRACE\=full:cov):lncov
-%srcs-for-cov-check+cov=(%test-tree+env=RUST_BACKTRACE\=full:cov):lncov
+%srcs-for-cov-check+cov=(%test-cssish-selector+(..%rs-cov-opts):cov):lncov
+%srcs-for-cov-check+cov=(%test-tree+(..%rs-cov-opts):cov):lncov
 
 
-%srcs-for-cov-check.ls==<<
-mod.rs
-
-%srcs-for-cov-check==%srcs-for-cov-check.ls:list
+%srcs-for-cov-check==mod.rs:one

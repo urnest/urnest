@@ -308,5 +308,17 @@ fn main() {
 	assert::equal(&removed, &r);
     }
 
+    {
+	let x = orig.clone();
+	
+	let is_ten = |value:&i32| value.eq(&10);
+	let selection = x.select_by_value(&is_ten);
+	
+	assert::equal(&selection.copy_selected_values(), &Vec::<i32>::new());
+	
+	let selection = x.select_by_value(&|v| v==&3);
+	assert::equal(&selection.copy_selected_values(), &vec![3,3,3]);
+	
+    }
     
 }

@@ -73,9 +73,11 @@ fn a()
 fn b()
 {
     let mut y = X{ x: 5 };   // variable x is mutable
+    println!("{}", y.x); // OR println!("{}", yy.x);
 
     // can change attribute of value held by y
     y.x = 6;
+    println!("{}", y.x); // OR println!("{}", yy.x);
 
     // can make y hold a new value
     y = X{ x: 7 };

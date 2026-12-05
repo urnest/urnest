@@ -3,7 +3,6 @@
 %all.tree == <<
 ruf_assert%all
 ruf_newtype%all
-ruf_parser%all
 ruf_tree%all
 rs-dep%all
 %test-refs.output
@@ -11,13 +10,14 @@ rs-dep%all
 %rs-opts==<<
 +rs_dep=(rs-dep%rs-dep)
 +I=(.)
++env=RUST_BACKTRACE\=full
 
 %rs-cov-opts==<<
 +(%rs-opts)
 +rs-cov
 
 %test-refs == test-refs.rs+(%rs-opts):exe
-%test-refs.output == ()+cmd=RUST_BACKTRACE\=full (%test-refs):exec.output
+%test-refs.output == (%test-refs)+(%rs-cov-opts):llvm.exec.output
 
 %test-context == test-context.rs+(%rs-opts)+L=(../../anyhow/target/debug):exe
-%test-context.output == ()+cmd=RUST_BACKTRACE\=full (%test-context):exec.output:err
+%test-context.output == (%test-context)+(%rs-cov-opts):llvm.exec.output

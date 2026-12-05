@@ -45,7 +45,7 @@ extern "C" fn a(y: i32) -> i32 { 1 }
 extern r##"c#"## fn a(y: i32) -> i32 { 1 }
 type x = i32;
 struct UnitStruct;
-struct TupleStruct(i32, i32)
+struct TupleStruct(i32, i32);
 struct RegularStruct{ x: i32, y: String}
 enum Enum{ Dog(String, f64), Cat { name: String, weight: f64 },x: i32}
 union MyUnion { f1: u32, f2: f32, }

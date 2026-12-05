@@ -49,7 +49,7 @@ COLLECT (:which-llvm-profdata-viewspec:view:first) => (:which-llvm-profdata);
 :lncov 'json encoded stable-ordered dict[FileName, list[LineNumberNotCovered]]'? => :FILE;
 
 # LIST is list of source files to calculate coverage of
-EXEC (lncov) (:list:ls) (+cov:cov) (+cov-exclude) (:which-llvm-cov) NEEDS (:list) (+cov:cov:list)
+EXEC (lncov) (:LIST:ls) (+cov:cov) (+cov-exclude) (:which-llvm-cov) NEEDS (:LIST) (+cov:cov:list)
   => (:lncov);
 
 :lncovs 'list of :lncov'? => :LIST;
