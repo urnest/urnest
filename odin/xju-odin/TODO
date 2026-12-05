@@ -98,12 +98,6 @@ if-candrv.c
 
   see ../../dion
   
-- merge xjupkg into pkg
-  - add missing version files (recover and bump version if old package had version)
-  - bump versions of changed packages
-  x verify build and install odin from scratch
-  - test eli
-
 - fedora rpm
   x add bild-rpm.sh
   x test instalation
@@ -189,8 +183,6 @@ x add +stderr=error to :exec / :py.exec so can capture stderr
 - catch malformed in vir_tree.py (eg leading /)
 
 - too many files executable
-
-- resource temporarily unavailable (cygwin)
 
 - :sm.hash_inc_all (?)
 
@@ -309,53 +301,6 @@ x can't have :hash_inc work off FILE, because everything is a file, eg
         x dbx
         x run
   - update cpp hash_inc to current behaviour (no +home)
-  ~ move my "stable" packages into odin-1.17.10x/pkg and document
-    them in the manual
-    - actually, put my packages in xjupkg and have doc point to
-      where they are documented (eg Annex of manual), 
-      x move pkg to xjupkg
-      x reinstate vanilla pkg, careful not to clobber my necessary
-        changes eg to odin package, dg package, others?
-      - update odin.tex
-
-x cc
-x code
-x config (not copied to xjupkg)
-cpp
-cxx
-dbx
-dg
-f77
-hash_inc
-idl
-lex
-lint
-misc
-odi
-odin
-PKGLST
-prof
-roff
-run
-tex
-tregrm
-vc
-yacc
-PKGLST
-        
-      - test configure and INSTALL
-      - adjust INSTALL to install xjupkg, add odin --xjupkg option
-        to use those instead of vanilla
-      - confidence check
-      - add a configure option to make them the default
-      - continue with list of merges above (to eventualy get rid of
-        my odin/pkg directory
-      - add -ptr check to configure
-    - put vanilla odin packages back to retain compatibility
-      with existing users (then my changes are more likely to be
-      merged back into vanilla odin)
-    - note in odin manual tutorial any differences
-
   - make cxx/cc package link via .a to avoid name shortening silliness
     (like cxx)
 
@@ -476,7 +421,7 @@ x some internals:
 	      * Update_SrcFilHdr and IsTgtValUpToDate seem to be used independently
               at if-get.c:83. Are they really independent? Does Update_SrcFilHdr look
               at TgtVal?
-              * What does TgtVal mean for a source file?
+              x What does TgtVal mean for a source file?
                   IsSource(FilHdr) => x.HdrInf.FKind in SrcReg, SrcDir, SymLinkReg, SymLinkDir, BoundSrc, BoundSymLink
                   Only source files have TgtVal, which is stored in HdrInf.TgtValLocElm, which is
                   optional. Would expect it to be always present for source files? No: Update_SrcFilHdr

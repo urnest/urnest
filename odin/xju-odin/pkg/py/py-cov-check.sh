@@ -5,7 +5,7 @@ py_cov_check=$1;shift
 py=$1;shift
 cov_check_warn=$1;shift
 py_cov=$1;shift
-exclude_file=$1;shift
+exclude_file=$1
 if [ -n "$py_cov_check_warn" ]
 then
   py_cov_check_warn="--cov-check-warn"

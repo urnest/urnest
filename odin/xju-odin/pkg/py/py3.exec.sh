@@ -9,6 +9,8 @@ pySp="$1";shift
 nocov="$1";shift
 runcov="$1";shift
 ODIN_wrap=$1;shift;
+ODIN_stdin=$1;shift;
+end_of_args=$1; shift;
 
 set -e
 
@@ -20,6 +22,11 @@ fi
 if [ -z "$ODIN_stderr" ]
 then
   ODIN_stderr="output"
+fi
+
+if [ -z "$ODIN_stdin" ]
+then
+  ODIN_stdin="/dev/null"
 fi
 
 PYPATH=$(
@@ -86,7 +93,7 @@ fi
       echo "error: +stderr, \"$ODIN_stderr\" is not one of trace, output, error, warn.">&2
       false
     fi
-  ) <$ODIN_FILE
+  ) <$ODIN_stdin
   if [ -z "`ls files`" ]
   then
     ( cd files && tar cf - . )
