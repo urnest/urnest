@@ -19,7 +19,7 @@
 
 +optimize 'optimization flag, rustc -O'? => :first;
 
-+rs-cov 'build/run with coverage instrumentation'? => :first;
++rs-cov 'build with coverage instrumentation for llvm package'? => :first;
 
 +I 'crate src search directory'? => :ls;
 
