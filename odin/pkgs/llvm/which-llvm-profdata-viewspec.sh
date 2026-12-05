@@ -7,6 +7,6 @@ envvar="$ODIN_LLVM_PROFDATA_PATH" &&
       if ($i!="") print $i "/$ODIN_LLVM_PROFDATA";
     }
   }' &&
-  echo "= '$ODIN_LLVM_PROFDATA'"
+  echo "= '$ODIN_LLVM_COV'"
 )  > which-llvm-profdata-viewspec  2>WARNINGS ||
 mv WARNINGS ERRORS

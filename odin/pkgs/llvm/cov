@@ -1,0 +1,7 @@
+#!/bin/bash -ex
+exe=$1; shift
+profdata=$1; shift
+(
+  echo $profdata
+  echo $exe
+) > cov

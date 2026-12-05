@@ -1,0 +1,46 @@
+#!/bin/env python3
+from os import environ, rename
+import re
+import json
+from sys import argv, stderr
+from subprocess import run, PIPE
+from pathlib import Path
+
+
+verbose=environ.get("ODINVERBOSE", "")
+if verbose:
+  print(' '.join(argv))
+  pass
+
+def read_list(file: Path) -> list[str]:
+  return [ _[:-1] if _.endswith('\n') else _ for _ in file.read_text().splitlines()]
+
+try:
+  lncovs, covwarnonly, unused_ = argv[1:]
+
+  agg = dict[str, set[int]]()
+  for lncov in sorted(read_list(Path(lncovs))):
+    
+    for src, not_covered in json.loads(Path(lncov).read_text()).items():
+      not_covered_set = set(not_covered)
+      agg[src] = agg.get(src, not_covered_set) & not_covered_set
+      pass
+    pass
+  with open(Path('ERRORS'), 'w') as warnings:
+    for src, not_covered in sorted(agg.items()):
+      if not_covered:
+        warnings.write("".join([
+          f"{src}:{line}: error: not covered\n"
+          for line in sorted(not_covered)
+        ]))
+        pass
+      pass
+    pass
+  if covwarnonly:
+    rename('ERRORS', 'WARNINGS')
+    pass
+
+  Path('cov-checked').write_text("")
+except Exception as e:
+  raise Exception(f"failed to {' '.join(argv)} because {e}")
+  pass

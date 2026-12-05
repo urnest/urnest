@@ -1,3 +1,5 @@
+- +stdin for :py3.exec
+
 - source files are softlinked into dg because dg has different defs for some types
 
 lrwxrwxrwx 1 xju xju      19 Jul 23  2022 dg/if-drvpth.c -> ../odin/if-drvpth.c

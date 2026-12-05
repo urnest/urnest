@@ -1,22 +1,3 @@
-- coverage
-  +cov
-  ... to build with coverage
-
-  LLVM_PROFILE_FILE=profraw
-  ... when running
-  :profraw
-
-  llvm-cov
-    merge?
-    check 100%?
-
-  --format=<value>                                           - Output format for line-based coverage reports
-    =text                                                    -   Text output
-    =html                                                    -   HTML output
-    =lcov                                                    -   lcov tracefile output
-
-  ... should be able to feed into existing lcov handling?
-  
 * parser:
   - capture
     let Locked<indent> = Locked<Vec<&str>>::new(vec!(""));

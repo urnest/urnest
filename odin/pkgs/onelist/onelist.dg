@@ -1,0 +1,4 @@
+# convenient
+:one 'list of one file' => <:LIST>;
+
+COLLECT (:FILE) => (:one);

@@ -1,30 +1,108 @@
 #
 # Package for LLVM profiling stuff.
 #
+#   :llvm.exec - performs the run and status check separately. This method most suits unit
+#               tests, because it keeps any partial output (status, stdout, stderr and files)
+#               for later analysis. The leaf derivations are:
+#     :llvm.exec.output - stdout from successful program run
+#     :llvm.exec.files - tar file bundling up all output files from successful program run
+#
+#     ... a failed run's status, stdout, stderr and files can be seen via
+#     :llvm.exec/{status,stdout,stderr,files}
 
 # Types
 
-*.profraw => :profraw;
 
-:profraw 'LLVM raw profiler e.g. coverage data'? => :FILE;
+:cov-checked '100% line coverage verified'? => :FILE;
 
-:profraw.list 'list of :profraw'? => :LIST;
++cov-warn-only 'warn only on :cov-checked where coverage is 100% (default is error)'? => :first;
 
-:profdata 'indexed profile data'? => :FILE;
+:cov ':covdata + :exe references'? => :FILE;
 
-$ODIN_LLVM_PROFDATA 'name of node.js executable' = 'llvm-profdata';
++cov 'one :cov'? => :first;
+
++cov-exclude 'exclude lines containing value exactly'? => :ls;
+
+$ODIN_LLVM_COV 'name of llvm-cov executable' = 'llvm-cov';
+$ODIN_LLVM_COV_PATH 'path to set when running llvm-profdata ($ODIN_LLVM_COV_PATH)' = '/usr/bin:/bin';
+
+:which-llvm-cov 'llvm-cov exe from ODIN_LLVM_PROFDATA_PATH'
+  => :REFERENCE;
+:which-llvm-cov-viewspec 'viewspec to locate llvm-cov exe' => :FILE;
+
+EXEC (which-llvm-cov-viewspec.sh) => (:which-llvm-cov-viewspec);
+
+COLLECT (:which-llvm-cov-viewspec:view:first) => (:which-llvm-cov);
+
+$ODIN_LLVM_PROFDATA 'name of llvm-profdata executable' = 'llvm-profdata';
 $ODIN_LLVM_PROFDATA_PATH 'path to set when running llvm-profdata ($ODIN_LLVM_PROFDATA_PATH)' = '/usr/bin:/bin';
 
-EXEC (llvm-profdata-merge.sh) (:which-llvm-profdata) (:profraw.list:ls) NEEDS (:profraw.list)
-  => (:profdata);
-
-COLLECT (:LIST:extract=:profraw) => (:profraw.list);
-
-
-:which-llvm-profdata 'llvm-profdata exe from +llvm-profdata or ODIN_LLVM_PROFDATA_PATH'
+:which-llvm-profdata 'llvm-profdata exe from ODIN_LLVM_PROFDATA_PATH'
   => :REFERENCE;
 :which-llvm-profdata-viewspec 'viewspec to locate llvm-profdata exe' => :FILE;
 
 EXEC (which-llvm-profdata-viewspec.sh) => (:which-llvm-profdata-viewspec);
 
 COLLECT (:which-llvm-profdata-viewspec:view:first) => (:which-llvm-profdata);
+
+
+:lncov 'json encoded stable-ordered dict[FileName, list[LineNumberNotCovered]]'? => :FILE;
+
+# LIST is list of source files to calculate coverage of
+EXEC (lncov) (:list:ls) (+cov:cov) (+cov-exclude) (:which-llvm-cov) NEEDS (:list) (+cov:cov:list)
+  => (:lncov);
+
+:lncovs 'list of :lncov'? => :LIST;
+
+COLLECT (:LIST:extract=:lncov) => (:lncovs);
+
+EXEC (cov-check) (:lncovs:ls) (+cov-warn-only) '' NEEDS (:lncovs) => (:cov-checked);
+
+
+#
+# :llvm.exec is created regardless of exit status of test run, with:
+#   :llvm.exec/files.tar the files produced by the run
+#   :llvm.exec/status - file containing status as single line, eg 0, and either
+#   :llvm.exec/output - the stdout+stderr* if command exits with 0 status, or
+#   :llvm.exec/errors - the stderr* if command exits with non-zero status
+#   :llvm.exec/profdata - the profdata file if command exits with non-zero status
+#
+# * depending on +stderr, see below
+#
+:llvm.exec 'results of a python3 script run'? => :DERIVED-DIRECTORY;
+
+:llvm.exec.output ':llvm.exec/output where :py3.exec/status is 0'? => :REFERENCE;
+
+:llvm.exec.files ':llvm.exec/files.tar where :py3.exec/status is 0'? => :REFERENCE;
+
++stderr 'what to do with command stderr: \\"output\\" to combine with stdout (default), \\"warn\\" to generate warnings, \\"error\\" to display as errors if command fails and command trace otherwise, \\"trace\\" to show as command trace'? => :first;
+
++stdin 'files concatenated to form stdin for :exec, default /dev/null'? => :cat;
+
+EXEC (llvm.exec.sh) (:exe) (+stdin) (+cmd :ls) (:env) (+stderr) (+wrap :ls)
+  NEEDS (+cmd) (+need) (+wrap)
+  => (:llvm.exec);
+
+:llvm.exec.output.ref ':llvm.exec.output ref' => :FILE;
+:llvm.exec.files.ref ':llvm.exec.files ref' => :FILE;
+
+EXEC (llvm.exec.output.sh) (:llvm.exec/output) (:llvm.exec/errors) (:llvm.exec/status) (:llvm.exec:name) (+stderr)
+  => (:llvm.exec.output.ref);
+
+READ-REFERENCE (:llvm.exec.output.ref) => (:llvm.exec.output);
+
+EXEC (llvm.exec.files.sh) (:llvm.exec/files.tar) (:llvm.exec/errors) (:llvm.exec/status) (:llvm.exec:name) (:llvm.exec/output) (+stderr)
+  => (:llvm.exec.files.ref);
+
+READ-REFERENCE (:llvm.exec.files.ref) => (:llvm.exec.files);
+
+:exeprof ':llvm.exec/profraw + :exe references where :exec/status is 0'? => :FILE;
+
+EXEC (exeprof.sh) (:exe)@ (:llvm.exec/profraw)@ (:llvm.exec/output) (:llvm.exec/errors) (:llvm.exec/status) (:llvm.exec:name) (+stderr)
+  => (:exeprof);
+
+:covdata 'llvm merged/indexed coverage data file'? => :FILE;
+
+EXEC (covdata) (:exeprof) (:which-llvm-profdata) NEEDS (:exeprof:list) => (:covdata);
+
+EXEC (cov) (:exe)@ (:covdata)@ => (:cov);

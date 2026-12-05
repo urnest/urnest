@@ -1,0 +1,65 @@
+#!/bin/env python3
+from os import environ
+import re
+import json
+from sys import argv, stderr
+from subprocess import run, PIPE
+from pathlib import Path
+
+verbose=environ.get("ODINVERBOSE", "")
+r=re.compile(r'^\s*([0-9][0-9]*)[|]\s*0[|](.*)')
+
+if verbose:
+  print(' '.join(argv))
+  pass
+
+def do_cmd(args: list[str], env_overrides: dict[str, str]) -> bytes:
+  try:
+    env=environ.copy()
+    for k, v in env_overrides.items():
+      env[k] = v
+      pass
+    if verbose:
+      print(' '.join(args), file=stderr)
+      pass
+    return run(args, check=True, stdout=PIPE, env=env).stdout
+  except Exception as e:
+    raise Exception(f"failed to {' '.join(args)} because {e}")
+  pass
+
+def read_list(file: Path) -> list[str]:
+  return [ _[:-1] if _.endswith('\n') else _ for _ in file.read_text().splitlines()]
+
+try:
+  srcs, cov, exclude, llvmcov = argv[1:]
+
+  profraw, exe = read_list(Path(cov))
+
+  lncov = {}
+  for src in sorted(read_list(Path(srcs))):
+    out=do_cmd(
+      [
+        llvmcov, 'show', f'--instr-profile={profraw}', str(exe), '--sources', src,
+        '--show-line-counts'
+      ],
+      {
+        'LD_LIBRARY_PATH': environ["ODIN_EXEC_LD_LIBRARY_PATH"],
+        'PATH': environ["ODIN_LLVM_COV_PATH"]
+      }
+    ).decode('utf-8')
+
+    matches=[r.match(line) for line in out.splitlines()]
+
+    excludes = read_list(Path(exclude or "/dev/null"))
+
+    lncov[src] = list(sorted([
+      int(m.groups()[0])
+      for m in matches
+      if m and not any(x in m.groups()[1] for x in excludes)
+    ]))
+    pass
+  Path('lncov').write_text(json.dumps(lncov))
+
+except Exception as e:
+  raise Exception(f"failed to {' '.join(argv)} because {e}")
+  pass

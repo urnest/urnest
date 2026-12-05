@@ -1,0 +1,16 @@
+#!/bin/bash -ex
+d=$(cd $(dirname "$0") && pwd)
+
+exeprof=$1;shift
+llvmprofdata=$1;shift
+
+profraw=$(cat $exeprof | (read profraw exe && echo $profraw));
+exe=$(cat $exeprof | (read profraw exe && echo $exe));
+
+cmd="$llvmprofdata merge --output covdata --profiled-binary=$exe $profraw"
+
+verbose(){
+  test -z "$ODINVERBOSE"||echo "$@"
+}
+verbose "$cmd"
+PATH="$LLVM_PROFDATA_PATH" $cmd </dev/null 2>WARNINGS || mv WARNINGS ERRORS
